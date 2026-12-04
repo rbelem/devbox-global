@@ -4,34 +4,83 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/opencodereview-darwin-amd64",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-darwin-amd64",
      "name": "opencodereview-darwin-amd64"
     },
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/opencodereview-darwin-arm64",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-darwin-arm64",
      "name": "opencodereview-darwin-arm64"
     },
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/opencodereview-linux-amd64",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-linux-amd64",
      "name": "opencodereview-linux-amd64"
     },
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/opencodereview-linux-arm64",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-linux-arm64",
      "name": "opencodereview-linux-arm64"
     },
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/opencodereview-windows-amd64.exe",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-windows-amd64.exe",
      "name": "opencodereview-windows-amd64.exe"
     },
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/opencodereview-windows-arm64.exe",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-windows-arm64.exe",
      "name": "opencodereview-windows-arm64.exe"
     },
     {
-     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.1/sha256sum.txt",
+     "browser_download_url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/sha256sum.txt",
      "name": "sha256sum.txt"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-03T03:54:48Z",
+   "tag_name": "v1.14.8"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-02T09:50:52Z",
+   "tag_name": "v1.14.7"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T06:13:37Z",
+   "tag_name": "v1.14.6"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T13:43:53Z",
+   "tag_name": "v1.14.5"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-26T02:35:15Z",
+   "tag_name": "v1.14.4"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-24T08:25:00Z",
+   "tag_name": "v1.14.3"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-23T03:44:24Z",
+   "tag_name": "v1.14.2"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-11-22T09:42:28Z",
@@ -1105,6 +1154,13 @@
  "repo": "alibaba/open-code-review",
  "tag_dates": {},
  "tags": [
+  "v1.14.8",
+  "v1.14.7",
+  "v1.14.6",
+  "v1.14.5",
+  "v1.14.4",
+  "v1.14.3",
+  "v1.14.2",
   "v1.14.1",
   "v1.14.0",
   "v1.13.13",

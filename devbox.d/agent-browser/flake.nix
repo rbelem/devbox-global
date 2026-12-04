@@ -15,7 +15,7 @@
         "x86_64-linux" = "agent-browser-linux-x64";
       };
 
-      version = "0.43.0";
+      version = "0.45.0";
 
     in
     {
@@ -30,7 +30,7 @@
             }";
             sha256 =
               {
-                "x86_64-linux" = "sha256-jmnJ+2YlFMnPNuSRHpTpE3QroGblUQJIY1DgSd2EdhI=";
+                "x86_64-linux" = "sha256-Xv8rqquzN+xyjkVxzPsiitH7a6vOUp/K96YGL83sYIc=";
               }
               .${pkgs.stdenv.hostPlatform.system};
           };

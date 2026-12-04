@@ -15,7 +15,7 @@
       forAllSystems =
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
-      version = "0.5.0";
+      version = "0.6.0";
 
       # Rust target-triple naming; musl preferred on Linux (static-pie, no patchelf).
       systemToTarget = {
@@ -25,12 +25,12 @@
         "aarch64-darwin" = "aarch64-apple-darwin";
       };
 
-      # From GitHub release API assets[].digest (cli-v0.5.0).
+      # From GitHub release API assets[].digest (cli-v0.6.0).
       systemToHash = {
-        "x86_64-linux" = "sha256-Tk8UGDUR+NA0h8rZNUnJ246hA2CsAamqNYdrGEvD6gc=";
-        "aarch64-linux" = "sha256-fbBmWivcDJKH+IBqtXKiV//PuEnicpGxFAvUbiGmo0o=";
-        "x86_64-darwin" = "sha256-nyeDdnQfKXKhMBRGO99kUEugk4dzZKTBICzu48veR1Y=";
-        "aarch64-darwin" = "sha256-oWtmq502KQRdZj9kX9LCuPVEEWrDzJ77lLNIZ/z+F1Y=";
+        "x86_64-linux" = "sha256-WaTq0++OxukjmnHdKvxd2Mj2pFXgiIHXjyh3i+Ps7bc=";
+        "aarch64-linux" = "sha256-RGa39mP8toMJQi0/O0AebmFRCKKJNVjrOx3u+wQ1Ap0=";
+        "x86_64-darwin" = "sha256-/8SxEIqBBI2HeZALeRXhI1tJU2a6vy/nPBAO69WzIB0=";
+        "aarch64-darwin" = "sha256-55zL9hupG8QwQYk4Q1Am1sGKJzhrIC1xekIITd1diCg=";
       };
     in
     {

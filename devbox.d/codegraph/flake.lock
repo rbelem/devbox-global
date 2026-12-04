@@ -3,16 +3,16 @@
     "codegraph-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795187063,
-        "narHash": "sha256-V0Q/tivtO64vYkFOeWFXu1gGZCIAAtiT1Htz5xNkFns=",
+        "lastModified": 1796051337,
+        "narHash": "sha256-5F5H2RlEI7uf7ZEXG1woxoRGTSBwL7gIP3tvUdeTuAI=",
         "owner": "colbymchenry",
         "repo": "codegraph",
-        "rev": "461a5d87a873a4932997cd9a49042ab30e45a675",
+        "rev": "1dd70eb2f9987e2110f8962557f467f6107a94ae",
         "type": "github"
       },
       "original": {
         "owner": "colbymchenry",
-        "ref": "v1.6.4",
+        "ref": "v1.6.7",
         "repo": "codegraph",
         "type": "github"
       }

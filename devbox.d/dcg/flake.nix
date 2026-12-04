@@ -15,7 +15,7 @@
       forAllSystems =
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
-      version = "0.17.0";
+      version = "0.17.2";
 
       # Upstream ships Rust target-triple-named .tar.xz assets.
       # Note: x86_64-linux uses musl (statically linked), aarch64-linux uses gnu.
@@ -27,10 +27,10 @@
       };
 
       systemToHash = {
-        "x86_64-linux" = "sha256-UED9lbumimFSRF1x5oKy2k5QdspPUZYUaKLHeib++Vo=";
-        "aarch64-linux" = "sha256-b+khSEOAa4Vtp4Ulbm7mMuiHgEO92rYaonv+zwW+0X0=";
-        "x86_64-darwin" = "sha256-KEIBbBkU8PTHFWR5doFNBXS7AuVbGu+OZVCcZudUdtU=";
-        "aarch64-darwin" = "sha256-kNz8VcTJ9KXZSFuvUaW6Yd1T6xUqKYDlopeCjsN/Vig=";
+        "x86_64-linux" = "sha256-w5PU1WuMSB3qOEVuT4gptLtWPG9vtUFFc3SsS+mSjbQ=";
+        "aarch64-linux" = "sha256-HNWYkut8lUECaXmxjR1kzUxi+ckjs+t80Qb3UF/idiA=";
+        "x86_64-darwin" = "sha256-i6KP5nMEHaq4+60N/BLQ/GJptiTal5c+pR0kt2V2dT4=";
+        "aarch64-darwin" = "sha256-TDNUYAvuqZCWInsP91rdc6OjOn/Ao95KoEhTUC4+kJM=";
       };
     in
     {

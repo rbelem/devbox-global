@@ -14,12 +14,12 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          version = "1.9.0";
+          version = "1.10.0";
           src = pkgs.fetchFromGitHub {
             owner = "vercel-labs";
             repo = "skills";
             rev = "v${version}";
-            hash = "sha256-/Zz/qAxdWz1OhgqHAFjgZoLY59G7ixgNA5C07nlkMFo=";
+            hash = "sha256-HmMikRUdUd5zmeaA4cPoVmojmdSwabS4eTt+Zzh0FIM=";
           };
 
         in
@@ -38,7 +38,7 @@
               # raises ERR_PNPM_LOCKFILE_CONFIG_MISMATCH on it.
               # pnpm_9 is marked insecure in current nixpkgs.
               pnpm = pkgs.pnpm_10;
-              hash = "sha256-K/tkZqJQrQKQgmhzmpgaqD+CR1j0ozQbJKfZckg7nzw=";
+              hash = "sha256-t3fO8njlD9Aw8TSdXmcM44RoiaL2kbVQeo3MfwRf/IQ=";
             };
           });
         }

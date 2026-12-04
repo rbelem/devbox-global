@@ -6,7 +6,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     codegraph-src = {
-      url = "github:colbymchenry/codegraph/v1.6.4";
+      url = "github:colbymchenry/codegraph/v1.6.7";
       flake = false;
     };
   };
@@ -26,7 +26,7 @@
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
-      version = "1.6.4";
+      version = "1.6.7";
     in
     {
       packages = forAllSystems (
@@ -45,7 +45,7 @@
             #   1. Set to pkgs.lib.fakeHash
             #   2. Run: nix build "path:...#default"
             #   3. Replace with the hash from the error message
-            npmDepsHash = "sha256-8Jj2u885Qsv/FOwxJbIovFWcMVkOQl2ata+CN1qs/m4=";
+            npmDepsHash = "sha256-Y2t+Ayb4Hc3CqaxKwY9a8y2DxG44ThaYhX/XfKLAabo=";
 
             nodejs = pkgs.nodejs_22;
 

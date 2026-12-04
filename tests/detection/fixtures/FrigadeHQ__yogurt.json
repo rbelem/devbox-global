@@ -4,46 +4,334 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/latest-linux.yml",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/latest-linux.yml",
      "name": "latest-linux.yml"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/latest-mac.yml",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/latest-mac.yml",
      "name": "latest-mac.yml"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/latest.yml",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/latest.yml",
      "name": "latest.yml"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-linux-x86_64.AppImage",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-linux-x86_64-setup.AppImage",
+     "name": "Yogurt-linux-x86_64-setup.AppImage"
+    },
+    {
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-linux-x86_64.AppImage",
      "name": "Yogurt-linux-x86_64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-mac-arm64.dmg",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-mac-arm64.dmg",
      "name": "Yogurt-mac-arm64.dmg"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-mac-arm64.dmg.blockmap",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-mac-arm64.dmg.blockmap",
      "name": "Yogurt-mac-arm64.dmg.blockmap"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-mac-arm64.zip",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-mac-arm64.zip",
      "name": "Yogurt-mac-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-mac-arm64.zip.blockmap",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-mac-arm64.zip.blockmap",
      "name": "Yogurt-mac-arm64.zip.blockmap"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-windows-x64.exe",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-windows-x64-setup.exe",
+     "name": "Yogurt-windows-x64-setup.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-windows-x64.exe",
      "name": "Yogurt-windows-x64.exe"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.65/Yogurt-windows-x64.exe.blockmap",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.107/Yogurt-windows-x64.exe.blockmap",
      "name": "Yogurt-windows-x64.exe.blockmap"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-03T08:26:44Z",
+   "tag_name": "v0.3.107"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-03T02:28:45Z",
+   "tag_name": "v0.3.106"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-02T22:17:20Z",
+   "tag_name": "v0.3.105"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-02T15:39:01Z",
+   "tag_name": "v0.3.104"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-02T06:26:37Z",
+   "tag_name": "v0.3.103"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-02T01:24:28Z",
+   "tag_name": "v0.3.102"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-02T00:06:59Z",
+   "tag_name": "v0.3.101"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T15:24:31Z",
+   "tag_name": "v0.3.100"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T11:20:40Z",
+   "tag_name": "v0.3.99"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T06:19:48Z",
+   "tag_name": "v0.3.98"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T03:20:58Z",
+   "tag_name": "v0.3.97"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T01:07:57Z",
+   "tag_name": "v0.3.96"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T22:01:47Z",
+   "tag_name": "v0.3.95"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T10:13:30Z",
+   "tag_name": "v0.3.94"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T07:50:42Z",
+   "tag_name": "v0.3.93"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T03:46:49Z",
+   "tag_name": "v0.3.92"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T00:30:17Z",
+   "tag_name": "v0.3.91"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T22:06:19Z",
+   "tag_name": "v0.3.90"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T20:51:29Z",
+   "tag_name": "v0.3.89"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T19:42:01Z",
+   "tag_name": "v0.3.88"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T01:51:23Z",
+   "tag_name": "v0.3.87"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T00:32:57Z",
+   "tag_name": "v0.3.86"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T20:13:29Z",
+   "tag_name": "v0.3.84"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T09:10:36Z",
+   "tag_name": "v0.3.83"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T21:30:38Z",
+   "tag_name": "v0.3.82"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T20:07:17Z",
+   "tag_name": "v0.3.81"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T04:28:03Z",
+   "tag_name": "v0.3.80"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-26T06:34:31Z",
+   "tag_name": "v0.3.79"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-26T03:35:50Z",
+   "tag_name": "v0.3.78"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-25T22:15:46Z",
+   "tag_name": "v0.3.77"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-25T03:56:18Z",
+   "tag_name": "v0.3.76"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-24T23:00:24Z",
+   "tag_name": "v0.3.75"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-24T16:50:42Z",
+   "tag_name": "v0.3.73"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-24T06:19:50Z",
+   "tag_name": "v0.3.72"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-24T01:22:52Z",
+   "tag_name": "v0.3.71"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-23T21:00:55Z",
+   "tag_name": "v0.3.70"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-23T16:24:40Z",
+   "tag_name": "v0.3.69"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-23T11:04:51Z",
+   "tag_name": "v0.3.68"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-23T08:57:08Z",
+   "tag_name": "v0.3.67"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-23T06:38:57Z",
+   "tag_name": "v0.3.66"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-11-22T15:50:10Z",
@@ -487,6 +775,48 @@
  "repo": "FrigadeHQ/yogurt",
  "tag_dates": {},
  "tags": [
+  "v0.3.107",
+  "v0.3.106",
+  "v0.3.105",
+  "v0.3.104",
+  "v0.3.103",
+  "v0.3.102",
+  "v0.3.101",
+  "v0.3.100",
+  "v0.3.99",
+  "v0.3.98",
+  "v0.3.97",
+  "v0.3.96",
+  "v0.3.95",
+  "v0.3.94",
+  "v0.3.93",
+  "v0.3.92",
+  "v0.3.91",
+  "v0.3.90",
+  "v0.3.89",
+  "v0.3.88",
+  "v0.3.87",
+  "v0.3.86",
+  "v0.3.85",
+  "v0.3.84",
+  "v0.3.83",
+  "v0.3.82",
+  "v0.3.81",
+  "v0.3.80",
+  "v0.3.79",
+  "v0.3.78",
+  "v0.3.77",
+  "v0.3.76",
+  "v0.3.75",
+  "v0.3.74",
+  "v0.3.73",
+  "v0.3.72",
+  "v0.3.71",
+  "v0.3.70",
+  "v0.3.69",
+  "v0.3.68",
+  "v0.3.67",
+  "v0.3.66",
   "v0.3.65",
   "v0.3.64",
   "v0.3.63",

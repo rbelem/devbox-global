@@ -13,7 +13,7 @@
       forAllSystems =
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
-      version = "1.3.1";
+      version = "1.4.0";
 
       # Map nix system to agent-desktop release asset name
       systemToTarget = {
@@ -22,8 +22,8 @@
       };
 
       systemToHash = {
-        "x86_64-linux" = "sha256-yne2t1A07rEuU33YwKTyo0JBGSU/OLfmvXm6DS/vEmQ=";
-        "aarch64-linux" = "sha256-Q4mQpwP76xl3VZbDQcNwFDXoCtv6Gy9kuC/xdWfVVzs=";
+        "x86_64-linux" = "sha256-9gLMjDM3Spm9sD2a8+vhq8NrAhbRjGkUy3gJYBOc9vM=";
+        "aarch64-linux" = "sha256-QBMsfrbZ5DkxN7pqZwCEjDEUlmzXX+pFYYu9cuC+iY0=";
       };
     in
     {

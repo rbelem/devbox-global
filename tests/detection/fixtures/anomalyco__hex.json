@@ -2,6 +2,523 @@
  "default_branch": "dev",
  "releases": [
   {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/model-cleanup-tagger-2/HexCleanupTagger-2-macos.zip",
+     "name": "HexCleanupTagger-2-macos.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/model-cleanup-tagger-2/HexCleanupTagger-2-onnx.zip",
+     "name": "HexCleanupTagger-2-onnx.zip"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-03T00:05:06Z",
+   "tag_name": "model-cleanup-tagger-2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-02T00:06:09Z",
+   "tag_name": "ios-beta-f27d51d246e7"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-03T00:06:58Z",
+   "tag_name": "ios-beta-be9ff4512b96"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2675/HexPreview-0.2.3-preview.2675.apk",
+     "name": "HexPreview-0.2.3-preview.2675.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2675/HexPreview-0.2.3-preview.2675.apk.sha256",
+     "name": "HexPreview-0.2.3-preview.2675.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-02T13:20:03Z",
+   "tag_name": "android-preview-2675"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-01T18:03:37Z",
+   "tag_name": "ios-beta-024ccec21cdc"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-30T18:02:39Z",
+   "tag_name": "ios-beta-921d05d00957"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-29T18:02:52Z",
+   "tag_name": "ios-beta-6f541b186d4b"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T18:55:41Z",
+   "tag_name": "ios-beta-06ac30afaae2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-29T00:05:05Z",
+   "tag_name": "ios-beta-d5ba195d212f"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-linux-arm64",
+     "name": "hex-3.5.2-linux-arm64"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-linux-arm64.deb",
+     "name": "hex-3.5.2-linux-arm64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-linux-arm64.rpm",
+     "name": "hex-3.5.2-linux-arm64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-linux-x64",
+     "name": "hex-3.5.2-linux-x64"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-linux-x64.deb",
+     "name": "hex-3.5.2-linux-x64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-linux-x64.rpm",
+     "name": "hex-3.5.2-linux-x64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-macos-arm64.dmg",
+     "name": "hex-3.5.2-macos-arm64.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-macos-arm64.zip",
+     "name": "hex-3.5.2-macos-arm64.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-windows-arm64.com",
+     "name": "hex-3.5.2-windows-arm64.com"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-windows-arm64.exe",
+     "name": "hex-3.5.2-windows-arm64.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-windows-x64.com",
+     "name": "hex-3.5.2-windows-x64.com"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-windows-x64.exe",
+     "name": "hex-3.5.2-windows-x64.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-setup-3.5.2-windows-arm64.exe",
+     "name": "hex-setup-3.5.2-windows-arm64.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-setup-3.5.2-windows-x64.exe",
+     "name": "hex-setup-3.5.2-windows-x64.exe"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T05:01:54Z",
+   "tag_name": "v3.5.2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-26T23:34:09Z",
+   "tag_name": "v3.5.1"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-26T06:30:45Z",
+   "tag_name": "v3.5.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-11T04:30:30Z",
+   "tag_name": "v3.4.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-02T16:43:16Z",
+   "tag_name": "v3.3.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-01T22:43:34Z",
+   "tag_name": "v3.2.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-01T16:56:08Z",
+   "tag_name": "v3.1.2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-01T05:43:55Z",
+   "tag_name": "v3.1.1"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-01T01:39:49Z",
+   "tag_name": "v3.1.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-10-31T00:38:49Z",
+   "tag_name": "v3.0.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-27T18:02:32Z",
+   "tag_name": "ios-beta-f5819f4c4cad"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-26T00:39:58Z",
+   "tag_name": "ios-beta-1bbac9774186"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-21T06:24:50Z",
+   "tag_name": "ios-beta-1b44779efbb7"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-26T00:04:49Z",
+   "tag_name": "ios-beta-c583d2d7c140"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-25T16:01:38Z",
+   "tag_name": "ios-beta-a394af280f12"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-25T18:02:47Z",
+   "tag_name": "ios-beta-4c07a743dabb"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-21T04:11:26Z",
+   "tag_name": "ios-beta-4aa8418bfe56"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2467/HexPreview-0.2.2-preview.2467.apk",
+     "name": "HexPreview-0.2.2-preview.2467.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2467/HexPreview-0.2.2-preview.2467.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2467.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-25T14:16:36Z",
+   "tag_name": "android-preview-2467"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2448/HexPreview-0.2.2-preview.2448.apk",
+     "name": "HexPreview-0.2.2-preview.2448.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2448/HexPreview-0.2.2-preview.2448.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2448.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-25T01:16:24Z",
+   "tag_name": "android-preview-2448"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-25T00:04:53Z",
+   "tag_name": "ios-beta-991c8998186b"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-24T18:03:03Z",
+   "tag_name": "ios-beta-28de8839e733"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2412/HexPreview-0.2.2-preview.2412.apk",
+     "name": "HexPreview-0.2.2-preview.2412.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2412/HexPreview-0.2.2-preview.2412.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2412.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-24T21:16:17Z",
+   "tag_name": "android-preview-2412"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2409/HexPreview-0.2.2-preview.2409.apk",
+     "name": "HexPreview-0.2.2-preview.2409.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2409/HexPreview-0.2.2-preview.2409.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2409.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-24T20:16:14Z",
+   "tag_name": "android-preview-2409"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2397/HexPreview-0.2.2-preview.2397.apk",
+     "name": "HexPreview-0.2.2-preview.2397.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2397/HexPreview-0.2.2-preview.2397.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2397.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-24T17:23:57Z",
+   "tag_name": "android-preview-2397"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2385/HexPreview-0.2.2-preview.2385.apk",
+     "name": "HexPreview-0.2.2-preview.2385.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2385/HexPreview-0.2.2-preview.2385.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2385.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-24T15:16:46Z",
+   "tag_name": "android-preview-2385"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2348/HexPreview-0.2.2-preview.2348.apk",
+     "name": "HexPreview-0.2.2-preview.2348.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2348/HexPreview-0.2.2-preview.2348.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2348.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-24T02:07:06Z",
+   "tag_name": "android-preview-2348"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T22:29:13Z",
+   "tag_name": "ios-beta-bdfd595aae6a"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T21:01:24Z",
+   "tag_name": "ios-beta-b99f938bf638"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T18:03:09Z",
+   "tag_name": "ios-beta-8d8b5867e318"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T08:48:20Z",
+   "tag_name": "ios-beta-8a4216fdbbd4"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2332/HexPreview-0.2.2-preview.2332.apk",
+     "name": "HexPreview-0.2.2-preview.2332.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2332/HexPreview-0.2.2-preview.2332.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2332.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T22:16:12Z",
+   "tag_name": "android-preview-2332"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2325/HexPreview-0.2.2-preview.2325.apk",
+     "name": "HexPreview-0.2.2-preview.2325.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2325/HexPreview-0.2.2-preview.2325.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2325.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T20:16:19Z",
+   "tag_name": "android-preview-2325"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2314/HexPreview-0.2.2-preview.2314.apk",
+     "name": "HexPreview-0.2.2-preview.2314.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2314/HexPreview-0.2.2-preview.2314.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2314.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T18:16:16Z",
+   "tag_name": "android-preview-2314"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2305/HexPreview-0.2.2-preview.2305.apk",
+     "name": "HexPreview-0.2.2-preview.2305.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/android-preview-2305/HexPreview-0.2.2-preview.2305.apk.sha256",
+     "name": "HexPreview-0.2.2-preview.2305.apk.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T17:17:09Z",
+   "tag_name": "android-preview-2305"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T15:22:02Z",
+   "tag_name": "ios-beta-fd4e98bb8b82"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T23:04:19Z",
+   "tag_name": "ios-beta-fb5f79e75ff2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T19:49:40Z",
+   "tag_name": "ios-beta-ef133b8a4f12"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T03:32:20Z",
+   "tag_name": "ios-beta-c7e96f1808b1"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-23T00:05:11Z",
+   "tag_name": "ios-beta-ba02048c098c"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T18:02:35Z",
+   "tag_name": "ios-beta-ad7b07338b7f"
+  },
+  {
    "assets": [],
    "draft": false,
    "prerelease": true,
@@ -12,8 +529,162 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
+   "published_at": "2026-11-21T06:59:16Z",
+   "tag_name": "ios-beta-a5de693a2c86"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T19:13:41Z",
+   "tag_name": "ios-beta-a0d72ab4bcee"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T11:46:06Z",
+   "tag_name": "ios-beta-994b34698248"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T10:10:10Z",
+   "tag_name": "ios-beta-9588830c7e01"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T19:41:28Z",
+   "tag_name": "ios-beta-92344726c194"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T15:45:41Z",
+   "tag_name": "ios-beta-90a10a522246"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T21:01:30Z",
+   "tag_name": "ios-beta-8675f94d37d6"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T17:19:13Z",
+   "tag_name": "ios-beta-7e4ee0b483c2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-21T10:40:10Z",
+   "tag_name": "ios-beta-7ff7a0504530"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T20:52:51Z",
+   "tag_name": "ios-beta-7948eeaca52d"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
    "published_at": "2026-11-22T02:30:26Z",
    "tag_name": "ios-beta-742516b5801e"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T17:05:46Z",
+   "tag_name": "ios-beta-6776e90841c7"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T18:13:03Z",
+   "tag_name": "ios-beta-62ba0b498404"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-21T08:32:24Z",
+   "tag_name": "ios-beta-62f2064db18c"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T18:48:08Z",
+   "tag_name": "ios-beta-5467eca7d024"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T18:40:53Z",
+   "tag_name": "ios-beta-3f3534858164"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T11:42:32Z",
+   "tag_name": "ios-beta-393dad067c34"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T19:21:52Z",
+   "tag_name": "ios-beta-339a5caa56a2"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T13:56:39Z",
+   "tag_name": "ios-beta-261516818acb"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T08:22:11Z",
+   "tag_name": "ios-beta-10d64004d17a"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T23:32:42Z",
+   "tag_name": "ios-beta-1091f52f7961"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T19:46:33Z",
+   "tag_name": "ios-beta-10614acea7fb"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-11-22T06:47:53Z",
+   "tag_name": "ios-beta-048a47518bfb"
   },
   {
    "assets": [],
@@ -187,13 +858,6 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-21T06:59:16Z",
-   "tag_name": "ios-beta-a5de693a2c86"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-21T14:59:49Z",
    "tag_name": "ios-beta-976267e6a1cd"
   },
@@ -210,20 +874,6 @@
    "prerelease": true,
    "published_at": "2026-11-21T03:28:03Z",
    "tag_name": "ios-beta-9427d069bf11"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-21T05:24:57Z",
-   "tag_name": "ios-beta-8c93f6f59372"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-22T00:05:05Z",
-   "tag_name": "ios-beta-8ad758c3c502"
   },
   {
    "assets": [],
@@ -264,13 +914,6 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-21T10:40:10Z",
-   "tag_name": "ios-beta-7ff7a0504530"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-21T03:01:49Z",
    "tag_name": "ios-beta-71b5a8ecf0ea"
   },
@@ -292,22 +935,8 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-21T08:32:24Z",
-   "tag_name": "ios-beta-62f2064db18c"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-21T03:17:08Z",
    "tag_name": "ios-beta-5552df8a3f0c"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-21T04:11:26Z",
-   "tag_name": "ios-beta-4aa8418bfe56"
   },
   {
    "assets": [],
@@ -376,13 +1005,6 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-21T06:24:50Z",
-   "tag_name": "ios-beta-1b44779efbb7"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-21T17:43:46Z",
    "tag_name": "ios-beta-197471781ba2"
   },
@@ -397,6 +1019,13 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
+   "published_at": "2026-11-21T01:13:45Z",
+   "tag_name": "ios-beta-00c8790109bf"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
    "published_at": "2026-11-21T03:25:23Z",
    "tag_name": "ios-beta-05849318bdee"
   },
@@ -406,13 +1035,6 @@
    "prerelease": true,
    "published_at": "2026-11-21T14:32:16Z",
    "tag_name": "ios-beta-0226b1667d63"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-21T01:13:45Z",
-   "tag_name": "ios-beta-00c8790109bf"
   },
   {
    "assets": [
@@ -542,20 +1164,6 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-20T11:47:53Z",
-   "tag_name": "ios-beta-8c7d01672ea9"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T14:46:16Z",
-   "tag_name": "ios-beta-8b8b6fc0ef6d"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-20T23:05:04Z",
    "tag_name": "ios-beta-7894cac95151"
   },
@@ -565,20 +1173,6 @@
    "prerelease": true,
    "published_at": "2026-11-20T22:20:02Z",
    "tag_name": "ios-beta-71264ba1d06b"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T16:26:49Z",
-   "tag_name": "ios-beta-6d2035eca2da"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T14:33:43Z",
-   "tag_name": "ios-beta-6ab53fff1ec9"
   },
   {
    "assets": [],
@@ -675,36 +1269,8 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-20T23:54:00Z",
-   "tag_name": "ios-beta-2ef08aa491a5"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T17:00:33Z",
-   "tag_name": "ios-beta-2e7fc060ed2d"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-20T13:28:06Z",
    "tag_name": "ios-beta-221b6a45fc82"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T14:40:05Z",
-   "tag_name": "ios-beta-1ede7bb79283"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T16:04:54Z",
-   "tag_name": "ios-beta-1e353d53b090"
   },
   {
    "assets": [],
@@ -738,27 +1304,6 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-20T20:27:06Z",
-   "tag_name": "ios-beta-0e0a9bc5e3ca"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T13:42:07Z",
-   "tag_name": "ios-beta-0aa6fb8fea08"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-20T22:31:25Z",
-   "tag_name": "ios-beta-08cd058df870"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-19T21:07:15Z",
    "tag_name": "ios-beta-d02d8515d643"
   },
@@ -768,13 +1313,6 @@
    "prerelease": true,
    "published_at": "2026-11-19T19:54:56Z",
    "tag_name": "ios-beta-b786299a7b9b"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-19T16:54:09Z",
-   "tag_name": "ios-beta-8bc6e45a6b28"
   },
   {
    "assets": [],
@@ -794,13 +1332,6 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-19T21:20:52Z",
-   "tag_name": "ios-beta-2c80cd400dc1"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-19T23:58:34Z",
    "tag_name": "ios-beta-232be8ce4b6f"
   },
@@ -808,415 +1339,8 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
-   "published_at": "2026-11-19T21:12:47Z",
-   "tag_name": "ios-beta-0c9fa9cddf87"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": true,
    "published_at": "2026-11-19T21:17:21Z",
    "tag_name": "ios-beta-011da1b38c1b"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-linux-arm64",
-     "name": "hex-3.4.0-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-linux-arm64.deb",
-     "name": "hex-3.4.0-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-linux-arm64.rpm",
-     "name": "hex-3.4.0-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-linux-x64",
-     "name": "hex-3.4.0-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-linux-x64.deb",
-     "name": "hex-3.4.0-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-linux-x64.rpm",
-     "name": "hex-3.4.0-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-macos-arm64.dmg",
-     "name": "hex-3.4.0-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-macos-arm64.zip",
-     "name": "hex-3.4.0-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-windows-arm64.com",
-     "name": "hex-3.4.0-windows-arm64.com"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-windows-arm64.exe",
-     "name": "hex-3.4.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-windows-x64.com",
-     "name": "hex-3.4.0-windows-x64.com"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-windows-x64.exe",
-     "name": "hex-3.4.0-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-setup-3.4.0-windows-arm64.exe",
-     "name": "hex-setup-3.4.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-setup-3.4.0-windows-x64.exe",
-     "name": "hex-setup-3.4.0-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-11-11T04:30:30Z",
-   "tag_name": "v3.4.0"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-linux-arm64",
-     "name": "hex-3.3.0-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-linux-arm64.deb",
-     "name": "hex-3.3.0-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-linux-arm64.rpm",
-     "name": "hex-3.3.0-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-linux-x64",
-     "name": "hex-3.3.0-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-linux-x64.deb",
-     "name": "hex-3.3.0-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-linux-x64.rpm",
-     "name": "hex-3.3.0-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-macos-arm64.dmg",
-     "name": "hex-3.3.0-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-macos-arm64.zip",
-     "name": "hex-3.3.0-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-windows-arm64.exe",
-     "name": "hex-3.3.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-3.3.0-windows-x64.exe",
-     "name": "hex-3.3.0-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-setup-3.3.0-windows-arm64.exe",
-     "name": "hex-setup-3.3.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.3.0/hex-setup-3.3.0-windows-x64.exe",
-     "name": "hex-setup-3.3.0-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-11-02T16:43:16Z",
-   "tag_name": "v3.3.0"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-linux-arm64",
-     "name": "hex-3.2.0-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-linux-arm64.deb",
-     "name": "hex-3.2.0-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-linux-arm64.rpm",
-     "name": "hex-3.2.0-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-linux-x64",
-     "name": "hex-3.2.0-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-linux-x64.deb",
-     "name": "hex-3.2.0-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-linux-x64.rpm",
-     "name": "hex-3.2.0-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-macos-arm64.dmg",
-     "name": "hex-3.2.0-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-macos-arm64.zip",
-     "name": "hex-3.2.0-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-windows-arm64.exe",
-     "name": "hex-3.2.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-3.2.0-windows-x64.exe",
-     "name": "hex-3.2.0-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-setup-3.2.0-windows-arm64.exe",
-     "name": "hex-setup-3.2.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.2.0/hex-setup-3.2.0-windows-x64.exe",
-     "name": "hex-setup-3.2.0-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-11-01T22:43:34Z",
-   "tag_name": "v3.2.0"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-linux-arm64",
-     "name": "hex-3.1.2-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-linux-arm64.deb",
-     "name": "hex-3.1.2-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-linux-arm64.rpm",
-     "name": "hex-3.1.2-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-linux-x64",
-     "name": "hex-3.1.2-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-linux-x64.deb",
-     "name": "hex-3.1.2-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-linux-x64.rpm",
-     "name": "hex-3.1.2-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-macos-arm64.dmg",
-     "name": "hex-3.1.2-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-macos-arm64.zip",
-     "name": "hex-3.1.2-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-windows-arm64.exe",
-     "name": "hex-3.1.2-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-3.1.2-windows-x64.exe",
-     "name": "hex-3.1.2-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-setup-3.1.2-windows-arm64.exe",
-     "name": "hex-setup-3.1.2-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.2/hex-setup-3.1.2-windows-x64.exe",
-     "name": "hex-setup-3.1.2-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-11-01T16:56:08Z",
-   "tag_name": "v3.1.2"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-linux-arm64",
-     "name": "hex-3.1.1-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-linux-arm64.deb",
-     "name": "hex-3.1.1-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-linux-arm64.rpm",
-     "name": "hex-3.1.1-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-linux-x64",
-     "name": "hex-3.1.1-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-linux-x64.deb",
-     "name": "hex-3.1.1-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-linux-x64.rpm",
-     "name": "hex-3.1.1-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-macos-arm64.dmg",
-     "name": "hex-3.1.1-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-macos-arm64.zip",
-     "name": "hex-3.1.1-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-windows-arm64.exe",
-     "name": "hex-3.1.1-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-3.1.1-windows-x64.exe",
-     "name": "hex-3.1.1-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-setup-3.1.1-windows-arm64.exe",
-     "name": "hex-setup-3.1.1-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.1/hex-setup-3.1.1-windows-x64.exe",
-     "name": "hex-setup-3.1.1-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-11-01T05:43:55Z",
-   "tag_name": "v3.1.1"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-linux-arm64",
-     "name": "hex-3.1.0-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-linux-arm64.deb",
-     "name": "hex-3.1.0-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-linux-arm64.rpm",
-     "name": "hex-3.1.0-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-linux-x64",
-     "name": "hex-3.1.0-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-linux-x64.deb",
-     "name": "hex-3.1.0-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-linux-x64.rpm",
-     "name": "hex-3.1.0-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-macos-arm64.dmg",
-     "name": "hex-3.1.0-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-macos-arm64.zip",
-     "name": "hex-3.1.0-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-windows-arm64.exe",
-     "name": "hex-3.1.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-3.1.0-windows-x64.exe",
-     "name": "hex-3.1.0-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-setup-3.1.0-windows-arm64.exe",
-     "name": "hex-setup-3.1.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.1.0/hex-setup-3.1.0-windows-x64.exe",
-     "name": "hex-setup-3.1.0-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-11-01T01:39:49Z",
-   "tag_name": "v3.1.0"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/hex-3.0.0-linux-arm64",
-     "name": "hex-3.0.0-linux-arm64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/hex-3.0.0-linux-arm64.deb",
-     "name": "hex-3.0.0-linux-arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/hex-3.0.0-linux-arm64.rpm",
-     "name": "hex-3.0.0-linux-arm64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/hex-3.0.0-linux-x64",
-     "name": "hex-3.0.0-linux-x64"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/hex-3.0.0-linux-x64.deb",
-     "name": "hex-3.0.0-linux-x64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/hex-3.0.0-linux-x64.rpm",
-     "name": "hex-3.0.0-linux-x64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/Hex-3.0.0-macos-arm64.dmg",
-     "name": "Hex-3.0.0-macos-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/Hex-3.0.0-macos-arm64.zip",
-     "name": "Hex-3.0.0-macos-arm64.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/Hex-3.0.0-windows-arm64.exe",
-     "name": "Hex-3.0.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/Hex-3.0.0-windows-x64.exe",
-     "name": "Hex-3.0.0-windows-x64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/Hex-Setup-3.0.0-windows-arm64.exe",
-     "name": "Hex-Setup-3.0.0-windows-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.0.0/Hex-Setup-3.0.0-windows-x64.exe",
-     "name": "Hex-Setup-3.0.0-windows-x64.exe"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-10-31T00:38:49Z",
-   "tag_name": "v3.0.0"
   },
   {
    "assets": [
@@ -1243,76 +1367,11 @@
    "tag_name": "app-v2.3.1"
   },
   {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.3.0/HEX-2.3.0-arm64.dmg",
-     "name": "HEX-2.3.0-arm64.dmg"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.3.0/HEX-2.3.0-x86_64-linux",
-     "name": "HEX-2.3.0-x86_64-linux"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.3.0/HEX-Setup-2.3.0-arm64.exe",
-     "name": "HEX-Setup-2.3.0-arm64.exe"
-    },
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.3.0/HEX-Setup-2.3.0-x64.exe",
-     "name": "HEX-Setup-2.3.0-x64.exe"
-    }
-   ],
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-10-19T20:23:43Z",
    "tag_name": "app-v2.3.0"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.2.0/HEX-2.2.0-arm64.dmg",
-     "name": "HEX-2.2.0-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-10-16T21:47:17Z",
-   "tag_name": "app-v2.2.0"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.25/HEX-2.1.25-arm64.dmg",
-     "name": "HEX-2.1.25-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-10-07T20:36:06Z",
-   "tag_name": "app-v2.1.25"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.24/HEX-2.1.24-arm64.dmg",
-     "name": "HEX-2.1.24-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-10-03T20:17:27Z",
-   "tag_name": "app-v2.1.24"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.23/HEX-2.1.23-arm64.dmg",
-     "name": "HEX-2.1.23-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-10-02T22:32:38Z",
-   "tag_name": "app-v2.1.23"
   },
   {
    "assets": [],
@@ -1322,121 +1381,19 @@
    "tag_name": "@kitlangton/hex@0.3.1"
   },
   {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.22/HEX-2.1.22-arm64.dmg",
-     "name": "HEX-2.1.22-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-23T04:36:11Z",
-   "tag_name": "app-v2.1.22"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.21/HEX-2.1.21-arm64.dmg",
-     "name": "HEX-2.1.21-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-23T00:12:28Z",
-   "tag_name": "app-v2.1.21"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.20/HEX-2.1.20-arm64.dmg",
-     "name": "HEX-2.1.20-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-19T19:40:35Z",
-   "tag_name": "app-v2.1.20"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.19/HEX-2.1.19-arm64.dmg",
-     "name": "HEX-2.1.19-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-18T20:46:21Z",
-   "tag_name": "app-v2.1.19"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.18/HEX-2.1.18-arm64.dmg",
-     "name": "HEX-2.1.18-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-15T03:53:28Z",
-   "tag_name": "app-v2.1.18"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.17/HEX-2.1.17-arm64.dmg",
-     "name": "HEX-2.1.17-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-11T19:06:26Z",
-   "tag_name": "app-v2.1.17"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/app-v2.1.16/HEX-2.1.16-arm64.dmg",
-     "name": "HEX-2.1.16-arm64.dmg"
-    }
-   ],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-09-11T18:43:26Z",
-   "tag_name": "app-v2.1.16"
-  },
-  {
    "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-08-31T23:12:44Z",
    "tag_name": "@kitlangton/hex@0.3.0"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-08-28T20:27:24Z",
-   "tag_name": "@kitlangton/hex@0.2.2"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-08-27T23:42:01Z",
-   "tag_name": "@kitlangton/hex@0.2.1"
-  },
-  {
-   "assets": [],
-   "draft": false,
-   "prerelease": false,
-   "published_at": "2026-08-07T00:11:35Z",
-   "tag_name": "@kitlangton/hex@0.2.0"
   }
  ],
  "repo": "anomalyco/hex",
  "tag_dates": {},
  "tags": [
+  "v3.5.2",
+  "v3.5.1",
+  "v3.5.0",
   "v3.4.0",
   "v3.3.0",
   "v3.2.0",
@@ -1444,22 +1401,25 @@
   "v3.1.1",
   "v3.1.0",
   "v3.0.0",
+  "model-cleanup-tagger-2",
   "@kitlangton/hex@0.3.1",
   "@kitlangton/hex@0.3.0",
-  "@kitlangton/hex@0.2.2",
-  "@kitlangton/hex@0.2.1",
-  "@kitlangton/hex@0.2.0",
   "ios-model-cleanup-tagger-1",
   "ios-beta-ff9aeec98994",
+  "ios-beta-fd4e98bb8b82",
   "ios-beta-fbcec374645d",
+  "ios-beta-fb5f79e75ff2",
   "ios-beta-fad11cbfc80e",
   "ios-beta-f11913272ec9",
   "ios-beta-f3118747a044",
+  "ios-beta-f5819f4c4cad",
   "ios-beta-f82adb826fa2",
   "ios-beta-f78d6c948a3d",
+  "ios-beta-f27d51d246e7",
   "ios-beta-efd5cea0a388",
   "ios-beta-efbc618b2c48",
   "ios-beta-efb7dcafb53c",
+  "ios-beta-ef133b8a4f12",
   "ios-beta-edeccfcdeb95",
   "ios-beta-e6319e98bed6",
   "ios-beta-e90d9b4b8258",
@@ -1471,6 +1431,7 @@
   "ios-beta-dcc8479cc248",
   "ios-beta-d21699b8966e",
   "ios-beta-d65f5f76f091",
+  "ios-beta-d5ba195d212f",
   "ios-beta-d02d8515d643",
   "ios-beta-cc752905516a",
   "ios-beta-cc3074bd5c6e",
@@ -1478,28 +1439,40 @@
   "ios-beta-c8444c06015a",
   "ios-beta-c5400a4686e7",
   "ios-beta-c930f1e9cd3a",
+  "ios-beta-c583d2d7c140",
+  "ios-beta-c7e96f1808b1",
   "ios-beta-c2cae93d61e1",
   "ios-beta-c0f15f7689a4",
+  "ios-beta-be9ff4512b96",
+  "ios-beta-bdfd595aae6a",
   "ios-beta-bba07c640b05",
   "ios-beta-bb50edc03494",
+  "ios-beta-ba02048c098c",
   "ios-beta-b786299a7b9b",
   "ios-beta-b6024b2001c7",
   "ios-beta-b849b63f0170",
   "ios-beta-b719d45e5361",
+  "ios-beta-b99f938bf638",
   "ios-beta-b4f7606e2091",
-  "ios-beta-appstore-1.0.2",
-  "ios-beta-appstore-1.0.1",
-  "ios-beta-appstore-1.0.0",
+  "ios-beta-appstore-1.0.5",
+  "ios-beta-appstore-1.0.4",
   "ios-beta-appstore-0.2.2",
   "ios-beta-appstore-0.2.1",
+  "ios-beta-ae737f38c4c8",
   "ios-beta-ae6eca79ed02",
+  "ios-beta-ad7b07338b7f",
   "ios-beta-acf0f2b77a09",
+  "ios-beta-a394af280f12",
   "ios-beta-a76d240c5aa3",
   "ios-beta-a5de693a2c86",
   "ios-beta-a5adb4c23b5c",
+  "ios-beta-a0d72ab4bcee",
   "ios-beta-361978579da9",
+  "ios-beta-261516818acb",
   "ios-beta-197471781ba2",
+  "ios-beta-92344726c194",
   "ios-beta-33727933b099",
+  "ios-beta-9588830c7e01",
   "ios-beta-05849318bdee",
   "ios-beta-976267e6a1cd",
   "ios-beta-811881e98ee1",
@@ -1510,78 +1483,89 @@
   "ios-beta-24918c69fae6",
   "ios-beta-15965d562568",
   "ios-beta-15186d041978",
+  "ios-beta-10614acea7fb",
   "ios-beta-9427d069bf11",
   "ios-beta-8878c0a200b8",
+  "ios-beta-8675f94d37d6",
+  "ios-beta-7948eeaca52d",
   "ios-beta-7894cac95151",
+  "ios-beta-6776e90841c7",
   "ios-beta-5552df8a3f0c",
+  "ios-beta-5467eca7d024",
   "ios-beta-3302fb4c0bef",
   "ios-beta-2863cd650767",
+  "ios-beta-2548a1b876c4",
   "ios-beta-1856f0435bf9",
+  "ios-beta-1091f52f7961",
+  "ios-beta-994b34698248",
+  "ios-beta-991c8998186b",
+  "ios-beta-921d05d00957",
   "ios-beta-667f77182542",
   "ios-beta-635a6c5a2ede",
   "ios-beta-550eccd970a3",
   "ios-beta-415cbf63730c",
+  "ios-beta-393dad067c34",
   "ios-beta-392bf0f9c276",
   "ios-beta-366ebc725ddc",
   "ios-beta-359b7c4d9e81",
+  "ios-beta-339a5caa56a2",
   "ios-beta-232be8ce4b6f",
   "ios-beta-0226b1667d63",
   "ios-beta-221b6a45fc82",
   "ios-beta-178c16fdc52e",
   "ios-beta-96b4f365d4a3",
+  "ios-beta-90a10a522246",
   "ios-beta-87ab5fd85f8d",
   "ios-beta-82f1c473df28",
   "ios-beta-71b5a8ecf0ea",
   "ios-beta-65a2e04e3de2",
   "ios-beta-64c028c5194b",
   "ios-beta-62f2064db18c",
+  "ios-beta-62ba0b498404",
   "ios-beta-51f0c483dd49",
+  "ios-beta-048a47518bfb",
   "ios-beta-46eba3d70d28",
   "ios-beta-43cd82d6d9a6",
   "ios-beta-42e6e8e12d24",
   "ios-beta-35cea0ed311d",
   "ios-beta-33c2a4ed3a88",
+  "ios-beta-28de8839e733",
   "ios-beta-25a96a8f835c",
+  "ios-beta-024ccec21cdc",
   "ios-beta-011da1b38c1b",
+  "ios-beta-10d64004d17a",
   "ios-beta-9d26cbdb873a",
   "ios-beta-9a06976d0e1e",
+  "ios-beta-8d8b5867e318",
   "ios-beta-08cd058df870",
-  "ios-beta-8c93f6f59372",
-  "ios-beta-8c7d01672ea9",
-  "ios-beta-8bc6e45a6b28",
-  "ios-beta-8b8b6fc0ef6d",
-  "ios-beta-8ad758c3c502",
   "ios-beta-7ff7a0504530",
-  "ios-beta-6d2035eca2da",
-  "ios-beta-6ab53fff1ec9",
+  "ios-beta-7e4ee0b483c2",
+  "ios-beta-6f541b186d4b",
+  "ios-beta-6e237bea1c30",
   "ios-beta-5ce7cf836293",
   "ios-beta-5b35eb98f55b",
+  "ios-beta-4c07a743dabb",
   "ios-beta-4aa8418bfe56",
+  "ios-beta-3f3534858164",
   "ios-beta-2ef08aa491a5",
   "ios-beta-2e7fc060ed2d",
-  "ios-beta-2c80cd400dc1",
-  "ios-beta-2a023f9122a5",
-  "ios-beta-2a7b12bfa602",
   "ios-beta-1ede7bb79283",
   "ios-beta-1e353d53b090",
-  "ios-beta-1b44779efbb7",
   "ios-beta-0e7a1030a904",
   "ios-beta-0e0a9bc5e3ca",
-  "ios-beta-00c8790109bf",
-  "ios-beta-0c9fa9cddf87",
-  "ios-beta-0aa6fb8fea08",
   "app-v2.3.1",
   "app-v2.3.0",
-  "app-v2.2.0",
-  "app-v2.1.25",
-  "app-v2.1.24",
-  "app-v2.1.23",
-  "app-v2.1.22",
-  "app-v2.1.21",
-  "app-v2.1.20",
-  "app-v2.1.19",
-  "app-v2.1.18",
-  "app-v2.1.17",
-  "app-v2.1.16"
+  "android-preview-2675",
+  "android-preview-2467",
+  "android-preview-2448",
+  "android-preview-2412",
+  "android-preview-2409",
+  "android-preview-2397",
+  "android-preview-2385",
+  "android-preview-2348",
+  "android-preview-2332",
+  "android-preview-2325",
+  "android-preview-2314",
+  "android-preview-2305"
  ]
 }

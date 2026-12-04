@@ -16,21 +16,21 @@
 # installed  the version the flake pins today
 # latest     the newest version upstream published in that line
 # status     the status the table must show
-agent-browser	vercel-labs/agent-browser	asset	v	0	0.43.0	0.43.0	✓
-agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.3.1	1.3.1	✓
-ai-memory	akitaonrails/ai-memory	source	v	3	3.5.1	3.5.1	✓
+agent-browser	vercel-labs/agent-browser	asset	v	0	0.45.0	0.45.0	✓
+agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.0	1.4.0	✓
+ai-memory	akitaonrails/ai-memory	source	v	3	3.7.1	3.7.1	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
-bsk	Tencent/BrowserSkill	asset	cli-v	0	0.5.0	0.5.0	✓
+bsk	Tencent/BrowserSkill	asset	cli-v	0	0.6.0	0.6.0	✓
 bun	oven-sh/bun	asset	bun-v	1	1.4.5	1.4.5	✓
-codegraph	colbymchenry/codegraph	source	v	1	1.6.4	1.6.4	✓
-dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.17.0	0.17.0	✓
+codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
+dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.17.2	0.17.2	✓
 deepsec	vercel-labs/deepsec	source	v	2	2.3.9	unknown	??
 firecrawl	firecrawl/cli	asset	v	1	1.30.0	1.30.0	✓
 herdr	ogulcancelik/herdr	asset	v	0	0.9.5	0.9.5	✓
-hex	anomalyco/hex	asset	v	3	3.4.0	3.4.0	✓
+hex	anomalyco/hex	asset	v	3	3.5.2	3.5.2	✓
 hunk	modem-dev/hunk	asset	v	0	0.25.0	0.25.0	✓
-impeccable	pbakaus/impeccable	source	cli-v	4	4.10.0	4.10.0	✓
+impeccable	pbakaus/impeccable	source	cli-v	4	4.13.2	4.13.2	✓
 jev-review	rbelem/jev-review	source	v	0	0.1.1-p1	unknown	??
 jev-ultrafast	rbelem/jev-ultrafast	source	v	0	0.1.0	unknown	??
 # kitesurf's calver tags carry no prefix ("2026.11.9"), and the detection has
@@ -41,18 +41,18 @@ kitesurf	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
-open-code-review	alibaba/open-code-review	asset	v	1	1.14.1	1.14.1	✓
+open-code-review	alibaba/open-code-review	asset	v	1	1.14.8	1.14.8	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 pdf-inspector	firecrawl/pdf-inspector	source	v	1	1.27.0	1.27.0	✓
 playwright-cli	microsoft/playwright-cli	source	v	0	0.1.25	0.1.25	✓
 rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓
-rtk	rtk-ai/rtk	source	v	1	1.2.1	1.2.1	✓
+rtk	rtk-ai/rtk	source	v	1	1.3.0	1.3.0	✓
 rustxng	sahenjp/RustXNG	asset	v	0	0.32.0	unknown	??
 skillranker	Dicklesworthstone/skillranker	source	v	0	dynamic	unknown	?? (dynamic-version)
-skills	vercel-labs/skills	source	v	1	1.9.0	1.9.0	✓
-skillspector	NVIDIA/SkillSpector	source	v	2	2.13.6	2.13.6	✓
-steel-takeoff	monozukuri-ai/ezdwg	source	v	0	0.21.3	0.21.3	✓
+skills	vercel-labs/skills	source	v	1	1.10.0	1.10.0	✓
+skillspector	NVIDIA/SkillSpector	source	v	2	2.13.8	2.13.8	✓
+steel-takeoff	monozukuri-ai/ezdwg	source	v	0	0.22.0	0.22.0	✓
 vela	unknown	none	v	0	0.1.6	unknown	??
 wigolo-git	rbelem/wigolo	source	v	0	0.3.4-git.40230cd	unknown	??
-yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.65	0.3.65	✓
+yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.107	0.3.107	✓
 zg	zvec-ai/zvec-grep	source	v	0	0.3.1	0.3.1	✓
