@@ -15,7 +15,7 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
       # Tracking tagged releases — bump rev + version + srcHash together.
-      version = "2.13.8";
+      version = "2.13.9";
       rev = "v${version}";
 
       # Get the real hash:
@@ -24,7 +24,7 @@
       #   run the command "devbox global update"
       # Then paste the sha256-... value below
       #
-      srcHash = "sha256-nSPMq7TvnatpwbTIqTcqCc9Jq8etUiK4vT9aqYeQWAY=";
+      srcHash = "sha256-b8o9Hhuy8PkAmAy4GPYObLizbode7oPZ3NgDms1JaJ0=";
     in
     {
       packages = forAllSystems (
