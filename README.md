@@ -14,7 +14,7 @@ implicit.
 | Derivations in `devbox.d/` | 59, of which 39 are referenced by `devbox.json` |
 | Nix | about 6,100 lines across `devbox.d/*/flake.nix` |
 | Registry packages pinned in `devbox.json` | 57 |
-| Maintenance scripts in `bin/` | 19 |
+| Maintenance scripts in `bin/` | 21 |
 | Commits since 2023-04-18 | 1,067 |
 
 ## Why a derivation instead of a registry package
@@ -81,7 +81,7 @@ purpose, which is usually a `makeWrapper` or a `symlinkJoin`.
 
 ## Tooling
 
-`bin/` holds 19 scripts. Two of them are the ones that keep the packaging
+`bin/` holds 21 scripts. Three of them are the ones that keep the packaging
 honest.
 
 **`bin/vet-flakes`** is a read-only lint over every `devbox.d/*/flake.nix`:
@@ -106,6 +106,13 @@ ref, resetting the hashes, resolving them, refreshing `flake.lock`. The rules
 the detection follows are written down in `tests/detection/README.md`, and
 `tests/detection/run.sh` checks the table against a recorded contract, offline,
 with a fake `gh`.
+
+**`bin/usage-profile`** reads evdev input events (the user is in the
+`input` group) and learns the hours when the machine is normally quiet.
+**`bin/system-update`** uses that gate to run `devbox global update` /
+`update-flake`, the nix-config flake update and the book3 rebuild while the
+machine is idle, committing each repo separately. See
+[`docs/usage-automation.md`](docs/usage-automation.md).
 
 The rest are `setup-*` scripts for the individual pieces of the environment
 (git, flatpak, podman, tmux, themes, nerd fonts, KDE secrets service, herdr,

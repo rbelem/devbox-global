@@ -12,8 +12,12 @@ pinning, patching or building differently.
 | `bin/update-flake` | compares every enabled flake against its upstream release and bumps it |
 | `bin/flake-detect.py` | the detection half of `update-flake`: the repository, the version and the release line of a flake |
 | `bin/vet-flakes` | a read-only lint over every `devbox.d/*/flake.nix` (statix + a nix parse) |
+| `bin/usage-profile` | evdev usage sensor, learned quiet windows, the idle gate |
+| `bin/system-update` | idle-gated devbox-global + nix-config update pipeline, atomic commits |
+| `docs/usage-automation.md` | how the unattended updater works, its state and its recovery recipes |
 | `tests/detection/` | the offline test of the detection, and the contract it checks against |
 | `tests/update/` | the offline tests of the update path (the version spelling, the hash resolution) |
+| `tests/usage/` | offline tests of the sensor, the gate and the update pipeline |
 | `tests/run-checks.sh` | every check in one place; the pre-commit hook and CI both call it |
 
 **The rules the detection follows** (release line, newest version in a line,
@@ -39,6 +43,21 @@ changing `bin/flake-detect.py` or the contract in
   `devbox global run config-sync -- --sync` before `devbox global install`.
 - **Stage only what you changed**: `git add devbox.d/<name>/flake.nix
   devbox.d/<name>/flake.lock`, never `git add -A`.
+
+## Unattended updates
+
+`bin/system-update` runs the devbox-global and nix-config update commands
+only while the machine is idle inside a quiet window learned by
+`bin/usage-profile`. The pipeline never overwrites work in progress: a repo
+with uncommitted tracked changes is skipped, each repo change gets its own
+commit, and a failed check leaves the tree dirty with nothing committed.
+The full behaviour, the state files and the recovery recipes are in
+[`docs/usage-automation.md`](docs/usage-automation.md).
+
+The `sudo` commands need the narrow NOPASSWD rule in
+`nix-config/nixos/hosts/book3/default.nix`; it only exists after the next
+rebuild. Until then the pipeline stops at the `needs-sudo` phase and keeps
+the flake commit.
 
 ## Checks
 
