@@ -202,3 +202,15 @@ processes:
     availability:
       restart: "on_failure"
 
+
+  hc:
+    # The herdr-core server ('hc server status' calls it the core): permanent
+    # terminals that keep coding agents alive across clients. hc normally
+    # starts it as its own transient systemd unit (hc-serve-*) and stops it at
+    # logout; here process-compose owns it instead, so restarting the devbox
+    # services restarts the core and its kept terminals resume.
+    # 'hc server restart' hands the core back to herdr's own unit - restart
+    # this service instead.
+    command: herdr-core serve
+    availability:
+      restart: "always"
