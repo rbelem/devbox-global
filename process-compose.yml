@@ -211,6 +211,12 @@ processes:
     # services restarts the core and its kept terminals resume.
     # 'hc server restart' hands the core back to herdr's own unit - restart
     # this service instead.
+    # SHELL is the login shell hc spawns new terminals with. process-compose
+    # starts this service from the devbox environment, which has no SHELL, and
+    # hc falls back to sh: those terminals never read .bashrc, so devbox global
+    # is missing in every one of them.
     command: herdr-core serve
+    environment:
+      - "SHELL=/run/current-system/sw/bin/bash"
     availability:
       restart: "always"
