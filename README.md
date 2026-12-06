@@ -14,7 +14,7 @@ implicit.
 | Derivations in `devbox.d/` | 59, of which 39 are referenced by `devbox.json` |
 | Nix | about 6,100 lines across `devbox.d/*/flake.nix` |
 | Registry packages pinned in `devbox.json` | 57 |
-| Maintenance scripts in `bin/` | 21 |
+| Maintenance scripts in `bin/` | 22 |
 | Commits since 2023-04-18 | 1,067 |
 
 ## Why a derivation instead of a registry package
@@ -81,7 +81,7 @@ purpose, which is usually a `makeWrapper` or a `symlinkJoin`.
 
 ## Tooling
 
-`bin/` holds 21 scripts. Three of them are the ones that keep the packaging
+`bin/` holds 22 scripts. Three of them are the ones that keep the packaging
 honest.
 
 **`bin/vet-flakes`** is a read-only lint over every `devbox.d/*/flake.nix`:
