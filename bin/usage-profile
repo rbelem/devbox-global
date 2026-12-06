@@ -584,6 +584,8 @@ def cmd_safe(args) -> int:
     fresh = age is not None and age <= max(2 * interval, 900)
     if not fresh:
         reasons.append("sensor-stale")
+    if state.get("source") in (None, "none") and events is None:
+        reasons.append("no-sensor")
 
     busy = [] if args.ignore_busy else busy_processes()
     if busy:
