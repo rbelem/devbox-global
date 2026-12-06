@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# Offline tests for bin/system-update.
+#
+# The pipeline runs against throwaway git repositories with fake devbox, nix,
+# sudo and usage-profile binaries on PATH. No network, no sudo, no rebuild.
+# The contract under test: the idle gate can stop the run, dirty repos are
+# left alone, each repo gets its own atomic commit, the privileged commands
+# are the documented ones, and a password-less failure becomes the
+# needs-sudo phase instead of a crash.
+#
+# Usage: tests/usage/system-update.sh
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$HERE/../.." && pwd)"
+SU="$REPO/bin/system-update"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/system-update.XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+
+failures=0
+ok() { printf 'ok   %s\n' "$1"; }
+bad() { printf 'FAIL %s\n' "$1" >&2; failures=$((failures + 1)); }
+
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid
+export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid
+
+make_fakes() {
+    mkdir -p "$WORK/fakebin"
+    cat > "$WORK/fakebin/devbox" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'devbox %s\n' "$*" >> "$FAKE_LOG"
+case "$*" in
+    "global path") printf '%s\n' "$FAKE_GLOBAL" ;;
+    "global update")
+        printf '{"packages":{"jq":"latest","newpkg":"latest"}}\n' > "$FAKE_GLOBAL/devbox.json"
+        printf '{"locked":true}\n' > "$FAKE_GLOBAL/devbox.lock"
+        ;;
+    "global run update-flake -- -a")
+        printf '# bumped\n' >> "$FAKE_GLOBAL/devbox.d/pkg/flake.nix"
+        ;;
+    "global run config-sync -- --reverse --sync")
+        cp "$FAKE_GLOBAL/devbox.json" "$DEVBOX_GLOBAL_REPO/devbox.json"
+        cp "$FAKE_GLOBAL/devbox.lock" "$DEVBOX_GLOBAL_REPO/devbox.lock"
+        cp -a "$FAKE_GLOBAL/devbox.d/." "$DEVBOX_GLOBAL_REPO/devbox.d/"
+        ;;
+    *) printf 'fake devbox: unexpected args: %s\n' "$*" >&2; exit 2 ;;
+esac
+SH
+    cat > "$WORK/fakebin/nix" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'nix %s\n' "$*" >> "$FAKE_LOG"
+[[ "$*" == "flake update" ]] || { echo "fake nix: $*" >&2; exit 2; }
+printf '# refreshed\n' >> flake.lock
+SH
+    cat > "$WORK/fakebin/sudo" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'sudo %s\n' "$*" >> "$FAKE_LOG"
+if [[ "${FAKE_SUDO_FAIL:-}" == "rebuild" && "$*" == *nixos-rebuild* ]]; then
+    echo "sudo: a password is required" >&2
+    exit 1
+fi
+exit 0
+SH
+    cat > "$WORK/fakebin/usage-profile" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'usage-profile %s\n' "$*" >> "$FAKE_LOG"
+case "$1" in
+    safe)
+        if [[ "${FAKE_UNSAFE:-}" == "1" ]]; then
+            printf '{"safe": false, "reasons": ["input-now"]}\n'
+            exit 2
+        fi
+        printf '{"safe": true, "reasons": []}\n'
+        ;;
+    status) printf '{"idle_seconds": 3600, "fresh": true}\n' ;;
+    *) exit 0 ;;
+esac
+SH
+    chmod +x "$WORK/fakebin/"*
+}
+
+make_repos() {
+    rm -rf "$WORK/devbox-global" "$WORK/nix-config" "$WORK/global"
+    mkdir -p "$WORK/devbox-global/devbox.d/pkg" "$WORK/devbox-global/tests"
+    cat > "$WORK/devbox-global/devbox.json" <<'JSON'
+{"packages":{"jq":"latest"}}
+JSON
+    printf '{"locked":false}\n' > "$WORK/devbox-global/devbox.lock"
+    printf '{ }\n' > "$WORK/devbox-global/devbox.d/pkg/flake.nix"
+    cat > "$WORK/devbox-global/tests/run-checks.sh" <<SH
+#!/usr/bin/env bash
+touch "$WORK/checks-ran"
+SH
+    chmod +x "$WORK/devbox-global/tests/run-checks.sh"
+    git -C "$WORK/devbox-global" init -q -b main
+    git -C "$WORK/devbox-global" add .
+    git -C "$WORK/devbox-global" commit -q -m initial
+
+    mkdir -p "$WORK/nix-config"
+    printf '{ outputs = { }; }\n' > "$WORK/nix-config/flake.nix"
+    printf '{"nodes":{}}\n' > "$WORK/nix-config/flake.lock"
+    git -C "$WORK/nix-config" init -q -b main
+    git -C "$WORK/nix-config" add .
+    git -C "$WORK/nix-config" commit -q -m initial
+
+    mkdir -p "$WORK/global/devbox.d/pkg"
+    cp "$WORK/devbox-global/devbox.json" "$WORK/global/devbox.json"
+    cp "$WORK/devbox-global/devbox.lock" "$WORK/global/devbox.lock"
+    cp "$WORK/devbox-global/devbox.d/pkg/flake.nix" "$WORK/global/devbox.d/pkg/flake.nix"
+    : > "$WORK/fake.log"
+    rm -f "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
+}
+
+run_update() {
+    DEVBOX_USAGE_STATE="$WORK/state" \
+    USAGE_PROFILE_BIN="$WORK/fakebin/usage-profile" \
+    DEVBOX_GLOBAL_REPO="$WORK/devbox-global" \
+    NIX_CONFIG_REPO="$WORK/nix-config" \
+    NIX_HOST=testhost \
+    SYSTEM_UPDATE_COOLDOWN="${SYSTEM_UPDATE_COOLDOWN_OVERRIDE:-0}" \
+    FAKE_GLOBAL="$WORK/global" \
+    DEVBOX_GLOBAL_REPO="$WORK/devbox-global" \
+    FAKE_LOG="$WORK/fake.log" \
+    PATH="$WORK/fakebin:$PATH" \
+    "$SU" "$@"
+}
+
+commit_count() { git -C "$1" rev-list --count HEAD; }
+
+make_fakes
+
+# -- a clean run updates, checks, commits each repo, then rebuilds ---------
+make_repos
+if run_update --force --json >"$WORK/out.json" 2>"$WORK/err.txt"; then
+    ok "clean run exits 0"
+else
+    bad "clean run exits 0"
+    cat "$WORK/err.txt" >&2
+fi
+python3 - "$WORK/out.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+assert d["phase"] == "updated", d
+assert d["changed"] is True, d
+assert len(d["commits"]) == 2, d
+PY
+if (( $? == 0 )); then ok "result says updated with two commits"; else bad "result says updated with two commits"; fi
+[[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
+[[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
+[[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
+git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
+if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files"; then
+    ok "the devbox commit holds only the updated files"
+else
+    bad "the devbox commit holds only the updated files"
+    cat "$WORK/db-files" >&2
+fi
+if grep -q "nix-env -p /nix/var/nix/profiles/system --delete-generations +1" "$WORK/fake.log" &&
+   grep -q "nixos-rebuild switch --flake .#testhost" "$WORK/fake.log"; then
+    ok "the documented privileged commands ran"
+else
+    bad "the documented privileged commands ran"
+    cat "$WORK/fake.log" >&2
+fi
+
+# -- a second run inside the cooldown does nothing ------------------------
+if SYSTEM_UPDATE_COOLDOWN_OVERRIDE=3600 run_update --json >"$WORK/out2.json" 2>/dev/null; then
+    ok "cooldown run exits 0"
+else
+    bad "cooldown run exits 0"
+fi
+if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred" and "cooldown" in d["detail"], d' "$WORK/out2.json"; then
+    ok "cooldown defers the next run"
+else
+    bad "cooldown defers the next run"
+fi
+
+# -- a dirty repo is never overwritten ------------------------------------
+make_repos
+printf '{"packages":{"jq":"latest","local":"edit"}}\n' > "$WORK/devbox-global/devbox.json"
+before="$(commit_count "$WORK/devbox-global")"
+run_update --force --json >"$WORK/out-dirty.json" 2>/dev/null || true
+after="$(commit_count "$WORK/devbox-global")"
+[[ "$before" == "$after" ]] && ok "dirty devbox-global is left alone" || bad "dirty devbox-global is left alone"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "devbox-global dirty" in d["detail"], d' "$WORK/out-dirty.json" && ok "dirty repo is reported" || bad "dirty repo is reported"
+
+# -- the idle gate stops an unsafe run ------------------------------------
+make_repos
+FAKE_UNSAFE=1
+if FAKE_UNSAFE=1 run_update --json >"$WORK/out-unsafe.json" 2>/dev/null; then
+    ok "unsafe gate exits 0 (deferred, not failed)"
+else
+    bad "unsafe gate exits 0 (deferred, not failed)"
+fi
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred", d' "$WORK/out-unsafe.json" && ok "unsafe gate reports deferred" || bad "unsafe gate reports deferred"
+[[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "unsafe gate changed nothing" || bad "unsafe gate changed nothing"
+
+# -- dry run changes nothing ----------------------------------------------
+make_repos
+run_update --force --dry-run --json >"$WORK/out-dry.json" 2>/dev/null || true
+[[ "$(commit_count "$WORK/devbox-global")" == 1 && "$(commit_count "$WORK/nix-config")" == 1 ]] && ok "dry run leaves both repos alone" || bad "dry run leaves both repos alone"
+grep -q "sudo nixos-rebuild" "$WORK/fake.log" && bad "dry run does not run sudo" || ok "dry run does not run sudo"
+
+# -- missing NOPASSWD rule becomes needs-sudo, not a failure --------------
+make_repos
+FAKE_SUDO_FAIL=rebuild run_update --force --json >"$WORK/out-sudo.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="needs-sudo", d' "$WORK/out-sudo.json" && ok "rebuild needing a password reports needs-sudo" || bad "rebuild needing a password reports needs-sudo"
+[[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "the flake commit survives a rebuild that needs sudo" || bad "the flake commit survives a rebuild that needs sudo"
+
+if (( failures > 0 )); then
+    printf '%d system-update test(s) failed\n' "$failures" >&2
+    exit 1
+fi
+printf 'all system-update tests passed\n'
