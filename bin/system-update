@@ -1,0 +1,564 @@
+#!/usr/bin/env bash
+# system-update - run the update pipeline when the machine is idle.
+#
+# The gate is bin/usage-profile: no input for a while, inside a quiet window
+# learned from the usage history. The pipeline is the one this machine
+# already trusts:
+#
+#   devbox-global   devbox global update
+#                   devbox global run update-flake
+#                   reverse-sync global -> repo, run the checks, commit
+#   nix-config      nix flake update (commit flake.lock)
+#                   sudo nix-env -p /nix/var/nix/profiles/system \
+#                        --delete-generations +1
+#                   sudo nixos-rebuild switch --flake .#book3
+#
+# Every repo change is committed on its own (one update, one commit); a
+# failed check leaves the tree dirty and nothing committed. The script never
+# touches a repo with uncommitted tracked changes.
+#
+# The phase is an explicit state: idle -> running -> updated | noop |
+# rebuild-deferred | needs-sudo | failed. --check prints it, --detach starts
+# the run in the background, and the automation reads both.
+#
+# Exit codes: 0 ran or safely skipped, 1 failed, 2 usage error.
+
+set -uo pipefail
+
+SELF="$(readlink -f "$0")"
+STATE_DIR="$(printenv DEVBOX_USAGE_STATE || true)"
+if [[ -z "$STATE_DIR" ]]; then
+    base="$(printenv XDG_STATE_HOME || true)"
+    [[ -n "$base" ]] || base="$HOME/.local/state"
+    STATE_DIR="$base/devbox-usage"
+fi
+SCRIPT_DIR="$(cd "$(dirname "$SELF")" && pwd)"
+USAGE="$(printenv USAGE_PROFILE_BIN || true)"
+[[ -n "$USAGE" ]] || USAGE="$SCRIPT_DIR/usage-profile"
+
+default_repo() {
+    local name="$1"
+    if command -v ghq >/dev/null 2>&1; then
+        printf '%s/github.com/rbelem/%s\n' "$(ghq root)" "$name"
+    else
+        printf '%s/Workspace/github.com/rbelem/%s\n' "$HOME" "$name"
+    fi
+}
+DEVBOX_REPO="$(printenv DEVBOX_GLOBAL_REPO || true)"
+[[ -n "$DEVBOX_REPO" ]] || DEVBOX_REPO="$(default_repo devbox-global)"
+NIX_CONFIG_REPO="$(printenv NIX_CONFIG_REPO || true)"
+[[ -n "$NIX_CONFIG_REPO" ]] || NIX_CONFIG_REPO="$(default_repo nix-config)"
+NIX_HOST="$(printenv NIX_HOST || true)"
+[[ -n "$NIX_HOST" ]] || NIX_HOST="book3"
+
+COOLDOWN="$(printenv SYSTEM_UPDATE_COOLDOWN || true)"
+[[ -n "$COOLDOWN" ]] || COOLDOWN=43200
+FAILURE_COOLDOWN="$(printenv SYSTEM_UPDATE_FAILURE_COOLDOWN || true)"
+[[ -n "$FAILURE_COOLDOWN" ]] || FAILURE_COOLDOWN=3600
+IDLE_MIN="$(printenv SYSTEM_UPDATE_IDLE_MIN || true)"
+[[ -n "$IDLE_MIN" ]] || IDLE_MIN=20
+REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
+[[ -n "$REBUILD_IDLE_MIN" ]] || REBUILD_IDLE_MIN=10
+
+MODE="run"          # run | check | detach
+DRY_RUN=false
+FORCE=false
+JSON=false
+NO_REBUILD=false
+RUN_ID=""
+CHANGED=false
+PHASE="idle"
+DETAIL=""
+COMMITS=()
+
+usage() {
+    cat <<'EOF'
+Usage: system-update [OPTIONS]
+
+Run the idle-gated update pipeline:
+  devbox-global: devbox global update, update-flake, reverse sync, checks, commit
+  nix-config:    nix flake update, commit, generation cleanup, nixos-rebuild
+
+Options:
+  --check            print the current phase/usage as JSON and exit
+  --detach           start the run in the background and return immediately
+  --dry-run          print the planned commands; change nothing
+  --force            skip the idle gate and the cooldown
+  --no-rebuild       update and commit, skip the privileged steps
+  --json             machine-readable result
+  --run-id ID        internal: used by --detach
+  -h, --help         show this help
+
+Environment:
+  DEVBOX_USAGE_STATE              state dir (default ~/.local/state/devbox-usage)
+  DEVBOX_GLOBAL_REPO              devbox-global checkout
+  NIX_CONFIG_REPO                 nix-config checkout
+  SYSTEM_UPDATE_COOLDOWN          seconds between successful runs (43200)
+  SYSTEM_UPDATE_IDLE_MIN          idle minutes outside a learned window (20)
+  SYSTEM_UPDATE_REBUILD_IDLE_MIN  idle minutes required before the rebuild (10)
+EOF
+}
+
+while (( $# > 0 )); do
+    case "$1" in
+        --check) MODE="check"; shift ;;
+        --detach) MODE="detach"; shift ;;
+        --dry-run) DRY_RUN=true; shift ;;
+        --force) FORCE=true; shift ;;
+        --no-rebuild) NO_REBUILD=true; shift ;;
+        --json) JSON=true; shift ;;
+        --run-id)
+            if (( $# < 2 )); then printf 'system-update: --run-id needs a value\n' >&2; exit 2; fi
+            RUN_ID="$2"; shift 2 ;;
+        -h|--help) usage; exit 0 ;;
+        *) printf 'system-update: unknown argument: %s\n' "$1" >&2; usage >&2; exit 2 ;;
+    esac
+done
+
+mkdir -p "$STATE_DIR/logs"
+STATE_FILE="$STATE_DIR/update-state.json"
+HISTORY="$STATE_DIR/updates.jsonl"
+LOCK_FILE="$STATE_DIR/update.lock"
+[[ -n "$RUN_ID" ]] || RUN_ID="$(date +%Y%m%dT%H%M%S)-$$"
+LOG="$STATE_DIR/logs/$RUN_ID.log"
+STARTED_EPOCH="$(date +%s)"
+STARTED_ISO="$(date -Is)"
+
+say() {
+    printf '%s\n' "$*" | tee -a "$LOG" >&2
+}
+
+run() {
+    printf '+ %s\n' "$*" >>"$LOG"
+    if $DRY_RUN; then
+        say "DRY-RUN: $*"
+        return 0
+    fi
+    "$@" >>"$LOG" 2>&1
+}
+
+run_in() {
+    local dir="$1"
+    shift
+    printf '+ (cd %s) %s\n' "$dir" "$*" >>"$LOG"
+    if $DRY_RUN; then
+        say "DRY-RUN: (cd $dir) $*"
+        return 0
+    fi
+    ( cd "$dir" && "$@" ) >>"$LOG" 2>&1
+}
+
+state_write() {
+    local phase="$1" detail="$2"
+    PHASE="$phase"
+    DETAIL="$detail"
+    $DRY_RUN && return 0
+    python3 - "$STATE_FILE" "$RUN_ID" "$phase" "$detail" "$CHANGED" "$LOG" "$STARTED_ISO" <<'PY'
+import json, os, sys, time
+path, run_id, phase, detail, changed, log, started = sys.argv[1:]
+data = {}
+try:
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+except Exception:
+    data = {}
+data.update({
+    "run_id": run_id,
+    "phase": phase,
+    "detail": detail,
+    "changed": changed == "true",
+    "log": log,
+    "started_at": started,
+    "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+})
+tmp = path + ".tmp"
+with open(tmp, "w", encoding="utf-8") as fh:
+    json.dump(data, fh, indent=1, sort_keys=True)
+    fh.write("\n")
+os.replace(tmp, path)
+PY
+}
+
+emit() {
+    local code="$1"
+    python3 - "$STATE_FILE" "$RUN_ID" "$PHASE" "$DETAIL" "$CHANGED" "$code" "$LOG" "$(IFS=' '; printf '%s' "${COMMITS[*]:-}")" <<'PY'
+import json, sys, time
+path, run_id, phase, detail, changed, code, log, commits = sys.argv[1:]
+try:
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+except Exception:
+    data = {}
+data.update({
+    "run_id": run_id,
+    "phase": phase,
+    "detail": detail,
+    "changed": changed == "true",
+    "exit_code": int(code),
+    "log": log,
+    "commits": [c for c in commits.split() if c],
+    "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+})
+print(json.dumps(data, indent=1, sort_keys=True))
+PY
+}
+
+record_history() {
+    local phase="$1" detail="$2"
+    $DRY_RUN && return 0
+    python3 - "$HISTORY" "$RUN_ID" "$phase" "$detail" "$CHANGED" "$STARTED_EPOCH" "$(date +%s)" "$LOG" "$(IFS=' '; printf '%s' "${COMMITS[*]:-}")" <<'PY'
+import json, sys, time
+path, run_id, phase, detail, changed, started, finished, log, commits = sys.argv[1:]
+rec = {
+    "run_id": run_id,
+    "phase": phase,
+    "detail": detail,
+    "changed": changed == "true",
+    "started_epoch": int(started),
+    "finished_epoch": int(finished),
+    "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    "log": log,
+    "commits": [c for c in commits.split() if c],
+}
+with open(path, "a", encoding="utf-8") as fh:
+    fh.write(json.dumps(rec, sort_keys=True) + "\n")
+PY
+}
+
+current_phase() {
+    python3 - "$STATE_FILE" <<'PY'
+import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        print(json.load(fh).get("phase", ""))
+except Exception:
+    print("")
+PY
+}
+
+lock_held() {
+    [[ -e "$LOCK_FILE" ]] || return 1
+    ( exec 9>>"$LOCK_FILE"; ! flock -n 9 ) 2>/dev/null
+}
+
+check_mode() {
+    local usage_status
+    usage_status="$("$USAGE" status --json 2>/dev/null || printf '{}')"
+    python3 - "$STATE_FILE" "$usage_status" "$STATE_DIR" <<'PY'
+import json, sys
+path, usage_raw, state_dir = sys.argv[1:]
+try:
+    with open(path, encoding="utf-8") as fh:
+        state = json.load(fh)
+except Exception:
+    state = {"phase": "idle", "changed": False}
+try:
+    usage = json.loads(usage_raw or "{}")
+except Exception:
+    usage = {}
+state["usage"] = usage
+state["state_dir"] = state_dir
+print(json.dumps(state, indent=1, sort_keys=True))
+PY
+}
+
+cooldown_left() {
+    [[ -f "$HISTORY" ]] || { printf '0\n'; return; }
+    python3 - "$HISTORY" "$COOLDOWN" "$FAILURE_COOLDOWN" "$(date +%s)" <<'PY'
+import json, sys
+path, success, failure, now = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+last = None
+try:
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                last = json.loads(line)
+            except json.JSONDecodeError:
+                pass
+except FileNotFoundError:
+    pass
+if not last:
+    print(0)
+else:
+    phase = last.get("phase")
+    detail = str(last.get("detail", ""))
+    if phase in ("failed", "needs-sudo", "rebuild-deferred"):
+        window = failure
+    elif phase == "updated":
+        window = success
+    elif phase == "noop":
+        window = failure if "dirty" in detail else success
+    else:
+        window = 0
+    left = window - (now - int(last.get("finished_epoch", 0)))
+    print(max(0, left))
+PY
+}
+
+dirty_repo() {
+    local repo="$1"
+    shift
+    [[ -d "$repo/.git" ]] || return 1
+    # Only the paths this pipeline can rewrite: an unrelated untracked scratch
+    # file must not block updates forever, but a WIP file in one of these must.
+    [[ -n "$(git -C "$repo" status --porcelain --untracked-files=all -- "$@" 2>/dev/null)" ]]
+}
+
+commit_repo() {
+    local repo="$1" message="$2"
+    shift 2
+    $DRY_RUN && return 0
+    if [[ -z "$(git -C "$repo" diff --cached --name-only 2>/dev/null)" ]]; then
+        return 1
+    fi
+    if run git -C "$repo" commit -m "$message"; then
+        local sha
+        sha="$(git -C "$repo" rev-parse --short HEAD)"
+        COMMITS+=("$(basename "$repo"):$sha")
+        CHANGED=true
+        return 0
+    fi
+    git -C "$repo" reset -q -- "$@" 2>/dev/null || true
+    return 1
+}
+
+update_devbox_global() {
+    local repo="$1"
+    if [[ ! -d "$repo/.git" ]]; then
+        say "skip devbox-global: no checkout at $repo"
+        return 0
+    fi
+    if dirty_repo "$repo" devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md; then
+        say "skip devbox-global: uncommitted changes in a synced path of $repo"
+        DETAIL="$DETAIL; devbox-global dirty"
+        return 0
+    fi
+    say "devbox-global: devbox global update"
+    if ! run devbox global update; then
+        say "devbox-global: devbox global update failed"
+        return 1
+    fi
+    say "devbox-global: devbox global run update-flake"
+    if ! run devbox global run update-flake -- -a; then
+        say "devbox-global: update-flake failed"
+        return 1
+    fi
+    say "devbox-global: reverse-sync the global copy into the repo"
+    if ! run devbox global run config-sync -- --reverse --sync; then
+        say "devbox-global: config-sync failed"
+        return 1
+    fi
+    if [[ -x "$repo/tests/run-checks.sh" ]]; then
+        say "devbox-global: checks"
+        if ! run bash "$repo/tests/run-checks.sh"; then
+            say "devbox-global: checks failed; nothing committed"
+            return 1
+        fi
+    fi
+    local paths=()
+    while IFS= read -r path; do
+        [[ -n "$path" ]] && paths+=("$path")
+    done < <(git -C "$repo" diff --name-only -- devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md 2>/dev/null)
+    if (( "${#paths[@]}" == 0 )); then
+        say "devbox-global: already up to date"
+        return 0
+    fi
+    run git -C "$repo" add -- "${paths[@]}"
+    if commit_repo "$repo" "chore(update): refresh global packages and flakes" "${paths[@]}"; then
+        say "devbox-global: committed $(git -C "$repo" rev-parse --short HEAD)"
+    else
+        say "devbox-global: commit failed; changes left unstaged"
+        return 1
+    fi
+    return 0
+}
+
+update_nix_config() {
+    local repo="$1"
+    if [[ ! -d "$repo/.git" ]]; then
+        say "skip nix-config: no checkout at $repo"
+        return 0
+    fi
+    if dirty_repo "$repo" flake.lock; then
+        say "skip nix-config: uncommitted changes to flake.lock in $repo"
+        DETAIL="$DETAIL; nix-config dirty"
+        return 0
+    fi
+    say "nix-config: nix flake update"
+    if ! run_in "$repo" nix flake update; then
+        say "nix-config: nix flake update failed"
+        return 1
+    fi
+    if [[ -n "$(git -C "$repo" status --porcelain -- flake.lock 2>/dev/null)" ]]; then
+        run git -C "$repo" add -- flake.lock
+        if commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
+            say "nix-config: committed $(git -C "$repo" rev-parse --short HEAD)"
+        else
+            say "nix-config: commit failed; flake.lock left unstaged"
+            return 1
+        fi
+    else
+        say "nix-config: flake.lock already current"
+    fi
+
+    if $NO_REBUILD; then
+        say "nix-config: --no-rebuild, stopping before the privileged steps"
+        return 0
+    fi
+
+    say "nix-config: checking that the machine is still idle before rebuilding"
+    if ! "$USAGE" safe --json --idle-min "$REBUILD_IDLE_MIN" --quiet-idle-min "$REBUILD_IDLE_MIN" >>"$LOG" 2>&1; then
+        say "nix-config: user is back (or the quiet window ended); rebuild deferred"
+        DETAIL="$DETAIL; rebuild deferred"
+        state_write "rebuild-deferred" "$DETAIL"
+        return 0
+    fi
+
+    say "nix-config: deleting old system generations (keep 1)"
+    if ! run sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1; then
+        say "nix-config: generation cleanup needs a password (rule not active yet?)"
+        DETAIL="$DETAIL; cleanup needs sudo"
+    fi
+
+    say "nix-config: sudo nixos-rebuild switch --flake .#$NIX_HOST"
+    local marker
+    marker="$(wc -l < "$LOG")"
+    if ! run_in "$repo" sudo -n nixos-rebuild switch --flake ".#$NIX_HOST"; then
+        if tail -n +"$marker" "$LOG" | grep -qiE 'password is required|terminal is required|no tty present|askpass'; then
+            say "nix-config: rebuild needs a password; the NOPASSWD rule is not active yet"
+            DETAIL="$DETAIL; rebuild needs sudo"
+            state_write "needs-sudo" "$DETAIL"
+            return 0
+        fi
+        say "nix-config: rebuild failed; see $LOG"
+        DETAIL="$DETAIL; rebuild failed"
+        state_write "failed" "$DETAIL"
+        return 1
+    fi
+    $DRY_RUN || CHANGED=true
+    say "nix-config: rebuild complete"
+    return 0
+}
+
+# -- modes ---------------------------------------------------------------
+
+if [[ "$MODE" == "check" ]]; then
+    check_mode
+    exit 0
+fi
+
+if [[ "$MODE" == "detach" ]]; then
+    if lock_held; then
+        case "$(current_phase)" in
+            updated|rebuild-deferred|needs-sudo|failed)
+                $JSON && check_mode
+                exit 0 ;;
+        esac
+        state_write "running" "another update holds the lock"
+        $JSON && emit 0
+        exit 0
+    fi
+    left="$(cooldown_left)"
+    if ! $FORCE && (( left > 0 )); then
+        case "$(current_phase)" in
+            updated|rebuild-deferred|needs-sudo|failed)
+                $JSON && check_mode
+                exit 0 ;;
+        esac
+        state_write "deferred" "cooldown ${left}s"
+        $JSON && emit 0
+        exit 0
+    fi
+    if ! $FORCE; then
+        if ! "$USAGE" safe --json --idle-min "$IDLE_MIN" >/dev/null 2>&1; then
+            state_write "deferred" "idle gate refused"
+            $JSON && emit 0
+            exit 0
+        fi
+    fi
+    if $DRY_RUN; then
+        say "DRY-RUN: would start $SELF --run-id $RUN_ID in the background"
+        $JSON && emit 0
+        exit 0
+    fi
+    printf 'system-update %s: starting in the background\n' "$RUN_ID" >>"$LOG"
+    extra=()
+    $FORCE && extra+=(--force)
+    $NO_REBUILD && extra+=(--no-rebuild)
+    state_write "queued" "started by --detach"
+    if command -v setsid >/dev/null 2>&1; then
+        setsid -f "$SELF" --run-id "$RUN_ID" "${extra[@]}" >>"$LOG" 2>&1 </dev/null
+    else
+        nohup "$SELF" --run-id "$RUN_ID" "${extra[@]}" >>"$LOG" 2>&1 </dev/null &
+    fi
+    $JSON && emit 0
+    exit 0
+fi
+
+# Foreground run: take the lock or report the other run.
+exec 9>>"$LOCK_FILE"
+if ! flock -n 9; then
+    say "another update is already running"
+    state_write "running" "another update holds the lock"
+    $JSON && emit 0
+    exit 0
+fi
+
+state_write "running" "started"
+say "run $RUN_ID"
+say "state: $STATE_DIR"
+
+if ! $FORCE; then
+    left="$(cooldown_left)"
+    if (( left > 0 )); then
+        say "cooldown: ${left}s since the last run"
+        state_write "deferred" "cooldown ${left}s"
+        record_history "noop" "cooldown"
+        $JSON && emit 0
+        exit 0
+    fi
+    say "checking the idle gate"
+    if ! "$USAGE" safe --json --idle-min "$IDLE_MIN" >>"$LOG" 2>&1; then
+        say "idle gate: not safe, deferring"
+        state_write "deferred" "idle gate refused"
+        $JSON && emit 0
+        exit 0
+    fi
+fi
+
+rc=0
+if ! update_devbox_global "$DEVBOX_REPO"; then
+    rc=1
+fi
+
+if (( rc == 0 )); then
+    if ! update_nix_config "$NIX_CONFIG_REPO"; then
+        rc=1
+    fi
+fi
+
+if (( rc == 0 )); then
+    if [[ "$PHASE" == "rebuild-deferred" || "$PHASE" == "needs-sudo" ]]; then
+        :
+    elif $CHANGED; then
+        state_write "updated" "$DETAIL"
+    elif [[ -n "$DETAIL" ]]; then
+        state_write "noop" "$DETAIL"
+    else
+        state_write "noop" "everything already current"
+    fi
+elif [[ "$PHASE" != "needs-sudo" && "$PHASE" != "failed" ]]; then
+    state_write "failed" "$DETAIL"
+fi
+
+record_history "$PHASE" "$DETAIL"
+say "result: $PHASE${DETAIL:+ ($DETAIL)}"
+if $JSON; then
+    emit "$rc"
+else
+    printf 'phase: %s\nlog: %s\n' "$PHASE" "$LOG"
+fi
+exit "$rc"
