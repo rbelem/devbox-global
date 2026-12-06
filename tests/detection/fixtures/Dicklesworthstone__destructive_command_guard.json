@@ -4,110 +4,124 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-apple-darwin.tar.xz",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-apple-darwin.tar.xz",
      "name": "dcg-aarch64-apple-darwin.tar.xz"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-apple-darwin.tar.xz.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-apple-darwin.tar.xz.minisig",
      "name": "dcg-aarch64-apple-darwin.tar.xz.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-apple-darwin.tar.xz.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-apple-darwin.tar.xz.sha256",
      "name": "dcg-aarch64-apple-darwin.tar.xz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-pc-windows-msvc.zip",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-pc-windows-msvc.zip",
      "name": "dcg-aarch64-pc-windows-msvc.zip"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-pc-windows-msvc.zip.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-pc-windows-msvc.zip.minisig",
      "name": "dcg-aarch64-pc-windows-msvc.zip.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-pc-windows-msvc.zip.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-pc-windows-msvc.zip.sha256",
      "name": "dcg-aarch64-pc-windows-msvc.zip.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-unknown-linux-gnu.tar.xz",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-unknown-linux-gnu.tar.xz",
      "name": "dcg-aarch64-unknown-linux-gnu.tar.xz"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-unknown-linux-gnu.tar.xz.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-unknown-linux-gnu.tar.xz.minisig",
      "name": "dcg-aarch64-unknown-linux-gnu.tar.xz.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-aarch64-unknown-linux-gnu.tar.xz.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-unknown-linux-gnu.tar.xz.sha256",
      "name": "dcg-aarch64-unknown-linux-gnu.tar.xz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-apple-darwin.tar.xz",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-apple-darwin.tar.xz",
      "name": "dcg-x86_64-apple-darwin.tar.xz"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-apple-darwin.tar.xz.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-apple-darwin.tar.xz.minisig",
      "name": "dcg-x86_64-apple-darwin.tar.xz.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-apple-darwin.tar.xz.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-apple-darwin.tar.xz.sha256",
      "name": "dcg-x86_64-apple-darwin.tar.xz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-pc-windows-msvc.zip",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-pc-windows-msvc.zip",
      "name": "dcg-x86_64-pc-windows-msvc.zip"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-pc-windows-msvc.zip.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-pc-windows-msvc.zip.minisig",
      "name": "dcg-x86_64-pc-windows-msvc.zip.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-pc-windows-msvc.zip.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-pc-windows-msvc.zip.sha256",
      "name": "dcg-x86_64-pc-windows-msvc.zip.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-unknown-linux-musl.tar.xz",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-unknown-linux-musl.tar.xz",
      "name": "dcg-x86_64-unknown-linux-musl.tar.xz"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-unknown-linux-musl.tar.xz.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-unknown-linux-musl.tar.xz.minisig",
      "name": "dcg-x86_64-unknown-linux-musl.tar.xz.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-unknown-linux-musl.tar.xz.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-unknown-linux-musl.tar.xz.sha256",
      "name": "dcg-x86_64-unknown-linux-musl.tar.xz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/install.ps1",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/install.ps1",
      "name": "install.ps1"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/install.ps1.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/install.ps1.minisig",
      "name": "install.ps1.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/install.ps1.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/install.ps1.sha256",
      "name": "install.ps1.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/install.sh",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/install.sh",
      "name": "install.sh"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/install.sh.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/install.sh.minisig",
      "name": "install.sh.minisig"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/install.sh.sha256",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/install.sh.sha256",
      "name": "install.sh.sha256"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/SHA256SUMS",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/SHA256SUMS",
      "name": "SHA256SUMS"
     },
     {
-     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/SHA256SUMS.minisig",
+     "browser_download_url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/SHA256SUMS.minisig",
      "name": "SHA256SUMS.minisig"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-06T01:11:48Z",
+   "tag_name": "v0.18.1"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-05T20:22:10Z",
+   "tag_name": "v0.18.0"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-11-26T00:17:57Z",
@@ -663,6 +677,8 @@
  "repo": "Dicklesworthstone/destructive_command_guard",
  "tag_dates": {},
  "tags": [
+  "v0.18.1",
+  "v0.18.0",
   "v0.17.2",
   "v0.17.1",
   "v0.17.0",

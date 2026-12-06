@@ -1,27 +1,27 @@
 {
   "generation": 1,
-  "notes": "**Remote Linux machines warn when their programs would stop at logout.** Where the machine's login settings end your programs once your last SSH login closes, `hc machine add`, `hc server status` and Herdr's machine list say so, with the one command that fixes it.",
+  "notes": "**Kept terminals bring their program back.** A program that tells the terminal how to resume it (OSC 7577; pi does) starts again in its folder after a reboot, a crash or a core stop, instead of leaving a bare shell. (#429, #433)",
   "targets": {
     "linux-aarch64": {
-      "sha256": "e844a2bfab48a226097679d076bc83042fe57fccef5387ef802e5b24e78b529a",
-      "url": "https://releases.herdr.dev/core/0.1.21/herdr-core-linux-aarch64.tar.gz"
+      "sha256": "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d",
+      "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-aarch64.tar.gz"
     },
     "linux-x86_64": {
-      "sha256": "78424755c10a40dde38a0bdb55c20ac19706e9ae05ed68fc2acf1fcff0d941c1",
-      "url": "https://releases.herdr.dev/core/0.1.21/herdr-core-linux-x86_64.tar.gz"
+      "sha256": "c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d",
+      "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64.tar.gz"
     },
     "macos-aarch64": {
-      "sha256": "1ab38dd9270f63a8f794d6d60e8702eb0d1c85a72bda85d735e5eea43f05ffed",
-      "url": "https://releases.herdr.dev/core/0.1.21/herdr-core-macos-aarch64.tar.gz"
+      "sha256": "42627cb9328d181b80aaa82f64e4f404fd7df12f9f8c723269d7208d5ea76d09",
+      "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-aarch64.tar.gz"
     },
     "macos-x86_64": {
-      "sha256": "e377e1d342cddce0346da5b2f3c281b9701e4731c00024c7c5028265e77a217f",
-      "url": "https://releases.herdr.dev/core/0.1.21/herdr-core-macos-x86_64.tar.gz"
+      "sha256": "e0fb56a1ed6209bfff082ad78344e2b5847fbe3122db55df355d5bbb4c2a8e33",
+      "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-x86_64.tar.gz"
     },
     "windows-x86_64": {
-      "sha256": "a8984634c35b58ba82d0aec078d5a5e6004da01d5a25b3daf822ab5e31c7312b",
-      "url": "https://releases.herdr.dev/core/0.1.21/herdr-core-windows-x86_64.zip"
+      "sha256": "453e31fdb4827b087ae0e8e596e73882fe66be0d6c9e9d27afe4a90f8b31d723",
+      "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-windows-x86_64.zip"
     }
   },
-  "version": "0.1.21"
+  "version": "0.1.23"
 }

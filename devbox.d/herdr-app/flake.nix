@@ -16,7 +16,7 @@
       ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      version = "0.1.16";
+      version = "0.1.20";
 
       systemToTarget = {
         "x86_64-linux" = "linux-x86_64";
@@ -28,8 +28,8 @@
       # Upstream publishes them as hex sha256 in the manifest:
       #   nix hash convert --hash-algo sha256 --to sri <hex>
       systemToHash = {
-        "x86_64-linux" = "sha256-KC0mMhlrI4IGz+Zr+2HA+vKZyhyRhDvQdlIbvjZXEhY=";
-        "aarch64-linux" = "sha256-7+708XWbDokA8gXCwisUKHoRL4dEBlObTqGzviS3NjE=";
+        "x86_64-linux" = "sha256-1Supe3KzGeBFe8z5dInL6ltjb9v7+OUHMvt9F8K80tQ=";
+        "aarch64-linux" = "sha256-3tJ61/weI5MqTblR9Ctrj3kZvVdHf+PL3IovaZIqb/Q=";
       };
     in
     {
