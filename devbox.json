@@ -133,6 +133,8 @@
     ],
     "scripts": {
       "update-flake": "\"$(devbox global path)/bin/update-flake\" \"$@\"",
+      "usage-profile": "\"$(devbox global path)/bin/usage-profile\" \"$@\"",
+      "system-update": "\"$(devbox global path)/bin/system-update\" \"$@\"",
       "config-edit": [
         "$EDITOR $(devbox global path)/devbox.json"
       ],
