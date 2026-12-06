@@ -16,8 +16,6 @@ docling
 fx
 goose
 graphify
-herdr-app
-herdr-core
 hermes-agent
 hermes-canary
 iii-engine

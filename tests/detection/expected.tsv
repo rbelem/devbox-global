@@ -28,6 +28,8 @@ dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.17.2	0.17.2	✓
 deepsec	vercel-labs/deepsec	source	v	2	2.3.9	unknown	??
 firecrawl	firecrawl/cli	asset	v	1	1.30.0	1.30.0	✓
 herdr	ogulcancelik/herdr	asset	v	0	0.9.5	0.9.5	✓
+herdr-app	herdrdev/herdr-app	manifest	v	0	0.1.16	0.1.16	✓
+herdr-core	herdrdev/herdr-core	manifest	v	0	0.1.21	0.1.21	✓
 hex	anomalyco/hex	asset	v	3	3.6.1	3.6.1	✓
 hunk	modem-dev/hunk	asset	v	0	0.25.0	0.25.0	✓
 impeccable	pbakaus/impeccable	source	cli-v	4	4.13.2	4.13.2	✓
