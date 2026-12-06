@@ -14,6 +14,8 @@ pinning, patching or building differently.
 | `bin/vet-flakes` | a read-only lint over every `devbox.d/*/flake.nix` (statix + a nix parse) |
 | `bin/usage-profile` | evdev usage sensor, learned quiet windows, the idle gate |
 | `bin/system-update` | idle-gated devbox-global + nix-config update pipeline, atomic commits |
+| `bin/setup-user-services` | writes the user systemd unit for the process-compose supervisor that runs the devbox services |
+| `bin/secrets-cache` | the Bitwarden SM cache loader shared by `bin/init-hook` and that unit |
 | `docs/usage-automation.md` | how the unattended updater works, its state and its recovery recipes |
 | `tests/detection/` | the offline test of the detection, and the contract it checks against |
 | `tests/update/` | the offline tests of the update path (the version spelling, the hash resolution) |
@@ -53,6 +55,27 @@ with uncommitted tracked changes is skipped, each repo change gets its own
 commit, and a failed check leaves the tree dirty with nothing committed.
 The full behaviour, the state files and the recovery recipes are in
 [`docs/usage-automation.md`](docs/usage-automation.md).
+
+## User services
+
+One user unit runs the machine's background daemons. `process-compose.service`
+is the devbox global services supervisor — the same `process-compose.yml`
+`devbox services up` runs, with the API port pinned so `pc` and
+`devbox global services ls` find it. It owns opencode and hc too: both are
+processes in that file, not units of their own.
+`devbox global run setup-user-services` writes the unit into
+`~/.config/systemd/user/` and is idempotent, so rerunning it is how an edit to
+the unit in that script reaches the live unit; a run that changes nothing
+leaves the running supervisor alone. A supervisor started by hand holds the
+API port; `--takeover` stops it first, and without the flag the script writes
+and enables the unit but does not start the supervisor. The opencode unit the
+script used to write is retired on install, because two owners would start two
+servers.
+
+The unit sources `bin/secrets-cache` before starting, and `bin/init-hook`
+sources the same file, so the SM manifest, the TTL, the token lookup and the
+aliases have one owner. A unit starts without secrets when the login keyring
+has not been unlocked yet; the journal names the missing cache.
 
 The `sudo` commands need the narrow NOPASSWD rule in
 `nix-config/nixos/hosts/book3/default.nix`; it only exists after the next

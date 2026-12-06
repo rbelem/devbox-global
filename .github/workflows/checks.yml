@@ -6,6 +6,7 @@
 #   - the detection heuristics (the shapes a wrong answer would hide)
 #   - the version spelling (the version written the way the flake spells it)
 #   - the hash resolution (every hash goes back into its own attribute)
+#   - the user units bin/setup-user-services generates
 #   - the flake lint (statix + a nix parse of every devbox.d/*/flake.nix)
 #
 # The local pre-commit hook runs the same script.

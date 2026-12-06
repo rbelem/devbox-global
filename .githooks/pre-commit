@@ -9,7 +9,8 @@
 #   3. version spelling    - the version written the way the flake spells it
 #   4. hash resolution     - every hash goes back into its own attribute
 #   5. disable-package     - the three-file disable procedure
-#   6. flake lint          - statix + a nix parse of every devbox.d/*/flake.nix
+#   6. user services       - the units bin/setup-user-services generates
+#   7. flake lint          - statix + a nix parse of every devbox.d/*/flake.nix
 #
 # The hook checks the INDEX - the content that is about to be committed - and
 # not the working tree. The checks read the files from disk, so the unstaged

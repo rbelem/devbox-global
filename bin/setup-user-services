@@ -1,0 +1,247 @@
+#!/usr/bin/env bash
+# setup-user-services — install the user systemd unit for the machine daemons.
+#
+#   process-compose.service  the devbox global services in process-compose.yml
+#                            (rustxng, kitesurf-engine, wigolo, opencode, hc,
+#                            podman, cua). It runs 'devbox global services up',
+#                            the launcher behind 'devbox services up', with the
+#                            API port pinned so 'pc' and 'devbox global
+#                            services ls' keep finding the supervisor, and
+#                            -t=false because a unit has no TTY to draw the TUI
+#                            on. The secrets cache is sourced first: 'services
+#                            up' does not run the interactive init hook, and
+#                            the services take their API keys from the
+#                            environment.
+#
+# One unit, not one per daemon: opencode and hc are processes in
+# process-compose.yml, so one supervisor owns every daemon's lifecycle. The
+# opencode unit this script used to write is retired on install (LEGACY_UNITS):
+# two owners would race for the same server.
+#
+# Idempotent: a unit whose content already matches is left alone, so running
+# this again is how a change to the unit below reaches the live unit.
+#
+#   setup-user-services [install|uninstall|status]
+#                       [--dry-run] [--print] [--takeover]
+#                       [--unit-dir DIR] [--no-systemctl]
+#
+# --takeover stops a process-compose supervisor systemd does not own before
+# the unit starts: only one supervisor may hold the API port.
+set -euo pipefail
+
+PC_PORT="${PC_PORT:-39621}"
+UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+ACTION=install
+DRY_RUN=false
+PRINT=false
+TAKEOVER=false
+USE_SYSTEMCTL=true
+
+# Units this script used to write and must not leave behind.
+LEGACY_UNITS=(opencode.service)
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [install|uninstall|status] [OPTIONS]
+
+  install      write the unit, reload systemd, enable and start it (default)
+  uninstall    stop, disable and remove it
+  status       show the unit
+
+Options:
+  --dry-run        print what would be written and run, change nothing
+  --print          print the generated unit and exit
+  --takeover       stop a process-compose supervisor systemd does not own
+  --unit-dir DIR   write the unit to DIR instead of $UNIT_DIR
+  --no-systemctl   write the unit only (no reload, enable or start)
+  -h, --help       this text
+EOF
+}
+
+die() { printf 'setup-user-services: %s\n' "$*" >&2; exit 1; }
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        install|uninstall|status) ACTION="$1" ;;
+        --dry-run) DRY_RUN=true ;;
+        --print) PRINT=true ;;
+        --takeover) TAKEOVER=true ;;
+        --unit-dir)
+            shift
+            [ $# -gt 0 ] || die "--unit-dir needs a value"
+            UNIT_DIR="$1"
+            ;;
+        --no-systemctl) USE_SYSTEMCTL=false ;;
+        -h|--help) usage; exit 0 ;;
+        *) die "unknown argument: $1 (try --help)" ;;
+    esac
+    shift
+done
+
+DEVBOX="$(command -v devbox || true)"
+[ -n "$DEVBOX" ] || die "devbox is not on PATH"
+GLOBAL_DIR="$(devbox global path)"
+SECRETS="$GLOBAL_DIR/bin/secrets-cache"
+
+# The unit is written for this account: %h keeps it readable and follows the
+# home directory instead of duplicating it.
+rooted() {
+    case "$1" in
+        "$HOME"/*) printf '%%h/%s\n' "${1#"$HOME"/}" ;;
+        *) printf '%s\n' "$1" ;;
+    esac
+}
+
+process_compose_unit() {
+    cat <<EOF
+[Unit]
+Description=Devbox global services (process-compose supervisor)
+Documentation=file:$(rooted "$GLOBAL_DIR/process-compose.yml")
+
+[Service]
+Type=simple
+# 'devbox global services up' puts the devbox environment the services need on
+# PATH and keeps process-compose in the foreground. -p pins the API port that
+# pc and 'devbox global services ls' read back; -t=false because a unit has no
+# terminal for the TUI.
+ExecStart=/usr/bin/env bash -c '. $(rooted "$SECRETS"); exec $(rooted "$DEVBOX") global services up -p $PC_PORT --pcflags "-t=false"'
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target
+EOF
+}
+
+# CHANGED tracks whether anything on disk changed: an install that changes
+# nothing leaves the running supervisor alone instead of restarting the
+# services under it.
+CHANGED=false
+write_unit() {
+    local name="$1" content="$2" path="$UNIT_DIR/$1"
+    if [ -f "$path" ] && [ "$(cat "$path")" = "$content" ]; then
+        printf '  unchanged  %s\n' "$name"
+        return 0
+    fi
+    if $DRY_RUN; then
+        printf '  would write %s\n' "$name"
+        return 0
+    fi
+    mkdir -p "$UNIT_DIR"
+    printf '%s\n' "$content" > "$path"
+    CHANGED=true
+    printf '  wrote      %s\n' "$name"
+}
+
+retire_legacy_units() {
+    local name
+    for name in "${LEGACY_UNITS[@]}"; do
+        [ -f "$UNIT_DIR/$name" ] || continue
+        if $DRY_RUN; then
+            printf '  would retire %s\n' "$name"
+            continue
+        fi
+        if $USE_SYSTEMCTL; then
+            systemctl --user disable --now "$name" >/dev/null 2>&1 || true
+        fi
+        rm -f "$UNIT_DIR/$name"
+        CHANGED=true
+        printf '  retired    %s\n' "$name"
+    done
+}
+
+systemctl_user() {
+    if $USE_SYSTEMCTL && ! $DRY_RUN; then
+        systemctl --user "$@"
+    fi
+}
+
+# A supervisor started by hand (a terminal, a script) is not in the unit's
+# cgroup. It must go before the unit starts, or the API port is already taken.
+foreign_supervisor() {
+    local pid
+    for pid in $(pgrep -f 'process-compose .*-f .*process-compose\.yml' 2>/dev/null || true); do
+        if ! tr '\0' ' ' < "/proc/$pid/cgroup" 2>/dev/null | grep -q 'process-compose\.service'; then
+            printf '%s\n' "$pid"
+            return 0
+        fi
+    done
+    return 1
+}
+
+install_units() {
+    printf 'user units in %s\n' "$UNIT_DIR"
+    write_unit process-compose.service "$(process_compose_unit)"
+    retire_legacy_units
+
+    if ! $USE_SYSTEMCTL || $DRY_RUN; then
+        return 0
+    fi
+
+    systemctl_user daemon-reload
+    systemctl_user enable process-compose.service
+
+    if pid="$(foreign_supervisor)"; then
+        if $TAKEOVER; then
+            printf 'stopping supervisor %s that systemd does not own\n' "$pid"
+            "$DEVBOX" global services stop || true
+            for _ in $(seq 1 30); do
+                kill -0 "$pid" 2>/dev/null || break
+                sleep 1
+            done
+            kill -0 "$pid" 2>/dev/null && die "supervisor $pid is still running"
+        else
+            printf 'supervisor %s is running and systemd does not own it\n' "$pid" >&2
+            printf '  process-compose.service was not started; run this again with --takeover,\n' >&2
+            printf '  or stop it first with: devbox global services stop\n' >&2
+            return 1
+        fi
+    fi
+
+    if $CHANGED || $TAKEOVER || ! systemctl --user is-active --quiet process-compose.service; then
+        systemctl_user restart process-compose.service
+    fi
+}
+
+uninstall_units() {
+    local name
+    if $USE_SYSTEMCTL && ! $DRY_RUN; then
+        systemctl --user disable --now process-compose.service "${LEGACY_UNITS[@]}" || true
+    fi
+    for name in process-compose.service "${LEGACY_UNITS[@]}"; do
+        if [ -f "$UNIT_DIR/$name" ]; then
+            if $DRY_RUN; then
+                printf '  would remove %s\n' "$name"
+            else
+                rm -f "$UNIT_DIR/$name"
+                printf '  removed    %s\n' "$name"
+            fi
+        fi
+    done
+    systemctl_user daemon-reload
+}
+
+status_units() {
+    if ! $USE_SYSTEMCTL; then
+        if [ -f "$UNIT_DIR/process-compose.service" ]; then
+            printf 'present    process-compose.service\n'
+        else
+            printf 'missing    process-compose.service\n'
+        fi
+        return 0
+    fi
+    systemctl --user --no-pager status process-compose.service || true
+}
+
+if $PRINT; then
+    printf '%s\n' "$(process_compose_unit)"
+    exit 0
+fi
+
+case "$ACTION" in
+    install) install_units ;;
+    uninstall) uninstall_units ;;
+    status) status_units ;;
+esac

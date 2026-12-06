@@ -13,7 +13,8 @@
 #   5. disable-package     - the three-file disable procedure
 #   6. usage profile       - sampling, the learned quiet windows, the idle gate
 #   7. system update       - the pipeline, its commits and its dirty guards
-#   8. flake lint          - statix + nixfmt + a nix parse of every
+#   8. user services       - the units bin/setup-user-services generates
+#   9. flake lint          - statix + nixfmt + a nix parse of every
 #                             devbox.d/*/flake.nix
 #
 # The lint has a ratchet: a parse or nixfmt error always fails, a statix
@@ -44,6 +45,7 @@ run "hash resolution" bash tests/update/hash-resolution.sh
 run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh
 run "system update" bash tests/usage/system-update.sh
+run "user services" bash tests/user-services.sh
 
 # The flake lint. The findings per file come out of vet-flakes as
 # "FAIL <file>" followed by "  statix: ...", "  nixfmt: ..." or "  parse: ..."

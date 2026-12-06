@@ -152,7 +152,8 @@
         "devbox global run setup-herdr",
         "devbox global run setup-nerd-fonts",
         "devbox global run setup-themes",
-        "devbox global run setup-neovim"
+        "devbox global run setup-neovim",
+        "devbox global run setup-user-services"
       ],
       "python-install": [
         "[ -d \"$VENV_DIR\" ] || python3 -m venv \"$VENV_DIR\"",
@@ -178,6 +179,8 @@
       "setup-tmux":                "\"$(devbox global path)/bin/setup-tmux\" \"$@\"",
       "setup-herdr":               "\"$(devbox global path)/bin/setup-herdr\" \"$@\"",
       "setup-kde-secrets-service": "\"$(devbox global path)/bin/setup-kde-secrets-service\" \"$@\"",
+      "setup-user-services":       "\"$(devbox global path)/bin/setup-user-services\" \"$@\"",
+      "secrets-cache":             "\"$(devbox global path)/bin/secrets-cache\" \"$@\"",
       "nix-store-gc":              "nix store gc"
     }
   }
