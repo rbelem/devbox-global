@@ -1,0 +1,799 @@
+#!/usr/bin/env python3
+"""usage-profile - learn when this computer is in use, and when it is idle.
+
+The sensor is evdev: the user is in the "input" group, so a short
+non-blocking read of /dev/input/event* reports real keyboard and pointer
+events. That is a better signal than CPU load (a build is not a person) and
+than logind's IdleHint (Hyprland does not set it).
+
+Samples are five-minute buckets: did any user input arrive during the
+bucket? They build an hourly profile, weekday and weekend kept apart, and the
+quiet windows the unattended update pipeline may use. "watch" keeps the
+devices open and writes the last-activity timestamp on every event, so the
+idle estimate is exact; "sample" is the one-shot variant used by tests and by
+hosts where a long-lived service is not wanted.
+
+State lives in ${XDG_STATE_HOME:-~/.local/state}/devbox-usage:
+  state.json    last activity, last sample, source
+  samples.jsonl one record per five-minute bucket (120 days kept)
+  profile.json  the learned hourly profile and quiet windows
+
+Commands:
+  watch                 stay resident: update activity, append samples
+  sample                one observation, one sample, exit
+  status                current idle estimate and learned window (JSON)
+  safe                  exit 0 when an unattended update may start
+  report                human-readable usage profile
+  learn                 rebuild profile.json from samples.jsonl
+  install-service       install and start the systemd user unit for "watch"
+  service-status        show the unit state
+  uninstall-service     stop and remove the unit
+
+Exit codes: 0 ok/safe, 2 not safe, 1 error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import select
+import signal
+import struct
+import subprocess
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+# input_event: struct timeval + __u16 type + __u16 code + __s32 value.
+EVENT = struct.Struct("llHHi")
+EV_KEY, EV_REL, EV_ABS = 1, 2, 3
+ACTIVITY_TYPES = (EV_KEY, EV_REL, EV_ABS)
+
+SAMPLE_SECONDS = 300
+KEEP_DAYS = 120
+
+# A bucket is quiet when at most this fraction of its samples saw input.
+QUIET_RATE = 0.25
+# Minimum samples in a bucket (5-minute samples: 6 is half an hour).
+MIN_BUCKET_SAMPLES = 6
+# Days of evidence a group needs before its windows are trusted.
+MIN_DAYS = 3
+
+SERVICE_NAME = "devbox-usage-watch.service"
+
+
+# -- paths and small helpers ---------------------------------------------
+
+
+def state_dir(args) -> Path:
+    raw = args.state_dir or os.environ.get("DEVBOX_USAGE_STATE")
+    if raw:
+        return Path(raw).expanduser()
+    return Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "devbox-usage"
+
+
+def epoch_now(args) -> int:
+    return int(args.now if args.now is not None else time.time())
+
+
+def iso(epoch: int) -> str:
+    return dt.datetime.fromtimestamp(epoch).astimezone().isoformat(timespec="seconds")
+
+
+def atomic_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".tmp.{os.getpid()}")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return default
+
+
+def read_state(d: Path) -> dict:
+    return read_json(d / "state.json", {})
+
+
+def write_state(d: Path, state: dict) -> None:
+    state["version"] = 1
+    state["updated_at"] = iso(int(time.time()))
+    atomic_write(d / "state.json", json.dumps(state, sort_keys=True) + "\n")
+
+
+def read_samples(d: Path) -> list[dict]:
+    out = []
+    try:
+        with (d / "samples.jsonl").open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(rec, dict) and isinstance(rec.get("epoch"), int):
+                    out.append(rec)
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def append_sample(d: Path, rec: dict) -> None:
+    d.mkdir(parents=True, exist_ok=True)
+    with (d / "samples.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, sort_keys=True) + "\n")
+
+
+def prune_samples(d: Path, now: int) -> int:
+    path = d / "samples.jsonl"
+    if not path.exists():
+        return 0
+    cutoff = now - KEEP_DAYS * 86400
+    kept, dropped = [], 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            dropped += 1
+            continue
+        if isinstance(rec.get("epoch"), int) and rec["epoch"] >= cutoff:
+            kept.append(line)
+        else:
+            dropped += 1
+    if dropped:
+        atomic_write(path, "\n".join(kept) + ("\n" if kept else ""))
+    return dropped
+
+
+# -- evdev sensor ---------------------------------------------------------
+
+
+def open_devices() -> dict[int, str]:
+    fds: dict[int, str] = {}
+    for path in sorted(glob.glob("/dev/input/event*")):
+        try:
+            fds[os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)] = path
+        except OSError:
+            continue
+    return fds
+
+
+def close_fd(fds: dict[int, str], fd: int) -> None:
+    try:
+        os.close(fd)
+    except OSError:
+        pass
+    fds.pop(fd, None)
+
+
+def drain(fd: int, fds: dict[int, str]) -> int:
+    """Read every queued event on fd; return the number of user-input events."""
+    events = 0
+    for _ in range(64):
+        try:
+            data = os.read(fd, EVENT.size * 64)
+        except BlockingIOError:
+            break
+        except OSError:
+            close_fd(fds, fd)
+            break
+        if not data:
+            break
+        for off in range(0, len(data) - EVENT.size + 1, EVENT.size):
+            _s, _us, typ, _code, _value = EVENT.unpack_from(data, off)
+            if typ in ACTIVITY_TYPES:
+                events += 1
+    return events
+
+
+def observe(seconds: float) -> int:
+    """Count user-input events in the next seconds."""
+    fds = open_devices()
+    if not fds:
+        return -1
+    events = 0
+    deadline = time.monotonic() + seconds
+    try:
+        while True:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                break
+            ready, _, _ = select.select(list(fds), [], [], left)
+            for fd in ready:
+                events += drain(fd, fds)
+    finally:
+        for fd in list(fds):
+            close_fd(fds, fd)
+    return events
+
+
+def fake_events(args) -> int | None:
+    """Test hook: --events N bypasses the real devices."""
+    return args.events if args.events is not None else None
+
+
+def busy_processes() -> list[str]:
+    """Update tools that must not overlap with another update."""
+    needles = ("nixos-rebuild", "nix flake update", "update-flake", "devbox global update")
+    mine = {os.getpid()}
+    pid = os.getpid()
+    for _ in range(4):  # walk up the parents, so our own caller is not "busy"
+        try:
+            stat = Path(f"/proc/{pid}/stat").read_text()
+            pid = int(stat.rsplit(")", 1)[1].split()[1])
+            mine.add(pid)
+        except (OSError, IndexError, ValueError):
+            break
+    found = []
+    for entry in glob.glob("/proc/[0-9]*/cmdline"):
+        try:
+            pid = int(entry.split("/")[2])
+            if pid in mine:
+                continue
+            cmd = Path(entry).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
+        except (OSError, ValueError, IndexError):
+            continue
+        if any(needle in cmd for needle in needles):
+            found.append(f"{pid}: {cmd.strip()}")
+    return found
+
+
+def inhibitors() -> list[str]:
+    """Apps holding an idle inhibitor (video, calls). Best effort."""
+    try:
+        proc = subprocess.run(
+            ["omarchy-shell", "idle", "status"],
+            capture_output=True, text=True, timeout=3, check=False,
+        )
+        data = json.loads(proc.stdout or "{}")
+        return [str(x) for x in data.get("appInhibitors", [])]
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        return []
+
+
+# -- sampling -------------------------------------------------------------
+
+
+def sample_record(epoch: int, active: bool | None, events: int, source: str) -> dict:
+    try:
+        load1 = os.getloadavg()[0]
+    except OSError:
+        load1 = None
+    return {
+        "epoch": epoch,
+        "ts": iso(epoch),
+        "active": active,
+        "events": events,
+        "source": source,
+        "load1": load1,
+    }
+
+
+def record_sample(d: Path, epoch: int, active: bool | None, events: int, source: str, state: dict) -> dict:
+    rec = sample_record(epoch, active, events, source)
+    append_sample(d, rec)
+    state.update(
+        {
+            "last_sample_epoch": epoch,
+            "last_sample_iso": iso(epoch),
+            "last_sample_active": active,
+            "last_sample_events": events,
+            "source": source,
+        }
+    )
+    if active:
+        state["last_activity_epoch"] = epoch
+        state["last_activity_iso"] = iso(epoch)
+    elif "last_activity_epoch" not in state:
+        # Cold start: begin the idle clock now instead of refusing forever
+        # because no input has been observed since the service was installed.
+        state["last_activity_epoch"] = epoch
+        state["last_activity_iso"] = iso(epoch)
+    write_state(d, state)
+    learn(d, epoch)
+    return rec
+
+
+# -- learning -------------------------------------------------------------
+
+
+def group_of(epoch: int) -> str:
+    return "weekend" if dt.datetime.fromtimestamp(epoch).weekday() >= 5 else "weekday"
+
+
+def in_window(window: dict, hour: int) -> bool:
+    start, end = window["start"], window["end"]
+    if start <= end:
+        return start <= hour < end
+    return hour >= start or hour < end
+
+
+def build_profile(samples: list[dict], now: int) -> dict:
+    buckets: dict[str, dict[int, dict[str, int]]] = {
+        "weekday": defaultdict(lambda: defaultdict(int)),
+        "weekend": defaultdict(lambda: defaultdict(int)),
+    }
+    days: dict[str, set[str]] = {"weekday": set(), "weekend": set()}
+    for rec in samples:
+        if rec.get("active") is None or rec.get("source") in (None, "none"):
+            continue
+        epoch = rec["epoch"]
+        when = dt.datetime.fromtimestamp(epoch)
+        group = group_of(epoch)
+        days[group].add(when.date().isoformat())
+        bucket = buckets[group][when.hour]
+        bucket["samples"] += 1
+        bucket["active"] += 1 if rec.get("active") else 0
+
+    profile = {
+        "generated_at": iso(now),
+        "samples": sum(b["samples"] for g in buckets.values() for b in g.values()),
+        "groups": {},
+        "quiet_windows": {"weekday": [], "weekend": []},
+        "learned": {},
+    }
+
+    for group in ("weekday", "weekend"):
+        hours = {}
+        for hour in range(24):
+            b = buckets[group].get(hour, {"samples": 0, "active": 0})
+            n = b["samples"]
+            rate = (b["active"] / n) if n else None
+            hours[str(hour)] = {"samples": n, "active": b["active"], "rate": rate, "quiet": bool(n >= MIN_BUCKET_SAMPLES and rate is not None and rate <= QUIET_RATE)}
+        qualified = [h for h in range(24) if hours[str(h)]["quiet"]]
+        windows = []
+        runs: list[list[int]] = []
+        for hour in qualified:
+            if runs and hour == runs[-1][-1] + 1:
+                runs[-1].append(hour)
+            else:
+                runs.append([hour])
+        if len(runs) > 1 and runs[0][0] == 0 and runs[-1][-1] == 23:
+            start, end = runs[-1][0], runs[0][-1] + 1
+            runs = [[start, end]]
+        else:
+            runs = [[r[0], (r[-1] + 1) % 24] for r in runs]
+        for start, end in runs:
+            chosen = [h for h in range(24) if in_window({"start": start, "end": end}, h)]
+            total = sum(hours[str(h)]["samples"] for h in chosen)
+            active = sum(hours[str(h)]["active"] for h in chosen)
+            windows.append(
+                {
+                    "start": start,
+                    "end": end,
+                    "confidence": round(1 - (active / total), 3) if total else 0.0,
+                    "samples": total,
+                }
+            )
+        profile["groups"][group] = {
+            "days": len(days[group]),
+            "hours": hours,
+            "samples": sum(hours[str(h)]["samples"] for h in range(24)),
+        }
+        profile["quiet_windows"][group] = windows
+        profile["learned"][group] = bool(
+            len(days[group]) >= MIN_DAYS and any(hours[str(h)]["samples"] >= MIN_BUCKET_SAMPLES for h in range(24))
+        )
+    return profile
+
+
+def learn(d: Path, now: int) -> dict:
+    profile = build_profile(read_samples(d), now)
+    atomic_write(d / "profile.json", json.dumps(profile, indent=1, sort_keys=True) + "\n")
+    return profile
+
+
+def current_window(profile: dict, epoch: int) -> dict | None:
+    group = group_of(epoch)
+    hour = dt.datetime.fromtimestamp(epoch).hour
+    for window in profile.get("quiet_windows", {}).get(group, []):
+        if in_window(window, hour):
+            return {**window, "group": group}
+    return None
+
+
+# -- commands -------------------------------------------------------------
+
+
+def cmd_watch(args) -> int:
+    d = state_dir(args)
+    d.mkdir(parents=True, exist_ok=True)
+    interval = args.interval
+    lock_path = d / "watch.lock"
+    lock_fd = os.open(lock_path, os.O_CREAT | os.O_RDWR | os.O_CLOEXEC, 0o600)
+    import fcntl
+
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("usage-profile: another watch is already running", file=sys.stderr)
+        return 1
+
+    running = True
+
+    def stop(_sig, _frame):
+        nonlocal running
+        running = False
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+
+    state = read_state(d)
+    fds = open_devices()
+    if not fds:
+        print("usage-profile: no readable /dev/input/event* (is the user in the input group?)", file=sys.stderr)
+    last_activity = int(state.get("last_activity_epoch", 0))
+    next_sample = time.time()
+    activity_since_sample = 0
+    last_flush = 0.0
+    last_prune = time.time()
+
+    while running:
+        timeout = max(0.0, next_sample - time.time())
+        try:
+            ready, _, _ = select.select(list(fds), [], [], min(timeout, 2.0))
+        except OSError:
+            ready = []
+        for fd in ready:
+            activity_since_sample += drain(fd, fds)
+        now = time.time()
+        if activity_since_sample and now - last_flush >= 1.0:
+            last_activity = int(now)
+            state["last_activity_epoch"] = last_activity
+            state["last_activity_iso"] = iso(last_activity)
+            state["source"] = "evdev"
+            write_state(d, state)
+            last_flush = now
+        if now >= next_sample:
+            epoch = int(now)
+            active = activity_since_sample > 0 if fds else None
+            source = "evdev" if fds else "none"
+            state = read_state(d)
+            state.setdefault("interval", interval)
+            rec = record_sample(d, epoch, active, activity_since_sample, source, state)
+            if args.json:
+                print(json.dumps(rec, sort_keys=True), flush=True)
+            activity_since_sample = 0
+            next_sample = now + interval
+            if now - last_prune >= 86400:
+                prune_samples(d, epoch)
+                last_prune = now
+    return 0
+
+
+def cmd_sample(args) -> int:
+    d = state_dir(args)
+    d.mkdir(parents=True, exist_ok=True)
+    epoch = epoch_now(args)
+    state = read_state(d)
+    # A resident watch owns the sensor; a second reader would only duplicate it.
+    if _watch_running(d):
+        idle = epoch - state["last_activity_epoch"] if state.get("last_activity_epoch") else None
+        out = {"recorded": False, "reason": "watch-running", "epoch": epoch, "idle_seconds": idle}
+        print(json.dumps(out, sort_keys=True) if args.json else f"watch is running; idle {idle}s")
+        return 0
+
+    events = fake_events(args)
+    source = "fake" if events is not None else "evdev"
+    if events is None:
+        events = observe(args.observe)
+        if events < 0:
+            events = 0
+            source = "none"
+    active = events > 0 if source != "none" else None
+    rec = record_sample(d, epoch, active, events, source, state)
+    if args.json:
+        print(json.dumps(rec, sort_keys=True))
+    elif not args.quiet:
+        print(f"{rec['ts']}  {'active' if active else 'idle' if active is False else 'no-sensor'}  events={events}")
+    return 0
+
+
+def cmd_status(args) -> int:
+    d = state_dir(args)
+    epoch = epoch_now(args)
+    state = read_state(d)
+    profile = read_json(d / "profile.json", {}) or learn(d, epoch)
+    last = state.get("last_activity_epoch")
+    idle = epoch - int(last) if last else None
+    last_sample = state.get("last_sample_epoch")
+    age = epoch - int(last_sample) if last_sample else None
+    interval = int(state.get("interval") or SAMPLE_SECONDS)
+    fresh = age is not None and age <= max(2 * interval, 900)
+    window = current_window(profile, epoch)
+    group = group_of(epoch)
+    hour = dt.datetime.fromtimestamp(epoch).hour
+    bucket = profile.get("groups", {}).get(group, {}).get("hours", {}).get(str(hour), {})
+    out = {
+        "now": iso(epoch),
+        "epoch": epoch,
+        "idle_seconds": idle,
+        "last_activity": state.get("last_activity_iso"),
+        "last_sample": state.get("last_sample_iso"),
+        "sample_age_seconds": age,
+        "sample_interval": interval,
+        "fresh": fresh,
+        "source": state.get("source"),
+        "group": group,
+        "hour": hour,
+        "rate": bucket.get("rate"),
+        "bucket_samples": bucket.get("samples", 0),
+        "learned": bool(profile.get("learned", {}).get(group, False)),
+        "quiet_window": window,
+        "watch_running": _watch_running(d),
+    }
+    if args.json:
+        print(json.dumps(out, indent=2, sort_keys=True))
+    else:
+        idle_s = f"{idle // 60}m {idle % 60}s" if idle is not None else "unknown"
+        print(f"idle: {idle_s}   source: {out['source']}   fresh: {fresh}")
+        print(f"hour: {hour:02d} {group}   active rate: {out['rate']}")
+        print(f"learned: {out['learned']}   quiet window: {window or 'none'}")
+    return 0
+
+
+def _watch_running(d: Path) -> bool:
+    lock = d / "watch.lock"
+    if not lock.exists():
+        return False
+    import fcntl
+
+    fd = os.open(lock, os.O_RDWR | os.O_CLOEXEC)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return False
+    except OSError:
+        return True
+    finally:
+        os.close(fd)
+
+
+def cmd_safe(args) -> int:
+    d = state_dir(args)
+    epoch = epoch_now(args)
+    state = read_state(d)
+    profile = read_json(d / "profile.json", {}) or {}
+    reasons: list[str] = []
+
+    events = fake_events(args)
+    if events is None and not args.no_probe:
+        events = observe(args.observe)
+        if events < 0:
+            events = 0
+            reasons.append("no-sensor")
+    if events and events > 0:
+        reasons.append("input-now")
+        idle = 0
+    else:
+        last = state.get("last_activity_epoch")
+        idle = epoch - int(last) if last else None
+
+    last_sample = state.get("last_sample_epoch")
+    age = epoch - int(last_sample) if last_sample else None
+    interval = int(state.get("interval") or SAMPLE_SECONDS)
+    fresh = age is not None and age <= max(2 * interval, 900)
+    if not fresh:
+        reasons.append("sensor-stale")
+
+    busy = [] if args.ignore_busy else busy_processes()
+    if busy:
+        reasons.append("update-running")
+    if not args.ignore_inhibitors and inhibitors():
+        reasons.append("idle-inhibited")
+
+    group = group_of(epoch)
+    learned = bool(profile.get("learned", {}).get(group, False))
+    window = current_window(profile, epoch) if learned else None
+    if learned:
+        if window is None:
+            reasons.append("outside-quiet-window")
+        elif window["confidence"] < args.window_confidence:
+            reasons.append("window-low-confidence")
+        threshold = args.quiet_idle_min * 60
+    else:
+        threshold = args.idle_min * 60
+
+    if idle is None:
+        reasons.append("no-activity-record")
+    elif idle < threshold:
+        reasons.append("idle-below-threshold")
+
+    safe = not reasons
+    out = {
+        "safe": safe,
+        "reasons": reasons,
+        "idle_seconds": idle,
+        "idle_threshold_seconds": threshold,
+        "learned": learned,
+        "quiet_window": window,
+        "sensor_fresh": fresh,
+        "busy": busy,
+        "now": iso(epoch),
+    }
+    if args.json:
+        print(json.dumps(out, indent=2, sort_keys=True))
+    else:
+        if safe:
+            print(f"safe: idle {idle // 60}m, {'quiet window' if window else 'no learned window'}")
+        else:
+            print("unsafe: " + ", ".join(reasons))
+    return 0 if safe else 2
+
+
+def cmd_report(args) -> int:
+    d = state_dir(args)
+    epoch = epoch_now(args)
+    profile = read_json(d / "profile.json", {}) or {}
+    if not profile or args.learn:
+        profile = learn(d, epoch)
+    if args.json:
+        print(json.dumps(profile, indent=2, sort_keys=True))
+        return 0
+
+    print(f"Usage profile for {d}  (generated {profile.get('generated_at')})")
+    print(f"{profile.get('samples', 0)} samples, {KEEP_DAYS} days kept\n")
+    print("hour  weekday %active (n)          weekend %active (n)")
+    for hour in range(24):
+        cells = []
+        for group in ("weekday", "weekend"):
+            b = profile.get("groups", {}).get(group, {}).get("hours", {}).get(str(hour), {})
+            rate = b.get("rate")
+            cells.append(f"{rate * 100:5.1f}% ({b.get('samples', 0):3d})" if rate is not None else "    -  (  0)")
+        print(f"{hour:02d}:00  {cells[0]:<26} {cells[1]}")
+    print()
+    for group in ("weekday", "weekend"):
+        g = profile.get("groups", {}).get(group, {})
+        windows = profile.get("quiet_windows", {}).get(group, [])
+        print(f"{group}: {g.get('days', 0)} days, learned={bool(profile.get('learned', {}).get(group))}")
+        if windows:
+            for w in windows:
+                print(f"  quiet {w['start']:02d}:00-{w['end']:02d}:00  confidence {w['confidence'] * 100:.0f}%  n={w['samples']}")
+        else:
+            print("  no quiet window yet (needs 3 days, 6 samples per hour)")
+    print("\nkeeping 120 days; a sample is active when any key/pointer event arrived in its 5-minute bucket")
+    return 0
+
+
+# -- systemd user unit ----------------------------------------------------
+
+
+def unit_dir() -> Path:
+    return Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "systemd" / "user"
+
+
+def service_path() -> Path:
+    return unit_dir() / SERVICE_NAME
+
+
+def cmd_install_service(args) -> int:
+    exe = Path(__file__).resolve()
+    text = f"""[Unit]
+Description=Learn desktop usage and idle windows for unattended updates
+Documentation=file:{exe}
+
+[Service]
+Type=simple
+ExecStart={exe} watch --interval {args.interval}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+"""
+    path = service_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
+    subprocess.run(["systemctl", "--user", "enable", "--now", SERVICE_NAME], check=True)
+    print(f"installed and started {SERVICE_NAME}")
+    return 0
+
+
+def cmd_service_status(_args) -> int:
+    return subprocess.run(["systemctl", "--user", "status", SERVICE_NAME, "--no-pager"], check=False).returncode
+
+
+def cmd_uninstall_service(_args) -> int:
+    subprocess.run(["systemctl", "--user", "disable", "--now", SERVICE_NAME], check=False)
+    try:
+        service_path().unlink()
+    except FileNotFoundError:
+        pass
+    subprocess.run(["systemctl", "--user", "daemon-reload"], check=False)
+    print(f"removed {SERVICE_NAME}")
+    return 0
+
+
+def cmd_learn(args) -> int:
+    d = state_dir(args)
+    profile = learn(d, epoch_now(args))
+    if args.json:
+        print(json.dumps(profile, indent=2, sort_keys=True))
+    else:
+        print(f"learned from {profile['samples']} samples; windows: {profile['quiet_windows']}")
+    return 0
+
+
+# -- entry point ----------------------------------------------------------
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--state-dir", help="override the state directory")
+    parser.add_argument("--now", type=int, help="override the clock (tests)")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    watch = sub.add_parser("watch", help="stay resident and sample every interval")
+    watch.add_argument("--interval", type=int, default=SAMPLE_SECONDS)
+    watch.add_argument("--json", action="store_true")
+    watch.set_defaults(func=cmd_watch)
+
+    sample = sub.add_parser("sample", help="one observation and one sample")
+    sample.add_argument("--observe", type=float, default=3.0)
+    sample.add_argument("--events", type=int, help="skip the device read (tests)")
+    sample.add_argument("--json", action="store_true")
+    sample.add_argument("--quiet", action="store_true")
+    sample.set_defaults(func=cmd_sample)
+
+    status = sub.add_parser("status", help="current idle estimate")
+    status.add_argument("--json", action="store_true")
+    status.set_defaults(func=cmd_status)
+
+    safe = sub.add_parser("safe", help="is an unattended update allowed now?")
+    safe.add_argument("--idle-min", type=float, default=20.0)
+    safe.add_argument("--quiet-idle-min", type=float, default=10.0)
+    safe.add_argument("--window-confidence", type=float, default=0.7)
+    safe.add_argument("--observe", type=float, default=2.0)
+    safe.add_argument("--events", type=int, help="skip the device read (tests)")
+    safe.add_argument("--no-probe", action="store_true")
+    safe.add_argument("--ignore-busy", action="store_true")
+    safe.add_argument("--ignore-inhibitors", action="store_true")
+    safe.add_argument("--json", action="store_true")
+    safe.set_defaults(func=cmd_safe)
+
+    report = sub.add_parser("report", help="human-readable profile")
+    report.add_argument("--json", action="store_true")
+    report.add_argument("--learn", action="store_true")
+    report.set_defaults(func=cmd_report)
+
+    learn_cmd = sub.add_parser("learn", help="rebuild profile.json from samples")
+    learn_cmd.add_argument("--json", action="store_true")
+    learn_cmd.set_defaults(func=cmd_learn)
+
+    install = sub.add_parser("install-service", help="install the watch user service")
+    install.add_argument("--interval", type=int, default=SAMPLE_SECONDS)
+    install.set_defaults(func=cmd_install_service)
+
+    service_status = sub.add_parser("service-status", help="show the watch service")
+    service_status.set_defaults(func=cmd_service_status)
+
+    uninstall = sub.add_parser("uninstall-service", help="remove the watch service")
+    uninstall.set_defaults(func=cmd_uninstall_service)
+
+    return parser
+
+
+def main(argv: list[str]) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args)
+    except KeyboardInterrupt:
+        return 130
+    except (OSError, ValueError) as exc:
+        print(f"usage-profile: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
