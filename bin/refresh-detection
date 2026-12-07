@@ -34,8 +34,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-STATUS = {"up-to-date": "✓", "older": "↓", "ahead": "↑", "unknown": "??"}
-
 
 def run(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False)
@@ -88,9 +86,9 @@ def parse_detector(text: str) -> list[dict[str, str]]:
 def detector_rows(root: Path, names: list[str], output: str | None) -> list[dict[str, str]]:
     if output:
         return parse_detector(Path(output).read_text(encoding="utf-8"))
+    # Scan every enabled flake, not just the named directories: a directory
+    # can carry a variant (kitesurf and kitesurf#kitesurf-engine share one).
     cmd = [sys.executable, str(root / "bin" / "flake-detect.py"), "--global-dir", str(root)]
-    for name in names:
-        cmd += ["--flake", name]
     proc = run(cmd)
     if proc.returncode != 0:
         sys.stderr.write(proc.stderr)
@@ -196,7 +194,7 @@ def main() -> int:
     lines, contract_rows = read_contract(contract)
     by_name = {fields[0]: fields for fields in contract_rows}
     updates = {}
-    repos = set()
+    captured = set()
     for row in selected:
         name = row["flake"]
         if name not in by_name:
@@ -208,9 +206,9 @@ def main() -> int:
         if repo in ("unknown", "", "-") or kind == "none":
             print(f"refresh-detection: {name}: source is unknown, leaving the row alone")
             continue
-        repos.add(repo)
         latest = row["latest"]
-        if not args.no_capture and not args.dry_run:
+        if not args.no_capture and not args.dry_run and repo not in captured:
+            captured.add(repo)
             proc = run([sys.executable, str(detection / "capture-fixtures.py"), repo])
             if proc.returncode != 0:
                 sys.stderr.write(proc.stdout + proc.stderr)
