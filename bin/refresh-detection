@@ -216,6 +216,13 @@ def main() -> int:
                 sys.stderr.write(proc.stdout + proc.stderr)
                 print(f"refresh-detection: could not refresh the fixture for {repo}")
                 return 1
+            # capture writes every release and asset; the repository only
+            # keeps the tracked line, so trim before the contract is computed.
+            trim = run([sys.executable, str(detection / "trim-fixtures.py"), repo])
+            if trim.returncode != 0:
+                sys.stderr.write(trim.stdout + trim.stderr)
+                print(f"refresh-detection: could not trim the fixture for {repo}")
+                return 1
         if not args.dry_run:
             latest = compute_latest(detection, row, installed)
         status = status_for(detection, installed, latest)

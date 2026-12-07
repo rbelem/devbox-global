@@ -20,7 +20,8 @@ Repositories that no flake tracks (the look-alikes a wrong source detection
 would pick) are left alone - they are small.
 
 Usage:
-    python3 tests/detection/trim-fixtures.py
+    python3 tests/detection/trim-fixtures.py              # every tracked repository
+    python3 tests/detection/trim-fixtures.py owner/name   # just these
 """
 
 import json
@@ -105,12 +106,15 @@ def trim(repo, tracked, path):
 
 def main():
     tracked = tracked_lines()
+    wanted = set(sys.argv[1:])
     for filename in sorted(os.listdir(FIXTURES)):
         if not filename.endswith(".json"):
             continue
         owner, name = filename[: -len(".json")].split("__", 1)
         repo = f"{owner}/{name}"
         if repo not in tracked:
+            continue
+        if wanted and repo not in wanted:
             continue
         path = os.path.join(FIXTURES, filename)
         releases, tags = trim(repo, tracked[repo], path)
