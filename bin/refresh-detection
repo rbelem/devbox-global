@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Refresh the detection contract after a flake bump.
+
+bin/update-flake bumps devbox.d/<flake>/flake.nix from live GitHub data. The
+offline detection test then compares the printed table against the recorded
+fixtures and tests/detection/expected.tsv, so a legitimate bump needs its
+fixture and contract row refreshed in the same commit. This tool does that
+for the named flakes (or --changed) and verifies the result.
+
+Per flake:
+  1. ask bin/flake-detect.py for the repo, kind, line and installed version
+  2. refresh tests/detection/fixtures/<owner>__<repo>.json from GitHub
+  3. compute the latest version from the refreshed fixture with oracle.py
+  4. rewrite the flake's expected.tsv row (installed, latest, status)
+
+Then oracle.py and tests/detection/run.sh must both agree with the result;
+on disagreement the contract is restored and the tool exits 1.
+
+Usage:
+    bin/refresh-detection yogurt
+    bin/refresh-detection --changed          # flakes whose flake.nix changed
+    bin/refresh-detection --changed --dry-run
+    bin/refresh-detection --no-capture ...   # fixtures already refreshed
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+STATUS = {"up-to-date": "✓", "older": "↓", "ahead": "↑", "unknown": "??"}
+
+
+def run(cmd, cwd=None):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False)
+
+
+def git_root(start: Path) -> Path:
+    proc = run(["git", "rev-parse", "--show-toplevel"], cwd=str(start))
+    if proc.returncode != 0:
+        raise SystemExit(f"refresh-detection: not a git checkout: {start}")
+    return Path(proc.stdout.strip())
+
+
+def changed_flakes(root: Path) -> list[str]:
+    """devbox.d/<name>/flake.nix entries changed against HEAD (or the index)."""
+    names = set()
+    for args in (["diff", "--name-only", "HEAD", "--", "devbox.d"],
+                 ["diff", "--name-only", "--cached", "--", "devbox.d"]):
+        proc = run(["git", "-C", str(root), *args])
+        if proc.returncode != 0:
+            continue
+        for line in proc.stdout.splitlines():
+            match = re.match(r"devbox\.d/([^/]+)/flake\.nix$", line)
+            if match:
+                names.add(match.group(1))
+    return sorted(names)
+
+
+def parse_detector(text: str) -> list[dict[str, str]]:
+    """Parse the TSV printed by bin/flake-detect.py (header starts with #)."""
+    header = None
+    rows = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith("#"):
+            header = line[1:].split("\t")
+            continue
+        fields = line.split("\t")
+        if header:
+            rows.append(dict(zip(header, fields)))
+        else:
+            rows.append({
+                "flake": fields[0], "repo": fields[1], "kind": fields[3],
+                "prefix": fields[4], "major": fields[5], "installed": fields[7],
+                "relation": fields[9],
+            })
+    return rows
+
+
+def detector_rows(root: Path, names: list[str], output: str | None) -> list[dict[str, str]]:
+    if output:
+        return parse_detector(Path(output).read_text(encoding="utf-8"))
+    cmd = [sys.executable, str(root / "bin" / "flake-detect.py"), "--global-dir", str(root)]
+    for name in names:
+        cmd += ["--flake", name]
+    proc = run(cmd)
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stderr)
+        raise SystemExit("refresh-detection: bin/flake-detect.py failed")
+    return parse_detector(proc.stdout)
+
+
+def read_contract(path: Path) -> tuple[list[str], list[list[str]]]:
+    """Return (raw lines, parsed data rows), preserving comments and order."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = []
+    for line in lines:
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split("\t")
+        if fields[0] == "flake":
+            continue
+        rows.append(fields)
+    return lines, rows
+
+
+def status_for(detection: Path, installed: str, latest: str) -> str:
+    if installed in ("", "unknown", "-") or latest in ("", "unknown", "-"):
+        return "??"
+    try:
+        sys.path.insert(0, str(detection))
+        import oracle  # noqa: E402
+    except Exception:
+        return "??"
+    a, b = oracle.version_key(installed), oracle.version_key(latest)
+    if a == b:
+        return "✓"
+    return "↑" if a > b else "↓"
+
+
+def compute_latest(detection: Path, row: dict[str, str], installed: str) -> str:
+    sys.path.insert(0, str(detection))
+    import oracle  # noqa: E402
+
+    computed = oracle.compute([
+        row["flake"], row["repo"], row["kind"], row["prefix"],
+        row["major"], installed, "",
+    ])
+    return computed[6]
+
+
+def write_contract(path: Path, lines: list[str], updates: dict[str, dict[str, str]]) -> None:
+    out = []
+    seen = set()
+    for line in lines:
+        if not line or line.startswith("#"):
+            out.append(line)
+            continue
+        fields = line.split("\t")
+        name = fields[0]
+        if name == "flake" or name not in updates:
+            out.append(line)
+            continue
+        fields = fields + [""] * (8 - len(fields))
+        fields[5] = updates[name]["installed"]
+        fields[6] = updates[name]["latest"]
+        fields[7] = updates[name]["status"]
+        out.append("\t".join(fields))
+        seen.add(name)
+    missing = sorted(set(updates) - seen)
+    if missing:
+        raise SystemExit(f"refresh-detection: no contract row for: {', '.join(missing)}")
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("flakes", nargs="*", help="flake names (default: all changed)")
+    parser.add_argument("--changed", action="store_true", help="flakes whose devbox.d/<name>/flake.nix changed")
+    parser.add_argument("--repo-root", help="checkout to refresh (default: git root)")
+    parser.add_argument("--detection-dir", help="tests/detection directory")
+    parser.add_argument("--detector-output", help="read the detector TSV from a file instead of running it")
+    parser.add_argument("--no-capture", action="store_true", help="do not refresh fixtures from GitHub")
+    parser.add_argument("--no-verify", action="store_true", help="skip oracle.py and tests/detection/run.sh")
+    parser.add_argument("--dry-run", action="store_true", help="print the changes without writing")
+    args = parser.parse_args()
+
+    root = Path(args.repo_root).resolve() if args.repo_root else git_root(Path.cwd())
+    detection = Path(args.detection_dir).resolve() if args.detection_dir else root / "tests" / "detection"
+    contract = detection / "expected.tsv"
+
+    names = list(args.flakes)
+    if args.changed or not names:
+        names = changed_flakes(root)
+    if not names:
+        print("refresh-detection: no changed flakes")
+        return 0
+
+    rows = detector_rows(root, names, args.detector_output)
+    wanted = set(names)
+    selected = [row for row in rows if row["flake"] in wanted or row["flake"].split("#", 1)[0] in wanted]
+    if not selected:
+        print(f"refresh-detection: no detector rows for: {', '.join(names)}")
+        return 1
+
+    lines, contract_rows = read_contract(contract)
+    by_name = {fields[0]: fields for fields in contract_rows}
+    updates = {}
+    repos = set()
+    for row in selected:
+        name = row["flake"]
+        if name not in by_name:
+            print(f"refresh-detection: {name}: no contract row; add it first")
+            return 1
+        repo = row["repo"]
+        kind = row["kind"]
+        installed = row["installed"]
+        if repo in ("unknown", "", "-") or kind == "none":
+            print(f"refresh-detection: {name}: source is unknown, leaving the row alone")
+            continue
+        repos.add(repo)
+        latest = row["latest"]
+        if not args.no_capture and not args.dry_run:
+            proc = run([sys.executable, str(detection / "capture-fixtures.py"), repo])
+            if proc.returncode != 0:
+                sys.stderr.write(proc.stdout + proc.stderr)
+                print(f"refresh-detection: could not refresh the fixture for {repo}")
+                return 1
+        if not args.dry_run:
+            latest = compute_latest(detection, row, installed)
+        status = status_for(detection, installed, latest)
+        updates[name] = {"installed": installed, "latest": latest, "status": status}
+        print(f"{name}: {installed} -> {latest} ({status})")
+
+    if not updates:
+        print("refresh-detection: nothing to update")
+        return 0
+    if args.dry_run:
+        print("refresh-detection: dry run, contract unchanged")
+        return 0
+
+    original = contract.read_text(encoding="utf-8")
+    write_contract(contract, lines, updates)
+    print(f"refresh-detection: updated {contract}")
+
+    if not args.no_verify:
+        checks = [
+            [sys.executable, str(detection / "oracle.py")],
+            ["bash", str(detection / "run.sh")],
+        ]
+        for cmd in checks:
+            proc = run(cmd)
+            if proc.returncode != 0:
+                sys.stderr.write(proc.stdout + proc.stderr)
+                contract.write_text(original, encoding="utf-8")
+                print("refresh-detection: verification failed, contract restored")
+                return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
