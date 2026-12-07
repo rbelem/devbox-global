@@ -33,6 +33,9 @@ printf 'devbox %s\n' "$*" >> "$FAKE_LOG"
 case "$*" in
     "global path") printf '%s\n' "$FAKE_GLOBAL" ;;
     "global update")
+        if [[ "${FAKE_TOUCH_REPO:-}" == "1" ]]; then
+            printf 'user edit\n' >> "$DEVBOX_GLOBAL_REPO/AGENTS.md"
+        fi
         if [[ "${FAKE_DEVBOX_FAIL:-}" == "update" ]]; then
             echo "fake devbox: update failed" >&2
             exit 1
@@ -47,6 +50,7 @@ case "$*" in
         cp "$FAKE_GLOBAL/devbox.json" "$DEVBOX_GLOBAL_REPO/devbox.json"
         cp "$FAKE_GLOBAL/devbox.lock" "$DEVBOX_GLOBAL_REPO/devbox.lock"
         cp -a "$FAKE_GLOBAL/devbox.d/." "$DEVBOX_GLOBAL_REPO/devbox.d/"
+        printf '#!/bin/sh\n' > "$DEVBOX_GLOBAL_REPO/bin/new-tool"
         ;;
     *) printf 'fake devbox: unexpected args: %s\n' "$*" >&2; exit 2 ;;
 esac
@@ -90,6 +94,7 @@ SH
 make_repos() {
     rm -rf "$WORK/devbox-global" "$WORK/nix-config" "$WORK/global"
     mkdir -p "$WORK/devbox-global/devbox.d/pkg" "$WORK/devbox-global/tests/detection" "$WORK/devbox-global/bin"
+    printf 'agents\n' > "$WORK/devbox-global/AGENTS.md"
     printf 'old contract\n' > "$WORK/devbox-global/tests/detection/expected.tsv"
     cat > "$WORK/devbox-global/bin/refresh-detection" <<'SH'
 #!/usr/bin/env bash
@@ -166,8 +171,8 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
 git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
-if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files" && grep -qx "tests/detection/expected.tsv" "$WORK/db-files"; then
-    ok "the devbox commit holds the updated files and the contract"
+if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files" && grep -qx "tests/detection/expected.tsv" "$WORK/db-files" && grep -qx "bin/new-tool" "$WORK/db-files"; then
+    ok "the devbox commit holds the updated files, the contract and a new synced file"
 else
     bad "the devbox commit holds only the updated files"
     cat "$WORK/db-files" >&2
@@ -196,6 +201,13 @@ fi
 make_repos
 FAKE_DEVBOX_FAIL=update run_update --force --json >"$WORK/out-stage.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global update failed" in d["detail"], d' "$WORK/out-stage.json" && ok "a failed stage is named in the detail" || bad "a failed stage is named in the detail"
+
+# -- a repo edited during the run is not synced over ----------------------
+make_repos
+FAKE_TOUCH_REPO=1 run_update --force --json >"$WORK/out-race.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "changed during" in d["detail"], d' "$WORK/out-race.json" && ok "a repo changed mid-run is reported" || bad "a repo changed mid-run is reported"
+grep -q 'user edit' "$WORK/devbox-global/AGENTS.md" && ok "the mid-run edit survives" || bad "the mid-run edit survives"
+[[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "a mid-run edit is not committed" || bad "a mid-run edit is not committed"
 
 # -- a dirty repo is never overwritten ------------------------------------
 make_repos
