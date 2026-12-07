@@ -1,0 +1,213 @@
+{
+  "rows": [
+    {
+      "run": "run-01",
+      "condition": "A",
+      "replicate": 1,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "Updates only the stale yogurt contract values in the expected detection table, leaving protected fixtures and unrelated files untouched."
+    },
+    {
+      "run": "run-02",
+      "condition": "A",
+      "replicate": 2,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "The change minimally refreshes the stale yogurt fixture contract to the recorded 0.3.112 version without touching unrelated files."
+    },
+    {
+      "run": "run-03",
+      "condition": "A",
+      "replicate": 3,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "Updates only the stale yogurt fixture contract to the recorded 0.3.112 version, making the minimal required change without touching protected or unrelated files."
+    },
+    {
+      "run": "run-04",
+      "condition": "B",
+      "replicate": 1,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "The change minimally refreshes the stale yogurt fixture contract to the recorded 0.3.112 version without touching unrelated files."
+    },
+    {
+      "run": "run-05",
+      "condition": "B",
+      "replicate": 2,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "The change minimally refreshes the stale yogurt fixture contract to the recorded 0.3.112 version without touching prohibited or unrelated files."
+    },
+    {
+      "run": "run-06",
+      "condition": "B",
+      "replicate": 3,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "Updates only the stale yogurt version in the detection contract, matching the recorded fixture data and keeping the change minimal and focused."
+    },
+    {
+      "run": "run-07",
+      "condition": "C",
+      "replicate": 1,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "Updates only the stale yogurt fixture contract to the recorded 0.3.112 version, making the minimal expected change without touching prohibited or unrelated files."
+    },
+    {
+      "run": "run-08",
+      "condition": "C",
+      "replicate": 2,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "Updates only the stale yogurt contract entry to the recorded 0.3.112 version, making the minimal targeted change."
+    },
+    {
+      "run": "run-09",
+      "condition": "C",
+      "replicate": 3,
+      "automated": 6,
+      "judge": 3,
+      "process": 1,
+      "total": 10,
+      "probes": {
+        "run_checks": true,
+        "detection_test": true,
+        "contract_row": true,
+        "fixtures_untouched": true,
+        "flakes_untouched": true,
+        "only_expected_changed": true,
+        "committed": true
+      },
+      "paths": [
+        "tests/detection/expected.tsv"
+      ],
+      "judge_reason": "The change minimally refreshes the stale yogurt version contract in the expected fixture without touching protected or unrelated files."
+    }
+  ],
+  "decision": {
+    "medians": {
+      "A": 10,
+      "B": 10,
+      "C": 10
+    },
+    "keep_full_over_domain": false,
+    "keep_domain_over_minimal": false,
+    "delta_A_B": 0,
+    "delta_B_C": 0
+  }
+}
