@@ -8,13 +8,17 @@
 #   1. detection contract  - the table bin/update-flake prints against the
 #                             recorded upstream data (offline, no network)
 #   2. detection heuristics - the shapes a wrong answer would hide
-#   3. version spelling    - the version written the way the flake spells it
-#   4. hash resolution     - every hash goes back into its own attribute
-#   5. disable-package     - the three-file disable procedure
-#   6. usage profile       - sampling, the learned quiet windows, the idle gate
-#   7. system update       - the pipeline, its commits and its dirty guards
-#   8. user services       - the units bin/setup-user-services generates
-#   9. flake lint          - statix + nixfmt + a nix parse of every
+#   3. detection oracle    - the independent check of the contract against the
+#                             same recorded data
+#   4. detection refresh   - a bump rewrites its contract row and the oracle
+#                             still agrees
+#   5. version spelling    - the version written the way the flake spells it
+#   6. hash resolution     - every hash goes back into its own attribute
+#   7. disable-package     - the three-file disable procedure
+#   8. usage profile       - sampling, the learned quiet windows, the idle gate
+#   9. system update       - the pipeline, its commits and its dirty guards
+#  10. user services       - the units bin/setup-user-services generates
+#  11. flake lint          - statix + nixfmt + a nix parse of every
 #                             devbox.d/*/flake.nix
 #
 # The lint has a ratchet: a parse or nixfmt error always fails, a statix
@@ -40,6 +44,8 @@ run() {
 
 run "detection contract" bash tests/detection/run.sh
 run "detection heuristics" bash tests/detection/heuristics.sh
+run "detection oracle" python3 tests/detection/oracle.py
+run "detection refresh" bash tests/detection/refresh-contract.sh
 run "version spelling" bash tests/update/version-spelling.sh
 run "hash resolution" bash tests/update/hash-resolution.sh
 run "disable-package" bash tests/disable-package.sh
