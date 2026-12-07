@@ -128,6 +128,12 @@ say() {
     printf '%s\n' "$*" | tee -a "$LOG" >&2
 }
 
+fail() {
+    if [[ -z "$DETAIL" ]]; then DETAIL="$1"; else DETAIL="$DETAIL; $1"; fi
+    say "failed: $1"
+    return 1
+}
+
 run() {
     printf '+ %s\n' "$*" >>"$LOG"
     if $DRY_RUN; then
@@ -331,37 +337,44 @@ update_devbox_global() {
         say "skip devbox-global: no checkout at $repo"
         return 0
     fi
-    if dirty_repo "$repo" devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md; then
+    if dirty_repo "$repo" devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md tests/detection; then
         say "skip devbox-global: uncommitted changes in a synced path of $repo"
         DETAIL="$DETAIL; devbox-global dirty"
         return 0
     fi
     say "devbox-global: devbox global update"
     if ! run devbox global update; then
-        say "devbox-global: devbox global update failed"
+        fail "devbox global update failed"
         return 1
     fi
     say "devbox-global: devbox global run update-flake"
     if ! run devbox global run update-flake -- -a; then
-        say "devbox-global: update-flake failed"
+        fail "update-flake failed"
         return 1
     fi
     say "devbox-global: reverse-sync the global copy into the repo"
     if ! run devbox global run config-sync -- --reverse --sync; then
-        say "devbox-global: config-sync failed"
+        fail "config-sync failed"
         return 1
+    fi
+    if [[ -n "$(git -C "$repo" diff --name-only -- devbox.d 2>/dev/null)" ]]; then
+        say "devbox-global: refreshing the detection contract"
+        if ! run "$repo/bin/refresh-detection" --changed --repo-root "$repo"; then
+            fail "detection contract refresh failed"
+            return 1
+        fi
     fi
     if [[ -x "$repo/tests/run-checks.sh" ]]; then
         say "devbox-global: checks"
         if ! run bash "$repo/tests/run-checks.sh"; then
-            say "devbox-global: checks failed; nothing committed"
+            fail "repository checks failed"
             return 1
         fi
     fi
     local paths=()
     while IFS= read -r path; do
         [[ -n "$path" ]] && paths+=("$path")
-    done < <(git -C "$repo" diff --name-only -- devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md 2>/dev/null)
+    done < <(git -C "$repo" diff --name-only -- devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md tests/detection 2>/dev/null)
     if (( "${#paths[@]}" == 0 )); then
         say "devbox-global: already up to date"
         return 0
@@ -370,7 +383,7 @@ update_devbox_global() {
     if commit_repo "$repo" "chore(update): refresh global packages and flakes" "${paths[@]}"; then
         say "devbox-global: committed $(git -C "$repo" rev-parse --short HEAD)"
     else
-        say "devbox-global: commit failed; changes left unstaged"
+        fail "devbox-global commit failed"
         return 1
     fi
     return 0
@@ -389,7 +402,7 @@ update_nix_config() {
     fi
     say "nix-config: nix flake update"
     if ! run_in "$repo" nix flake update; then
-        say "nix-config: nix flake update failed"
+        fail "nix flake update failed"
         return 1
     fi
     if [[ -n "$(git -C "$repo" status --porcelain -- flake.lock 2>/dev/null)" ]]; then
@@ -397,7 +410,7 @@ update_nix_config() {
         if commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
             say "nix-config: committed $(git -C "$repo" rev-parse --short HEAD)"
         else
-            say "nix-config: commit failed; flake.lock left unstaged"
+            fail "nix-config commit failed"
             return 1
         fi
     else
@@ -433,8 +446,7 @@ update_nix_config() {
             state_write "needs-sudo" "$DETAIL"
             return 0
         fi
-        say "nix-config: rebuild failed; see $LOG"
-        DETAIL="$DETAIL; rebuild failed"
+        fail "rebuild failed"
         state_write "failed" "$DETAIL"
         return 1
     fi
@@ -489,10 +501,12 @@ if [[ "$MODE" == "detach" ]]; then
     $FORCE && extra+=(--force)
     $NO_REBUILD && extra+=(--no-rebuild)
     state_write "queued" "started by --detach"
+    # say() already writes those lines to the log; a second redirect of the
+    # detached shell to the same file doubled every line.
     if command -v setsid >/dev/null 2>&1; then
-        setsid -f "$SELF" --run-id "$RUN_ID" "${extra[@]}" >>"$LOG" 2>&1 </dev/null
+        setsid -f "$SELF" --run-id "$RUN_ID" "${extra[@]}" >>"$LOG.console" 2>&1 </dev/null
     else
-        nohup "$SELF" --run-id "$RUN_ID" "${extra[@]}" >>"$LOG" 2>&1 </dev/null &
+        nohup "$SELF" --run-id "$RUN_ID" "${extra[@]}" >>"$LOG.console" 2>&1 </dev/null &
     fi
     $JSON && emit 0
     exit 0

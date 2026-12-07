@@ -33,6 +33,10 @@ printf 'devbox %s\n' "$*" >> "$FAKE_LOG"
 case "$*" in
     "global path") printf '%s\n' "$FAKE_GLOBAL" ;;
     "global update")
+        if [[ "${FAKE_DEVBOX_FAIL:-}" == "update" ]]; then
+            echo "fake devbox: update failed" >&2
+            exit 1
+        fi
         printf '{"packages":{"jq":"latest","newpkg":"latest"}}\n' > "$FAKE_GLOBAL/devbox.json"
         printf '{"locked":true}\n' > "$FAKE_GLOBAL/devbox.lock"
         ;;
@@ -85,7 +89,15 @@ SH
 
 make_repos() {
     rm -rf "$WORK/devbox-global" "$WORK/nix-config" "$WORK/global"
-    mkdir -p "$WORK/devbox-global/devbox.d/pkg" "$WORK/devbox-global/tests"
+    mkdir -p "$WORK/devbox-global/devbox.d/pkg" "$WORK/devbox-global/tests/detection" "$WORK/devbox-global/bin"
+    printf 'old contract\n' > "$WORK/devbox-global/tests/detection/expected.tsv"
+    cat > "$WORK/devbox-global/bin/refresh-detection" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'refresh-detection %s\n' "$*" >> "$FAKE_LOG"
+printf 'fresh contract\n' > "$DEVBOX_GLOBAL_REPO/tests/detection/expected.tsv"
+SH
+    chmod +x "$WORK/devbox-global/bin/refresh-detection"
     cat > "$WORK/devbox-global/devbox.json" <<'JSON'
 {"packages":{"jq":"latest"}}
 JSON
@@ -151,10 +163,11 @@ PY
 if (( $? == 0 )); then ok "result says updated with two commits"; else bad "result says updated with two commits"; fi
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
+grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
 git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
-if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files"; then
-    ok "the devbox commit holds only the updated files"
+if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files" && grep -qx "tests/detection/expected.tsv" "$WORK/db-files"; then
+    ok "the devbox commit holds the updated files and the contract"
 else
     bad "the devbox commit holds only the updated files"
     cat "$WORK/db-files" >&2
@@ -178,6 +191,11 @@ if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"
 else
     bad "cooldown defers the next run"
 fi
+
+# -- a failed stage names itself in the phase detail ----------------------
+make_repos
+FAKE_DEVBOX_FAIL=update run_update --force --json >"$WORK/out-stage.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global update failed" in d["detail"], d' "$WORK/out-stage.json" && ok "a failed stage is named in the detail" || bad "a failed stage is named in the detail"
 
 # -- a dirty repo is never overwritten ------------------------------------
 make_repos
