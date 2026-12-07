@@ -60,5 +60,4 @@ devbox global pull https://github.com/rbelem/devbox-global.git
 ```
 
 `devbox.json` declares `env` and `shell` (an init hook plus the scripts
-above), so the profile is self-contained. The unattended update pipeline is in
-[`docs/usage-automation.md`](docs/usage-automation.md).
+above), so the profile is self-contained.

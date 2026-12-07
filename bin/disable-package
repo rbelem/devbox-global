@@ -10,7 +10,8 @@
 #
 # A package that is disabled but still has a row fails the detection
 # contract check; a package that is skipped but has no name in the skipped
-# list fails it too. The rules live in tests/detection/README.md.
+# list fails it too. The three files are checked by tests/disable-package.sh
+# and tests/detection/run.sh.
 #
 # Usage: bin/disable-package <name> [--dry-run] [--root <dir>]
 #

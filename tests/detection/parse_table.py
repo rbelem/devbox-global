@@ -45,7 +45,7 @@ def table_rows(lines):
 
 
 def skipped_flakes(lines):
-    """The flake directories the script reports as not enabled."""
+    """The devbox.d directories the script reports as not enabled."""
     skipped = []
     for line in lines:
         match = SKIPPED.match(line)
