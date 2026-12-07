@@ -440,12 +440,6 @@ update_nix_config() {
         return 0
     fi
 
-    say "nix-config: deleting old system generations (keep 1)"
-    if ! run sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1; then
-        say "nix-config: generation cleanup needs a password (rule not active yet?)"
-        DETAIL="$DETAIL; cleanup needs sudo"
-    fi
-
     say "nix-config: sudo nixos-rebuild switch --flake .#$NIX_HOST"
     local marker
     marker="$(wc -l < "$LOG")"
@@ -463,6 +457,14 @@ update_nix_config() {
     $DRY_RUN || CHANGED=true
     REBUILD_RAN=true
     say "nix-config: rebuild complete"
+
+    # Prune only after the new generation is live: if the switch fails, the
+    # previous generations are still the rollback targets.
+    say "nix-config: deleting old system generations (keep 1)"
+    if ! run sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1; then
+        say "nix-config: generation cleanup failed; the new generation is live"
+        DETAIL="$DETAIL; generation cleanup failed"
+    fi
     return 0
 }
 

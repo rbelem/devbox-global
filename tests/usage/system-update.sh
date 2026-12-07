@@ -185,6 +185,13 @@ else
     bad "the documented privileged commands ran"
     cat "$WORK/fake.log" >&2
 fi
+rebuild_line="$(grep -n 'nixos-rebuild switch' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+cleanup_line="$(grep -n 'nix-env -p' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+if [[ -n "$rebuild_line" && -n "$cleanup_line" && "$rebuild_line" -lt "$cleanup_line" ]]; then
+    ok "the rebuild runs before the generation prune"
+else
+    bad "the rebuild runs before the generation prune"
+fi
 
 # -- a second run inside the cooldown does nothing ------------------------
 if SYSTEM_UPDATE_COOLDOWN_OVERRIDE=3600 run_update --json >"$WORK/out2.json" 2>/dev/null; then
@@ -241,6 +248,7 @@ make_repos
 FAKE_SUDO_FAIL=rebuild run_update --force --json >"$WORK/out-sudo.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="needs-sudo", d' "$WORK/out-sudo.json" && ok "rebuild needing a password reports needs-sudo" || bad "rebuild needing a password reports needs-sudo"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "the flake commit survives a rebuild that needs sudo" || bad "the flake commit survives a rebuild that needs sudo"
+grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "generations are not pruned when the rebuild fails" || ok "generations are not pruned when the rebuild fails"
 
 if (( failures > 0 )); then
     printf '%d system-update test(s) failed\n' "$failures" >&2
