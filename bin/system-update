@@ -67,6 +67,7 @@ JSON=false
 NO_REBUILD=false
 RUN_ID=""
 CHANGED=false
+REBUILD_RAN=false
 PHASE="idle"
 DETAIL=""
 COMMITS=()
@@ -460,6 +461,7 @@ update_nix_config() {
         return 1
     fi
     $DRY_RUN || CHANGED=true
+    REBUILD_RAN=true
     say "nix-config: rebuild complete"
     return 0
 }
@@ -567,7 +569,17 @@ if (( rc == 0 )); then
     if [[ "$PHASE" == "rebuild-deferred" || "$PHASE" == "needs-sudo" ]]; then
         :
     elif $CHANGED; then
-        state_write "updated" "$DETAIL"
+        summary="$DETAIL"
+        joined=""
+        if (( ${#COMMITS[@]} > 0 )); then
+            joined="$(printf '%s, ' "${COMMITS[@]}")"
+            joined="${joined%, }"
+            if [[ -n "$summary" ]]; then summary="$summary; $joined"; else summary="$joined"; fi
+        fi
+        if $REBUILD_RAN; then
+            if [[ -n "$summary" ]]; then summary="$summary; rebuild complete"; else summary="rebuild complete"; fi
+        fi
+        state_write "updated" "$summary"
     elif [[ -n "$DETAIL" ]]; then
         state_write "noop" "$DETAIL"
     else

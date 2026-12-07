@@ -164,6 +164,7 @@ d = json.load(open(sys.argv[1]))
 assert d["phase"] == "updated", d
 assert d["changed"] is True, d
 assert len(d["commits"]) == 2, d
+assert "nix-config:" in d["detail"] and "rebuild complete" in d["detail"], d
 PY
 if (( $? == 0 )); then ok "result says updated with two commits"; else bad "result says updated with two commits"; fi
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
