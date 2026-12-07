@@ -97,10 +97,13 @@ after="$(cat "$CASE/tests/detection/expected.tsv")"
 # -- --changed finds the flake from the checkout ---------------------------
 make_case
 printf '{ version = "0.3.111"; }\n' > "$CASE/devbox.d/yogurt/flake.nix"
+mkdir -p "$CASE/devbox.d/disabled"
+printf '{ version = "0.1.0"; }\n' > "$CASE/devbox.d/disabled/flake.nix"
 git -C "$CASE" init -q -b main
 git -C "$CASE" add .
 git -C "$CASE" -c user.name=test -c user.email=test@example.invalid commit -q -m initial
 printf '{ version = "0.3.112"; }\n' > "$CASE/devbox.d/yogurt/flake.nix"
+printf '{ version = "0.2.0"; }\n' > "$CASE/devbox.d/disabled/flake.nix"
 if run_tool --changed >"$WORK/changed.txt" 2>"$WORK/changed.err"; then
     ok "--changed exits 0"
 else
@@ -112,6 +115,17 @@ if contract_line | grep -q $'0.3.112\t0.3.112\t✓'; then
 else
     bad "--changed refreshes the bumped flake"
     contract_line >&2
+fi
+if grep -q "not enabled, skipping: disabled" "$WORK/changed.txt"; then
+    ok "--changed skips a disabled flake"
+else
+    bad "--changed skips a disabled flake"
+    cat "$WORK/changed.txt" >&2
+fi
+if run_tool disabled >/dev/null 2>&1; then
+    bad "an explicit unknown flake is refused"
+else
+    ok "an explicit unknown flake is refused"
 fi
 
 # -- a version ahead of the fixture is marked, not hidden -----------------

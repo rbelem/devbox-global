@@ -185,9 +185,21 @@ def main() -> int:
     rows = detector_rows(root, args.detector_output)
     wanted = set(names)
     selected = [row for row in rows if row["flake"] in wanted or row["flake"].split("#", 1)[0] in wanted]
+    available = set()
+    for row in rows:
+        available.add(row["flake"])
+        available.add(row["flake"].split("#", 1)[0])
+    missing = sorted(name for name in names if name not in available)
+    if missing:
+        if args.flakes:
+            print(f"refresh-detection: no detector rows for: {', '.join(missing)}")
+            return 1
+        # --changed also sees disabled flakes (a sync can move one); they have
+        # no contract row, so they are not a bump to refresh.
+        print(f"refresh-detection: not enabled, skipping: {', '.join(missing)}")
     if not selected:
-        print(f"refresh-detection: no detector rows for: {', '.join(names)}")
-        return 1
+        print("refresh-detection: nothing to refresh")
+        return 0
 
     lines, contract_rows = read_contract(contract)
     by_name = {fields[0]: fields for fields in contract_rows}
