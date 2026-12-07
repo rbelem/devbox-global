@@ -1,27 +1,11 @@
 #!/usr/bin/env bash
-# The checks this repo runs, in one place.
+# The checks this repo runs, in one place. The list is the `run` calls below.
 #
 # .githooks/pre-commit (the fast local signal) and
 # .github/workflows/checks.yml (the gate on every push and PR) both call this
 # script, so the local and the CI policy cannot drift apart.
 #
-#   1. detection contract  - the table bin/update-flake prints against the
-#                             recorded upstream data (offline, no network)
-#   2. detection heuristics - the shapes a wrong answer would hide
-#   3. detection oracle    - the independent check of the contract against the
-#                             same recorded data
-#   4. detection refresh   - a bump rewrites its contract row and the oracle
-#                             still agrees
-#   5. version spelling    - the version written the way the flake spells it
-#   6. hash resolution     - every hash goes back into its own attribute
-#   7. disable-package     - the three-file disable procedure
-#   8. usage profile       - sampling, the learned quiet windows, the idle gate
-#   9. system update       - the pipeline, its commits and its dirty guards
-#  10. user services       - the units bin/setup-user-services generates
-#  11. flake lint          - statix + nixfmt + a nix parse of every
-#                             devbox.d/*/flake.nix
-#
-# The lint has a ratchet: a parse or nixfmt error always fails, a statix
+# The flake lint has a ratchet: a parse or nixfmt error always fails, a statix
 # finding fails only outside tests/known-lint-findings.txt. The findings in
 # that list are pre-existing; a new one is a regression.
 set -uo pipefail
@@ -52,6 +36,9 @@ run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh
 run "system update" bash tests/usage/system-update.sh
 run "user services" bash tests/user-services.sh
+run "flake conventions" bash tests/flake-conventions.sh
+run "doc links" bash tests/docs-links.sh
+run "repo stats" bash tests/repo-stats.sh
 
 # The flake lint. The findings per file come out of vet-flakes as
 # "FAIL <file>" followed by "  statix: ...", "  nixfmt: ..." or "  parse: ..."
