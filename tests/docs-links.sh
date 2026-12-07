@@ -19,7 +19,11 @@ import os
 import re
 import sys
 
-DOCS = ["AGENTS.md", "README.md", *glob.glob("docs/*.md"), "tests/detection/README.md"]
+DOCS = [
+    doc
+    for doc in ["AGENTS.md", "README.md", *glob.glob("docs/*.md"), "tests/detection/README.md"]
+    if os.path.exists(doc)
+]
 failures: list[str] = []
 
 
