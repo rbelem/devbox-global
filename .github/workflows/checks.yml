@@ -1,15 +1,5 @@
-# Guardrail for the packaging and the tooling that keeps it honest.
-#
-# The checks live in tests/run-checks.sh:
-#   - the detection contract (the table bin/update-flake prints, against
-#     recorded upstream data - no network)
-#   - the detection heuristics (the shapes a wrong answer would hide)
-#   - the version spelling (the version written the way the flake spells it)
-#   - the hash resolution (every hash goes back into its own attribute)
-#   - the user units bin/setup-user-services generates
-#   - the flake lint (statix + a nix parse of every devbox.d/*/flake.nix)
-#
-# The local pre-commit hook runs the same script.
+# The gate: tests/run-checks.sh. The local pre-commit hook runs the same
+# script, so the local and the CI policy cannot drift apart.
 name: checks
 
 on:
