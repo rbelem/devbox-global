@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Link every desktop entry and icon shipped by the devbox global profile into
+# XDG_DATA_HOME, so graphical sessions can see them.
+#
+# Devbox's shellenv prepends the profile's share/ to XDG_DATA_DIRS, but only
+# for interactive shells. uwsm and quickshell start outside one, so the
+# Omarchy app library (which reads XDG_DATA_HOME and XDG_DATA_DIRS) never saw
+# the entries. Linking into XDG_DATA_HOME fixes the menu for every session.
+#
+# Targets go through the profile's stable `default` symlink, so a devbox
+# global update is followed without rerunning this script. It only manages
+# links that point into the devbox global tree; real files and links owned by
+# something else are left alone. Idempotent: safe to rerun after adding a
+# global package.
+#
+# Run: devbox global run setup-desktop-entries
+set -euo pipefail
+
+global="${DEVBOX_GLOBAL_PATH:-$(devbox global path)}"
+profile="${DEVBOX_PACKAGES_DIR:-$global/.devbox/nix/profile/default}"
+data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
+
+if [[ ! -d "$profile/share" ]]; then
+  echo "no share/ in $profile — nothing to link" >&2
+  exit 0
+fi
+
+linked=0
+skipped=0
+
+link_one() {
+  local src="$1" dest="$2"
+  [[ -e "$src" ]] || return 0
+  [[ -d "$src" ]] && return 0 # theme directories are not entries
+
+  if [[ -L "$dest" ]]; then
+    case "$(readlink "$dest")" in
+      "$profile"/* | "$global"/*) ;; # ours: refresh it
+      *)
+        echo "skip $dest (symlink to $(readlink "$dest"))" >&2
+        skipped=$((skipped + 1))
+        return
+        ;;
+    esac
+  elif [[ -e "$dest" ]]; then
+    echo "skip $dest (real file)" >&2
+    skipped=$((skipped + 1))
+    return
+  fi
+
+  mkdir -p "$(dirname "$dest")"
+  ln -sfn "$src" "$dest"
+  linked=$((linked + 1))
+}
+
+link_tree() {
+  local srcdir="$1" destdir="$2"
+  [[ -d "$srcdir" ]] || return 0
+  while IFS= read -r -d '' src; do
+    link_one "$src" "$destdir/${src#"$srcdir"/}"
+  done < <(find "$srcdir" \( -type f -o -type l \) -print0)
+}
+
+link_tree "$profile/share/applications" "$data_home/applications"
+link_tree "$profile/share/icons" "$data_home/icons"
+link_tree "$profile/share/pixmaps" "$data_home/pixmaps"
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database "$data_home/applications" >/dev/null 2>&1 || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1 && [[ -d "$data_home/icons/hicolor" ]]; then
+  gtk-update-icon-cache -q -t -f "$data_home/icons/hicolor" >/dev/null 2>&1 || true
+fi
+
+echo "desktop entries: $linked linked, $skipped skipped"
