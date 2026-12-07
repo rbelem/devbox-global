@@ -14,7 +14,7 @@ implicit.
 | Derivations in `devbox.d/` | 59, of which 39 are referenced by `devbox.json` |
 | Nix | about 6,100 lines across `devbox.d/*/flake.nix` |
 | Registry packages pinned in `devbox.json` | 57 |
-| Maintenance scripts in `bin/` | 22 |
+| Maintenance scripts in `bin/` | 23 |
 | Commits since 2023-04-18 | 1,067 |
 
 ## Why a derivation instead of a registry package
@@ -81,7 +81,7 @@ purpose, which is usually a `makeWrapper` or a `symlinkJoin`.
 
 ## Tooling
 
-`bin/` holds 22 scripts. Three of them are the ones that keep the packaging
+`bin/` holds 23 scripts. Four of them are the ones that keep the packaging
 honest.
 
 **`bin/vet-flakes`** is a read-only lint over every `devbox.d/*/flake.nix`:
@@ -106,6 +106,11 @@ ref, resetting the hashes, resolving them, refreshing `flake.lock`. The rules
 the detection follows are written down in `tests/detection/README.md`, and
 `tests/detection/run.sh` checks the table against a recorded contract, offline,
 with a fake `gh`.
+
+A bump moves the detection contract too: **`bin/refresh-detection`** refreshes
+the affected fixture and `expected.tsv` row and verifies both with the oracle
+and the offline test, so `bin/system-update` can commit a legitimate bump with
+its contract.
 
 **`bin/usage-profile`** reads evdev input events (the user is in the
 `input` group) and learns the hours when the machine is normally quiet.

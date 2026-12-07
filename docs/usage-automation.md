@@ -78,6 +78,7 @@ rebuild), `needs-sudo` (the NOPASSWD rule is not active yet), or `failed`.
 devbox global update
 devbox global run update-flake -- -a
 devbox global run config-sync -- --reverse --sync
+bin/refresh-detection --changed   # fixture + expected.tsv for the bumped flakes
 bash tests/run-checks.sh
 git add -- <the files the sync changed>
 git commit -m "chore(update): refresh global packages and flakes"
@@ -91,6 +92,13 @@ git add flake.lock && git commit -m "chore(flake): update inputs"
 sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1
 sudo -n nixos-rebuild switch --flake .#book3
 ```
+
+A flake bump changes the installed version that the offline detection
+contract records. `bin/refresh-detection --changed` refreshes the affected
+fixture from GitHub, rewrites the `expected.tsv` row and verifies the result
+with `oracle.py` and the detection test, so a legitimate bump commits with
+its contract. A detection regression still fails: the oracle recomputes the
+latest version from the fixture independently of `update-flake`.
 
 Each repo gets its own commit, and only the files the update touched are
 staged. A repo with uncommitted tracked changes is skipped, never
@@ -126,6 +134,7 @@ after an hour. Both are overridable with `--force`.
 | `safe` says `no-sensor` | the user is not in the `input` group; add it in the NixOS config |
 | `safe` says `outside-quiet-window` | correct behaviour; wait, or use `--force` |
 | phase `needs-sudo` | rebuild once by hand so the sudoers rule lands |
-| phase `failed` | read the log named in the result; rerun `system-update --force` |
+| phase `failed` | read the log named in the result (the detail names the stage); rerun `system-update --force` |
+| detail says `detection contract refresh failed` | run `bin/refresh-detection --changed` by hand and read its output |
 | a repo is skipped as dirty | commit or stash the tracked change; the automation will not touch it |
 | profile looks wrong | `usage-profile report`; delete the state directory to start over |

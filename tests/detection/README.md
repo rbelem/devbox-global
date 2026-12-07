@@ -60,6 +60,22 @@ bin/disable-package open-design --dry-run  # show what would change
 
 `tests/disable-package.sh` is the offline test of that script.
 
+## Bumping a flake
+
+`bin/update-flake` changes the installed version, which the contract records.
+Refresh the affected fixture and contract row in the same change:
+
+```bash
+bin/refresh-detection yogurt          # one flake
+bin/refresh-detection --changed       # every devbox.d/*/flake.nix that changed
+```
+
+The tool refreshes the fixture from GitHub, computes the latest version with
+`oracle.py`, rewrites the flake's row in `expected.tsv`, then runs the oracle
+and `tests/detection/run.sh`; it restores the contract if either disagrees.
+`bin/system-update` runs the `--changed` form before its checks, so an
+unattended bump commits its contract with the flake.
+
 ## The rule the contract encodes
 
 A flake tracks one *line* of upstream versions: a tag prefix plus a major

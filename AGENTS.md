@@ -12,6 +12,7 @@ pinning, patching or building differently.
 | `bin/update-flake` | compares every enabled flake against its upstream release and bumps it |
 | `bin/flake-detect.py` | the detection half of `update-flake`: the repository, the version and the release line of a flake |
 | `bin/vet-flakes` | a read-only lint over every `devbox.d/*/flake.nix` (statix + a nix parse) |
+| `bin/refresh-detection` | refreshes a bumped flake's detection fixture and `expected.tsv` row, then verifies the contract |
 | `bin/usage-profile` | evdev usage sensor, learned quiet windows, the idle gate |
 | `bin/system-update` | idle-gated devbox-global + nix-config update pipeline, atomic commits |
 | `bin/setup-user-services` | writes the user systemd unit for the process-compose supervisor that runs the devbox services |
