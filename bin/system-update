@@ -157,7 +157,6 @@ run_in() {
 state_write() {
     local phase="$1" detail="$2"
     PHASE="$phase"
-    DETAIL="$detail"
     $DRY_RUN && return 0
     python3 - "$STATE_FILE" "$RUN_ID" "$phase" "$detail" "$CHANGED" "$LOG" "$STARTED_ISO" <<'PY'
 import json, os, sys, time
@@ -197,8 +196,8 @@ except Exception:
     data = {}
 data.update({
     "run_id": run_id,
-    "phase": phase,
-    "detail": detail,
+    "phase": phase or data.get("phase", ""),
+    "detail": detail if detail else data.get("detail", ""),
     "changed": changed == "true",
     "exit_code": int(code),
     "log": log,
