@@ -26,8 +26,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
-import io
 import os
 import re
 import subprocess
@@ -83,7 +81,7 @@ def parse_detector(text: str) -> list[dict[str, str]]:
     return rows
 
 
-def detector_rows(root: Path, names: list[str], output: str | None) -> list[dict[str, str]]:
+def detector_rows(root: Path, output: str | None) -> list[dict[str, str]]:
     if output:
         return parse_detector(Path(output).read_text(encoding="utf-8"))
     # Scan every enabled flake, not just the named directories: a directory
@@ -184,7 +182,7 @@ def main() -> int:
         print("refresh-detection: no changed flakes")
         return 0
 
-    rows = detector_rows(root, names, args.detector_output)
+    rows = detector_rows(root, args.detector_output)
     wanted = set(names)
     selected = [row for row in rows if row["flake"] in wanted or row["flake"].split("#", 1)[0] in wanted]
     if not selected:
