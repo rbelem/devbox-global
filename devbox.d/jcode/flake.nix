@@ -29,9 +29,9 @@
       # https://github.com/1jehuang/jcode/releases/download/v${version}/SHA256SUMS
       systemToHash = {
         "x86_64-linux" = "sha256-DMqiM4iHsYw9p2ufPNhOfTp2K9ppHnHfg0QBkPSCXaA=";
-        "aarch64-linux" = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-        "x86_64-darwin" = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-        "aarch64-darwin" = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        "aarch64-linux" = "sha256-p44ai78U1PCECgoFHlrzxwxn5djGang5QDuLBSHYc20=";
+        "x86_64-darwin" = "sha256-pVj4KekcwbwmYRsC/xR5jnilqlIa/jwNJVpmz9GqyrU=";
+        "aarch64-darwin" = "sha256-zpIyTr3JY7SklZLPhhBOm8tl+82Gt7sEezF8UDmBxZg=";
       };
     in
     {
