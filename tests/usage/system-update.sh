@@ -224,7 +224,7 @@ before="$(commit_count "$WORK/devbox-global")"
 run_update --force --json >"$WORK/out-dirty.json" 2>/dev/null || true
 after="$(commit_count "$WORK/devbox-global")"
 [[ "$before" == "$after" ]] && ok "dirty devbox-global is left alone" || bad "dirty devbox-global is left alone"
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "devbox-global dirty" in d["detail"], d' "$WORK/out-dirty.json" && ok "dirty repo is reported" || bad "dirty repo is reported"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "devbox-global dirty" in d["detail"] and not d["detail"].startswith(";"), d' "$WORK/out-dirty.json" && ok "dirty repo is reported without a leading separator" || bad "dirty repo is reported without a leading separator"
 
 # -- the idle gate stops an unsafe run ------------------------------------
 make_repos

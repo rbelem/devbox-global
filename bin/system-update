@@ -129,8 +129,12 @@ say() {
     printf '%s\n' "$*" | tee -a "$LOG" >&2
 }
 
-fail() {
+detail_add() {
     if [[ -z "$DETAIL" ]]; then DETAIL="$1"; else DETAIL="$DETAIL; $1"; fi
+}
+
+fail() {
+    detail_add "$1"
     say "failed: $1"
     return 1
 }
@@ -339,7 +343,7 @@ update_devbox_global() {
     fi
     if dirty_repo "$repo" devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md tests/detection; then
         say "skip devbox-global: uncommitted changes in a synced path of $repo"
-        DETAIL="$DETAIL; devbox-global dirty"
+        detail_add "devbox-global dirty"
         return 0
     fi
     local start_head
@@ -407,7 +411,7 @@ update_nix_config() {
     fi
     if dirty_repo "$repo" flake.lock; then
         say "skip nix-config: uncommitted changes to flake.lock in $repo"
-        DETAIL="$DETAIL; nix-config dirty"
+        detail_add "nix-config dirty"
         return 0
     fi
     say "nix-config: nix flake update"
@@ -435,7 +439,7 @@ update_nix_config() {
     say "nix-config: checking that the machine is still idle before rebuilding"
     if ! "$USAGE" safe --json --idle-min "$REBUILD_IDLE_MIN" --quiet-idle-min "$REBUILD_IDLE_MIN" >>"$LOG" 2>&1; then
         say "nix-config: user is back (or the quiet window ended); rebuild deferred"
-        DETAIL="$DETAIL; rebuild deferred"
+        detail_add "rebuild deferred"
         state_write "rebuild-deferred" "$DETAIL"
         return 0
     fi
@@ -446,7 +450,7 @@ update_nix_config() {
     if ! run_in "$repo" sudo -n nixos-rebuild switch --flake ".#$NIX_HOST"; then
         if tail -n +"$marker" "$LOG" | grep -qiE 'password is required|terminal is required|no tty present|askpass'; then
             say "nix-config: rebuild needs a password; the NOPASSWD rule is not active yet"
-            DETAIL="$DETAIL; rebuild needs sudo"
+            detail_add "rebuild needs sudo"
             state_write "needs-sudo" "$DETAIL"
             return 0
         fi
@@ -463,7 +467,7 @@ update_nix_config() {
     say "nix-config: deleting old system generations (keep 1)"
     if ! run sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1; then
         say "nix-config: generation cleanup failed; the new generation is live"
-        DETAIL="$DETAIL; generation cleanup failed"
+        detail_add "generation cleanup failed"
     fi
     return 0
 }
