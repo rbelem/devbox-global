@@ -1,10 +1,25 @@
 #!/usr/bin/env bash
+# Install the ~/.bashrc.d sourcing loop into ~/.bashrc, exactly once.
+#
+# The loop sources every file in ~/.bashrc.d/ from the interactive shell, so the
+# contract this script keeps is "the block is in ~/.bashrc", not "append the
+# block". Appending on every run sources each fragment twice and keeps stacking
+# copies, and a file an older run already installed must not be duplicated.
+#
+#
+# Run: devbox global run setup-devbox-bashrc
 set -euo pipefail
 
-cat <<EOF >> $HOME/.bashrc
+bash_dir="$HOME/.bashrc.d"
+bashrc="$HOME/.bashrc"
+begin_marker='# >>> devbox-global: ~/.bashrc.d >>>'
+end_marker='# <<< devbox-global: ~/.bashrc.d <<<'
+loop_line='if [ -d ~/.bashrc.d ]; then'
 
+block="$(cat <<EOF
+$begin_marker
 # User specific aliases and functions
-if [ -d ~/.bashrc.d ]; then
+$loop_line
   for rc in ~/.bashrc.d/*; do
     if [ -f "\$rc" ]; then
       . "\$rc"
@@ -13,4 +28,20 @@ if [ -d ~/.bashrc.d ]; then
 fi
 
 unset rc
+$end_marker
 EOF
+)"
+
+mkdir -p "$bash_dir"
+touch "$bashrc"
+
+if grep -qxF "$begin_marker" "$bashrc"; then
+    echo "setup-devbox-bashrc: already installed in $bashrc"
+elif grep -qxF "$loop_line" "$bashrc"; then
+    # A copy from a run before the markers existed. Leave it exactly as it is:
+    # rewriting a working block risks discarding a hand-edited one.
+    echo "setup-devbox-bashrc: sourcing loop already present in $bashrc (unmarked, left as is)"
+else
+    printf '\n%s\n' "$block" >>"$bashrc"
+    echo "setup-devbox-bashrc: added the sourcing loop to $bashrc"
+fi

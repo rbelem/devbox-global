@@ -36,6 +36,7 @@ run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh
 run "system update" bash tests/usage/system-update.sh
 run "user services" bash tests/user-services.sh
+run "setup-devbox-bashrc" bash tests/setup-devbox-bashrc.sh
 run "flake conventions" bash tests/flake-conventions.sh
 run "doc links" bash tests/docs-links.sh
 run "repo stats" bash tests/repo-stats.sh
