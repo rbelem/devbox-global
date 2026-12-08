@@ -100,6 +100,8 @@ PY
 "$UP" --state-dir "$WORK/thin" --now "$(epoch 2026-12-02T02:00:00)" sample --events 0 --json >/dev/null
 "$UP" --state-dir "$WORK/thin" --now "$(epoch 2026-12-02T02:00:00)" safe --events 0 --no-probe --ignore-busy --ignore-inhibitors --idle-min 20 --json >"$WORK/safe-thin.json" || true
 json_check "thin history falls back to idle-only" "$WORK/safe-thin.json" "d['learned'] is False and d['safe'] is True"
+"$UP" --state-dir "$WORK/thin" --now "$(epoch 2026-12-02T01:30:00)" status --json >"$WORK/status-thin.json"
+json_check "status keeps a thin window untrusted" "$WORK/status-thin.json" "d['learned'] is False and d['quiet_window'] is None and d['candidate_window'] is not None"
 
 # -- report is readable ---------------------------------------------------
 "$UP" --state-dir "$STATE" --now "$(epoch 2026-12-02T12:00:00)" report >"$WORK/report.txt"

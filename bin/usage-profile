@@ -509,8 +509,10 @@ def cmd_status(args) -> int:
     age = epoch - int(last_sample) if last_sample else None
     interval = int(state.get("interval") or SAMPLE_SECONDS)
     fresh = age is not None and age <= max(2 * interval, 900)
-    window = current_window(profile, epoch)
     group = group_of(epoch)
+    learned = bool(profile.get("learned", {}).get(group, False))
+    window = current_window(profile, epoch) if learned else None
+    candidate = None if learned else current_window(profile, epoch)
     hour = dt.datetime.fromtimestamp(epoch).hour
     bucket = profile.get("groups", {}).get(group, {}).get("hours", {}).get(str(hour), {})
     out = {
@@ -527,8 +529,9 @@ def cmd_status(args) -> int:
         "hour": hour,
         "rate": bucket.get("rate"),
         "bucket_samples": bucket.get("samples", 0),
-        "learned": bool(profile.get("learned", {}).get(group, False)),
+        "learned": learned,
         "quiet_window": window,
+        "candidate_window": candidate,
         "watch_running": _watch_running(d),
     }
     if args.json:
@@ -538,6 +541,8 @@ def cmd_status(args) -> int:
         print(f"idle: {idle_s}   source: {out['source']}   fresh: {fresh}")
         print(f"hour: {hour:02d} {group}   active rate: {out['rate']}")
         print(f"learned: {out['learned']}   quiet window: {window or 'none'}")
+        if candidate:
+            print(f"candidate window (not yet trusted): {candidate}")
     return 0
 
 
