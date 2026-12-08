@@ -6,6 +6,10 @@
 # block". Appending on every run sources each fragment twice and keeps stacking
 # copies, and a file an older run already installed must not be duplicated.
 #
+# The loop also makes a fragment able to end the shell: an `exit` at the top
+# level of a sourced file exits the interactive shell, so the terminal opens and
+# closes again on launch. Fragments are checked for that and reported, not
+# edited - they belong to the person.
 #
 # Run: devbox global run setup-devbox-bashrc
 set -euo pipefail
@@ -45,3 +49,15 @@ else
     printf '\n%s\n' "$block" >>"$bashrc"
     echo "setup-devbox-bashrc: added the sourcing loop to $bashrc"
 fi
+
+# Only a bare line-leading `exit` is reported: that is the shape a fragment is
+# disabled with, and the shape that ends the shell. An indented one sits inside a
+# block, usually a subshell, where it ends that subshell alone.
+shopt -s nullglob
+for fragment in "$bash_dir"/*; do
+    [[ -f "$fragment" ]] || continue
+    if hit="$(grep -nm1 -E '^exit([[:space:]]|$)' "$fragment")"; then
+        printf 'setup-devbox-bashrc: warning: %s:%s runs `exit`; the loop sources it, so that ends the interactive shell (bail out with `return` instead)\n' \
+            "$fragment" "${hit%%:*}" >&2
+    fi
+done
