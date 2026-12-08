@@ -12,8 +12,8 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (s: f nixpkgs.legacyPackages.${s});
 
       # release line: v<version> (the app line; SDK tags are @kitlangton/hex@*)
-      version = "3.6.1";
-      srcHash = "sha256-4L0OCAah1kSsQSxieV8Sr0QWiNIZkEExlXwj1Zlq1Bs=";
+      version = "3.7.0";
+      srcHash = "sha256-OpJV02wb06SXqgJHLxc/gODKD1v9eqPpfq1dS1ePb7k=";
     in
     {
       packages = forAllSystems (pkgs: rec {
