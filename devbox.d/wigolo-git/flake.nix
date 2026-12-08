@@ -13,14 +13,14 @@
       # custom commits. Re-pin to upstream once they are released.
       owner = "rbelem";
       repo = "wigolo";
-      rev = "40230cd2ca36917a23da92b15922d66165a69e3e";
-      version = "0.3.4-git.40230cd";
+      rev = "22f859590c651853afc37b529939c78731f67aec";
+      version = "0.3.5-git.22f8595";
 
       # Get the real hashes:
       #   1. Set srcHash to pkgs.lib.fakeHash
       #   2. Run: nix build ./devbox.d/wigolo-git#default
       #   3. It will fail for srcHash — copy the "got" hash
-      srcHash = "sha256-RWTdzuD39t4YNeKczmmh7cb4wPGBAAbJ/tG1n3yugZc=";
+      srcHash = "sha256-X2t3Au6KbCRf056xmOmHjMF4IytUBRWesywPfhajACs=";
 
       systems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
