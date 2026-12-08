@@ -1,23 +1,23 @@
 {
   "core_min": "0.1.11",
-  "notes": "Herdr 0.1.20",
+  "notes": "Herdr 0.1.21",
   "targets": {
     "linux-aarch64": {
-      "sha256": "ded27ad7fc1e23932a4db951f42b6b8f7919bd57477fe3cbdc8a2f69922a6ff4",
-      "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-linux-aarch64.tar.gz"
+      "sha256": "cf5f607729cbd2a67142ceeadfb0806cef07c7367e4e87dc3800e53efb8bbfa2",
+      "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-linux-aarch64.tar.gz"
     },
     "linux-x86_64": {
-      "sha256": "d52ba97b72b319e0457bccf97489cbea5b636fdbfbf8e50732fb7d17c2bcd2d4",
-      "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-linux-x86_64.tar.gz"
+      "sha256": "bcd5055b2309268cdd9e7fa4b6ddfa3e3abc5c6ffb133dcbe61cea44a4a51d35",
+      "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-linux-x86_64.tar.gz"
     },
     "macos-aarch64": {
-      "sha256": "1b674decb1bd4b755f9edb946306ea1ea2e5cb8594ffecc1fe9f1b84073e7cfb",
-      "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-macos-aarch64.tar.gz"
+      "sha256": "059211c15036c5c71ae5c8dd6b7f628c787d60cfd1d189314f50c88d6a2345dc",
+      "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-macos-aarch64.tar.gz"
     },
     "windows-x86_64": {
-      "sha256": "f6c44134449aba6faa3c50e06abd109535eaf62af48bc5b9e96565a88aa93327",
-      "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-windows-x86_64.tar.gz"
+      "sha256": "f3aa46d831b820315c5df0a07be39cbe7e88adbc0c5fbd648ab3c357806621f1",
+      "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-windows-x86_64.tar.gz"
     }
   },
-  "version": "0.1.20"
+  "version": "0.1.21"
 }
