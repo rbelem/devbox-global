@@ -444,6 +444,20 @@ update_nix_config() {
         return 0
     fi
 
+    say "nix-config: pre-building the system"
+    if ! run_in "$repo" nixos-rebuild build --flake ".#$NIX_HOST"; then
+        fail "pre-build failed"
+        return 1
+    fi
+
+    say "nix-config: re-checking that the machine is still idle before activation"
+    if ! "$USAGE" safe --json --idle-min "$REBUILD_IDLE_MIN" --quiet-idle-min "$REBUILD_IDLE_MIN" >>"$LOG" 2>&1; then
+        say "nix-config: user is back before activation; rebuild deferred"
+        detail_add "rebuild deferred before activation"
+        state_write "rebuild-deferred" "$DETAIL"
+        return 0
+    fi
+
     say "nix-config: sudo nixos-rebuild switch --flake .#$NIX_HOST"
     local marker
     marker="$(wc -l < "$LOG")"

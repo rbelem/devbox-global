@@ -62,6 +62,15 @@ printf 'nix %s\n' "$*" >> "$FAKE_LOG"
 [[ "$*" == "flake update" ]] || { echo "fake nix: $*" >&2; exit 2; }
 printf '# refreshed\n' >> flake.lock
 SH
+    cat > "$WORK/fakebin/nixos-rebuild" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'nixos-rebuild %s\n' "$*" >> "$FAKE_LOG"
+if [[ "$1" == "build" ]]; then
+    touch "$FAKE_LOG.build-done"
+fi
+exit 0
+SH
     cat > "$WORK/fakebin/sudo" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -78,7 +87,8 @@ set -euo pipefail
 printf 'usage-profile %s\n' "$*" >> "$FAKE_LOG"
 case "$1" in
     safe)
-        if [[ "${FAKE_UNSAFE:-}" == "1" ]]; then
+        if [[ "${FAKE_UNSAFE:-}" == "1" ]] ||
+           { [[ "${FAKE_UNSAFE:-}" == "after-build" ]] && [[ -f "$FAKE_LOG.build-done" ]]; }; then
             printf '{"safe": false, "reasons": ["input-now"]}\n'
             exit 2
         fi
@@ -129,7 +139,7 @@ SH
     cp "$WORK/devbox-global/devbox.lock" "$WORK/global/devbox.lock"
     cp "$WORK/devbox-global/devbox.d/pkg/flake.nix" "$WORK/global/devbox.d/pkg/flake.nix"
     : > "$WORK/fake.log"
-    rm -f "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
+    rm -f "$WORK/fake.log.build-done" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
 }
 
 run_update() {
@@ -192,6 +202,12 @@ if [[ -n "$rebuild_line" && -n "$cleanup_line" && "$rebuild_line" -lt "$cleanup_
 else
     bad "the rebuild runs before the generation prune"
 fi
+build_line="$(grep -n 'nixos-rebuild build' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+if [[ -n "$build_line" && -n "$rebuild_line" && "$build_line" -lt "$rebuild_line" ]]; then
+    ok "the system is pre-built before the switch"
+else
+    bad "the system is pre-built before the switch"
+fi
 
 # -- a second run inside the cooldown does nothing ------------------------
 if SYSTEM_UPDATE_COOLDOWN_OVERRIDE=3600 run_update --json >"$WORK/out2.json" 2>/dev/null; then
@@ -242,6 +258,13 @@ make_repos
 run_update --force --dry-run --json >"$WORK/out-dry.json" 2>/dev/null || true
 [[ "$(commit_count "$WORK/devbox-global")" == 1 && "$(commit_count "$WORK/nix-config")" == 1 ]] && ok "dry run leaves both repos alone" || bad "dry run leaves both repos alone"
 grep -q "sudo nixos-rebuild" "$WORK/fake.log" && bad "dry run does not run sudo" || ok "dry run does not run sudo"
+
+# -- a user back during the build stops the activation ---------------------
+make_repos
+FAKE_UNSAFE=after-build run_update --force --json >"$WORK/out-after-build.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="rebuild-deferred", d' "$WORK/out-after-build.json" && ok "a return during the build defers the activation" || bad "a return during the build defers the activation"
+grep -q "nixos-rebuild build" "$WORK/fake.log" && ok "the pre-build still ran" || bad "the pre-build still ran"
+grep -q "nixos-rebuild switch" "$WORK/fake.log" && bad "no switch after the user returned" || ok "no switch after the user returned"
 
 # -- missing NOPASSWD rule becomes needs-sudo, not a failure --------------
 make_repos
