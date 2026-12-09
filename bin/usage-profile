@@ -223,7 +223,7 @@ def fake_events(args) -> int | None:
 
 def busy_processes() -> list[str]:
     """Update tools that must not overlap with another update."""
-    needles = ("nixos-rebuild", "nix flake update", "update-flake", "devbox global update")
+    needles = ("nixos-rebuild", "nix flake update", "update-flake", "devbox global update", "devbox global install")
     mine = {os.getpid()}
     pid = os.getpid()
     for _ in range(4):  # walk up the parents, so our own caller is not "busy"
