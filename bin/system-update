@@ -324,6 +324,26 @@ else:
 PY
 }
 
+# A contract row that drifted before this run (a flake bump committed without
+# its expected.tsv row) makes refresh-detection fail at the table test and
+# the checks fail on the same row. The mismatch lines name the flakes, so
+# repair exactly those rows instead of scanning every repository again.
+repair_contract() {
+    local repo="$1"
+    local flakes
+    flakes="$(grep -E '^MISMATCH [^ ]+ (installed|latest|status):' "$LOG" | awk '{print $2}' | sort -u | tr '\n' ' ')"
+    flakes="${flakes% }"
+    if [[ -z "$flakes" ]]; then
+        return 1
+    fi
+    say "devbox-global: detection contract drifted for: $flakes"
+    if ! run "$repo/bin/refresh-detection" $flakes --repo-root "$repo"; then
+        return 1
+    fi
+    detail_add "contract repaired: $flakes"
+    return 0
+}
+
 dirty_repo() {
     local repo="$1"
     shift
@@ -392,15 +412,24 @@ update_devbox_global() {
     if [[ -n "$(git -C "$repo" diff --name-only -- devbox.d 2>/dev/null)" ]]; then
         say "devbox-global: refreshing the detection contract"
         if ! run "$repo/bin/refresh-detection" --changed --repo-root "$repo"; then
-            fail "detection contract refresh failed"
-            return 1
+            if ! repair_contract "$repo"; then
+                fail "detection contract refresh failed"
+                return 1
+            fi
         fi
     fi
     if [[ -x "$repo/tests/run-checks.sh" ]]; then
         say "devbox-global: checks"
         if ! run bash "$repo/tests/run-checks.sh"; then
-            fail "repository checks failed"
-            return 1
+            if ! repair_contract "$repo"; then
+                fail "repository checks failed"
+                return 1
+            fi
+            say "devbox-global: checks after contract repair"
+            if ! run bash "$repo/tests/run-checks.sh"; then
+                fail "repository checks failed after contract repair"
+                return 1
+            fi
         fi
     fi
     local paths=()

@@ -125,6 +125,9 @@ make_repos() {
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'refresh-detection %s\n' "$*" >> "$FAKE_LOG"
+if [[ " $* " != *" --changed "* ]]; then
+    rm -f "$FAKE_LOG.repair-needed"
+fi
 printf 'fresh contract\n' > "$DEVBOX_GLOBAL_REPO/tests/detection/expected.tsv"
 SH
     chmod +x "$WORK/devbox-global/bin/refresh-detection"
@@ -135,6 +138,10 @@ JSON
     printf '{ }\n' > "$WORK/devbox-global/devbox.d/pkg/flake.nix"
     cat > "$WORK/devbox-global/tests/run-checks.sh" <<SH
 #!/usr/bin/env bash
+if [[ -f "$WORK/fake.log.repair-needed" ]]; then
+    echo "MISMATCH pkg installed: expected '1', got '2'"
+    exit 1
+fi
 touch "$WORK/checks-ran"
 SH
     chmod +x "$WORK/devbox-global/tests/run-checks.sh"
@@ -157,7 +164,7 @@ SH
     cp "$WORK/devbox-global/devbox.lock" "$WORK/global/devbox.lock"
     cp "$WORK/devbox-global/devbox.d/pkg/flake.nix" "$WORK/global/devbox.d/pkg/flake.nix"
     : > "$WORK/fake.log"
-    rm -f "$WORK/fake.log.build-done" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
+    rm -f "$WORK/fake.log.build-done" "$WORK/fake.log.repair-needed" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
 }
 
 run_update() {
@@ -241,6 +248,14 @@ if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"
 else
     bad "cooldown defers the next run"
 fi
+
+# -- a pre-existing contract drift is repaired and the checks retried ------
+make_repos
+touch "$WORK/fake.log.repair-needed"
+run_update --force --json >"$WORK/out-repair.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "contract repaired: pkg" in d["detail"], d' "$WORK/out-repair.json" && ok "a drifted contract is repaired before the commit" || bad "a drifted contract is repaired before the commit"
+grep -q "refresh-detection pkg" "$WORK/fake.log" && ok "the drifted row was refreshed" || bad "the drifted row was refreshed"
+git -C "$WORK/devbox-global" show --format= --name-only HEAD | grep -qx "tests/detection/expected.tsv" && ok "the repaired contract is committed" || bad "the repaired contract is committed"
 
 # -- an unauthenticated gh stops before the global copy is touched --------
 make_repos
