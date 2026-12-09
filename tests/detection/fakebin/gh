@@ -182,6 +182,10 @@ def api(args):
             endpoint = arg
             index += 1
 
+    if endpoint == "user":
+        print(apply_jq({"login": "fixture-user"}, expression))
+        return 0
+
     payload = endpoint_payload(endpoint)
     if payload is None:
         sys.stderr.write(f"gh: Not Found (404) for {endpoint}\n")

@@ -70,11 +70,11 @@ if [[ "${FAKE_GH_FAIL:-}" == "1" ]]; then
     echo "gh: not authenticated" >&2
     exit 1
 fi
-if [[ -z "${DEVBOX_TEST_TOKEN:-}" ]]; then
+if [[ -z "${GH_TOKEN:-}" ]]; then
     echo "gh: no secrets cache" >&2
     exit 1
 fi
-printf 'gh-auth-ok\n' >> "$FAKE_LOG"
+printf 'gh-api-ok\n' >> "$FAKE_LOG"
 exit 0
 SH
     cat > "$WORK/fakebin/nixos-rebuild" <<'SH'
@@ -150,7 +150,7 @@ SH
     git -C "$WORK/nix-config" commit -q -m initial
 
     mkdir -p "$WORK/runtime"
-    printf 'export DEVBOX_TEST_TOKEN=from-cache\n' > "$WORK/runtime/devbox-secrets.sh"
+    printf 'export GITHUB_TOKEN=from-cache\n' > "$WORK/runtime/devbox-secrets.sh"
 
     mkdir -p "$WORK/global/devbox.d/pkg"
     cp "$WORK/devbox-global/devbox.json" "$WORK/global/devbox.json"
@@ -161,6 +161,7 @@ SH
 }
 
 run_update() {
+    env -u GH_TOKEN -u GITHUB_TOKEN \
     DEVBOX_USAGE_STATE="$WORK/state" \
     XDG_RUNTIME_DIR="$WORK/runtime" \
     USAGE_PROFILE_BIN="$WORK/fakebin/usage-profile" \
@@ -199,7 +200,7 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
-grep -q "gh-auth-ok" "$WORK/fake.log" && ok "the gh preflight used the secrets cache" || bad "the gh preflight used the secrets cache"
+grep -q "gh-api-ok" "$WORK/fake.log" && ok "the gh preflight used the cached token" || bad "the gh preflight used the cached token"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
 git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
 if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files" && grep -qx "tests/detection/expected.tsv" "$WORK/db-files" && grep -qx "bin/new-tool" "$WORK/db-files"; then

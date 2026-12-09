@@ -150,6 +150,9 @@ refresh_secrets() {
     if [[ -f "$cache" ]]; then
         . "$cache" 2>/dev/null || true
     fi
+    if [[ -z "${GH_TOKEN:-}" && -n "${GITHUB_TOKEN:-}" ]]; then
+        export GH_TOKEN="$GITHUB_TOKEN"
+    fi
 }
 
 run() {
@@ -362,8 +365,8 @@ update_devbox_global() {
     local start_head
     start_head="$(git -C "$repo" rev-parse HEAD)"
     refresh_secrets
-    if ! gh auth status >/dev/null 2>&1; then
-        fail "gh is not authenticated; cannot check flake releases"
+    if ! gh api user >/dev/null 2>&1; then
+        fail "gh is not authenticated (or cannot reach the API); cannot check flake releases"
         return 1
     fi
     say "devbox-global: devbox global update"
