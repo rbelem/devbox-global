@@ -139,6 +139,19 @@ fail() {
     return 1
 }
 
+# A detached run inherits the server environment, which may predate the
+# secrets cache. Refresh it when the helper is present, then source it so
+# gh sees the token even when the keyring was locked at server start.
+refresh_secrets() {
+    local cache="${XDG_RUNTIME_DIR:-}/devbox-secrets.sh"
+    if [[ -x "$SCRIPT_DIR/secrets-cache" ]]; then
+        "$SCRIPT_DIR/secrets-cache" >/dev/null 2>&1 || true
+    fi
+    if [[ -f "$cache" ]]; then
+        . "$cache" 2>/dev/null || true
+    fi
+}
+
 run() {
     printf '+ %s\n' "$*" >>"$LOG"
     if $DRY_RUN; then
@@ -348,6 +361,11 @@ update_devbox_global() {
     fi
     local start_head
     start_head="$(git -C "$repo" rev-parse HEAD)"
+    refresh_secrets
+    if ! gh auth status >/dev/null 2>&1; then
+        fail "gh is not authenticated; cannot check flake releases"
+        return 1
+    fi
     say "devbox-global: devbox global update"
     if ! run devbox global update; then
         fail "devbox global update failed"

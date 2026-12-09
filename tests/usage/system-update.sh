@@ -62,6 +62,21 @@ printf 'nix %s\n' "$*" >> "$FAKE_LOG"
 [[ "$*" == "flake update" ]] || { echo "fake nix: $*" >&2; exit 2; }
 printf '# refreshed\n' >> flake.lock
 SH
+    cat > "$WORK/fakebin/gh" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'gh %s\n' "$*" >> "$FAKE_LOG"
+if [[ "${FAKE_GH_FAIL:-}" == "1" ]]; then
+    echo "gh: not authenticated" >&2
+    exit 1
+fi
+if [[ -z "${DEVBOX_TEST_TOKEN:-}" ]]; then
+    echo "gh: no secrets cache" >&2
+    exit 1
+fi
+printf 'gh-auth-ok\n' >> "$FAKE_LOG"
+exit 0
+SH
     cat > "$WORK/fakebin/nixos-rebuild" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -134,6 +149,9 @@ SH
     git -C "$WORK/nix-config" add .
     git -C "$WORK/nix-config" commit -q -m initial
 
+    mkdir -p "$WORK/runtime"
+    printf 'export DEVBOX_TEST_TOKEN=from-cache\n' > "$WORK/runtime/devbox-secrets.sh"
+
     mkdir -p "$WORK/global/devbox.d/pkg"
     cp "$WORK/devbox-global/devbox.json" "$WORK/global/devbox.json"
     cp "$WORK/devbox-global/devbox.lock" "$WORK/global/devbox.lock"
@@ -144,6 +162,7 @@ SH
 
 run_update() {
     DEVBOX_USAGE_STATE="$WORK/state" \
+    XDG_RUNTIME_DIR="$WORK/runtime" \
     USAGE_PROFILE_BIN="$WORK/fakebin/usage-profile" \
     DEVBOX_GLOBAL_REPO="$WORK/devbox-global" \
     NIX_CONFIG_REPO="$WORK/nix-config" \
@@ -180,6 +199,7 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
+grep -q "gh-auth-ok" "$WORK/fake.log" && ok "the gh preflight used the secrets cache" || bad "the gh preflight used the secrets cache"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
 git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
 if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files" && grep -qx "tests/detection/expected.tsv" "$WORK/db-files" && grep -qx "bin/new-tool" "$WORK/db-files"; then
@@ -220,6 +240,12 @@ if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"
 else
     bad "cooldown defers the next run"
 fi
+
+# -- an unauthenticated gh stops before the global copy is touched --------
+make_repos
+FAKE_GH_FAIL=1 run_update --force --json >"$WORK/out-gh.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "gh is not authenticated" in d["detail"], d' "$WORK/out-gh.json" && ok "an unauthenticated gh fails with a clear detail" || bad "an unauthenticated gh fails with a clear detail"
+grep -q "devbox global update" "$WORK/fake.log" && bad "the global copy is not touched before the gh preflight" || ok "the global copy is not touched before the gh preflight"
 
 # -- a failed stage names itself in the phase detail ----------------------
 make_repos
