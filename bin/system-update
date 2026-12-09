@@ -444,7 +444,14 @@ update_devbox_global() {
         return 0
     fi
     run git -C "$repo" add -- "${paths[@]}"
-    if commit_repo "$repo" "chore(update): refresh global packages and flakes" "${paths[@]}"; then
+    local message="chore(update): refresh global packages and flakes"
+    local bumped
+    bumped="$(git -C "$repo" diff --name-only --cached -- devbox.d 2>/dev/null | sed -n 's#^devbox\.d/\([^/]*\)/flake\.nix$#\1#p' | sort -u | tr '\n' ' ')"
+    bumped="${bumped% }"
+    if [[ -n "$bumped" ]]; then
+        message="chore(update): bump $bumped"
+    fi
+    if commit_repo "$repo" "$message" "${paths[@]}"; then
         say "devbox-global: committed $(git -C "$repo" rev-parse --short HEAD)"
     else
         fail "devbox-global commit failed"
