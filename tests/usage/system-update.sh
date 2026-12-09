@@ -46,6 +46,12 @@ case "$*" in
     "global run update-flake -- -a")
         printf '# bumped\n' >> "$FAKE_GLOBAL/devbox.d/pkg/flake.nix"
         ;;
+    "global install")
+        if [[ "${FAKE_DEVBOX_FAIL:-}" == "install" ]]; then
+            echo "fake devbox: install failed" >&2
+            exit 1
+        fi
+        ;;
     "global run config-sync -- --reverse --sync")
         cp "$FAKE_GLOBAL/devbox.json" "$DEVBOX_GLOBAL_REPO/devbox.json"
         cp "$FAKE_GLOBAL/devbox.lock" "$DEVBOX_GLOBAL_REPO/devbox.lock"
@@ -208,6 +214,14 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 [[ "$(git -C "$WORK/devbox-global" log -1 --format=%s)" == "chore(update): bump pkg" ]] && ok "the commit names the bumped flake" || bad "the commit names the bumped flake"
 grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
+grep -q "^devbox global install$" "$WORK/fake.log" && ok "the updated pins are built and installed" || bad "the updated pins are built and installed"
+flake_line="$(grep -n 'devbox global run update-flake' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+install_line="$(grep -n 'devbox global install' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+if [[ -n "$flake_line" && -n "$install_line" && "$flake_line" -lt "$install_line" ]]; then
+    ok "the install runs after the flake bump"
+else
+    bad "the install runs after the flake bump"
+fi
 grep -q "gh-api-ok" "$WORK/fake.log" && ok "the gh preflight used the cached token" || bad "the gh preflight used the cached token"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
 git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
@@ -268,6 +282,12 @@ grep -q "devbox global update" "$WORK/fake.log" && bad "the global copy is not t
 make_repos
 FAKE_DEVBOX_FAIL=update run_update --force --json >"$WORK/out-stage.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global update failed" in d["detail"], d' "$WORK/out-stage.json" && ok "a failed stage is named in the detail" || bad "a failed stage is named in the detail"
+
+# -- a failed install is named and commits nothing -----------------------
+make_repos
+FAKE_DEVBOX_FAIL=install run_update --force --json >"$WORK/out-install.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global install failed" in d["detail"], d' "$WORK/out-install.json" && ok "a failed install is named in the detail" || bad "a failed install is named in the detail"
+[[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "a failed install commits nothing" || bad "a failed install commits nothing"
 
 # -- a repo edited during the run is not synced over ----------------------
 make_repos

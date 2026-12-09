@@ -7,6 +7,7 @@
 #
 #   devbox-global   devbox global update
 #                   devbox global run update-flake
+#                   devbox global install (build + install the updated pins)
 #                   reverse-sync global -> repo, run the checks, commit
 #   nix-config      nix flake update (commit flake.lock)
 #                   sudo nix-env -p /nix/var/nix/profiles/system \
@@ -77,7 +78,7 @@ usage() {
 Usage: system-update [OPTIONS]
 
 Run the idle-gated update pipeline:
-  devbox-global: devbox global update, update-flake, reverse sync, checks, commit
+  devbox-global: devbox global update, update-flake, install, reverse sync, checks, commit
   nix-config:    nix flake update, commit, generation cleanup, nixos-rebuild
 
 Options:
@@ -397,6 +398,16 @@ update_devbox_global() {
     say "devbox-global: devbox global run update-flake"
     if ! run devbox global run update-flake -- -a; then
         fail "update-flake failed"
+        return 1
+    fi
+    # update-flake rewrites devbox.d/*/flake.nix after the update above already
+    # installed its lockfile bumps, so without this the new pins are committed
+    # but never built: the next shell reports a stale environment and the
+    # packages stay missing. install is the headless refresh-global - it builds
+    # the profile, regenerates the cached shellenv and syncs the lockfile.
+    say "devbox-global: devbox global install (build and install the updated pins)"
+    if ! run devbox global install; then
+        fail "devbox global install failed"
         return 1
     fi
     say "devbox-global: reverse-sync the global copy into the repo"
