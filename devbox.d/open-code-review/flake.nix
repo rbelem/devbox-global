@@ -27,10 +27,10 @@
       # Hashes via API asset digests / nix store prefetch-file — never build-capture
       # for this repo (its CDN serves stale release bytes; see skill pitfall 12).
       perArchSha256 = {
-        x86_64-linux = "sha256-CqAVGIOZBQUEvrXf82L0yhky4aX8OgNamMgHalUTBhc=";
-        aarch64-linux = "sha256-a3CiUUpKXjPAwhgeQVYFVrCJ6nIhlMT4DMdc85HPoM8=";
-        x86_64-darwin = "sha256-0s/3n9RglyyU3flL4lDzScNdDaXX1zg2N66LDje2rIE=";
-        aarch64-darwin = "sha256-UyIoJf21HnIgQOYUa4a4iVOTQWI8cHo5dgcPbkM/B08=";
+        x86_64-linux = "sha256-+flNJkojirdrgDQ5PPtkncq19c8fCpsqdfvi5B/VwA8=";
+        aarch64-linux = "sha256-HsKinSlcALQgBFJTqArVB+XwKeoGU25ngrH/6htCqGY=";
+        x86_64-darwin = "sha256-+ovBxJj/jbVgN/aqw9i3CVm165gpzxAuuC8ziroilFo=";
+        aarch64-darwin = "sha256-RrHt6GVX7skwlodlqH6myCyd6GwKhlmCOEXS+f2tQNo=";
       };
     in
     {
