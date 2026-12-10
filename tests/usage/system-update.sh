@@ -264,6 +264,15 @@ else
     bad "cooldown defers the next run"
 fi
 
+# -- a dirty nix-config tree is never evaluated or activated ----------------
+make_repos
+printf '{ outputs = { }; } # local edit\n' > "$WORK/nix-config/flake.nix"
+run_update --force --json >"$WORK/out-nixdirty.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "nix-config dirty" in d["detail"], d' "$WORK/out-nixdirty.json" && ok "a dirty nix-config tree is reported and skipped" || bad "a dirty nix-config tree is reported and skipped"
+grep -q "nix flake update" "$WORK/fake.log" && bad "a dirty nix-config tree is not evaluated" || ok "a dirty nix-config tree is not evaluated"
+grep -q "nixos-rebuild" "$WORK/fake.log" && bad "a dirty nix-config tree is not rebuilt" || ok "a dirty nix-config tree is not rebuilt"
+[[ "$(commit_count "$WORK/nix-config")" == 1 ]] && ok "a dirty nix-config tree gets no commit" || bad "a dirty nix-config tree gets no commit"
+
 # -- a pre-existing contract drift is repaired and the checks retried ------
 make_repos
 touch "$WORK/fake.log.repair-needed"

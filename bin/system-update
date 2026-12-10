@@ -354,6 +354,14 @@ dirty_repo() {
     [[ -n "$(git -C "$repo" status --porcelain --untracked-files=all -- "$@" 2>/dev/null)" ]]
 }
 
+dirty_tree() {
+    local repo="$1"
+    [[ -d "$repo/.git" ]] || return 1
+    # The rebuild evaluates the whole checkout, so any tracked change matters,
+    # even when it is not flake.lock. Untracked scratch files are ignored.
+    [[ -n "$(git -C "$repo" status --porcelain --untracked-files=no 2>/dev/null)" ]]
+}
+
 commit_repo() {
     local repo="$1" message="$2"
     shift 2
@@ -477,8 +485,8 @@ update_nix_config() {
         say "skip nix-config: no checkout at $repo"
         return 0
     fi
-    if dirty_repo "$repo" flake.lock; then
-        say "skip nix-config: uncommitted changes to flake.lock in $repo"
+    if dirty_tree "$repo"; then
+        say "skip nix-config: uncommitted tracked changes in $repo"
         detail_add "nix-config dirty"
         return 0
     fi
