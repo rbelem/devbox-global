@@ -17,7 +17,7 @@
 # latest     the newest version upstream published in that line
 # status     the status the table must show
 agent-browser	vercel-labs/agent-browser	asset	v	0	0.45.0	0.45.0	✓
-agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.0	1.4.0	✓
+agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.1	1.4.1	✓
 ai-memory	akitaonrails/ai-memory	source	v	3	3.7.4	3.7.4	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
@@ -43,7 +43,7 @@ kitesurf	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
-open-code-review	alibaba/open-code-review	asset	v	1	1.14.10	1.14.10	✓
+open-code-review	alibaba/open-code-review	asset	v	1	1.14.11	1.14.11	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 opencode-rune	unknown	none	v	0	0.0.0-dev-566	unknown	??
 pdf-inspector	firecrawl/pdf-inspector	source	v	1	1.27.0	1.27.0	✓
@@ -57,5 +57,5 @@ skillspector	NVIDIA/SkillSpector	source	v	2	2.13.9	2.13.9	✓
 steel-takeoff	monozukuri-ai/ezdwg	source	v	0	0.23.0	0.23.0	✓
 vela	unknown	none	v	0	0.1.6	unknown	??
 wigolo-git	rbelem/wigolo	source	v	0	0.3.5-git.22f8595	unknown	??
-yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.115	0.3.115	✓
+yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.116	0.3.116	✓
 zg	zvec-ai/zvec-grep	source	v	0	0.3.1	0.3.1	✓
