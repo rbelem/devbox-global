@@ -53,7 +53,7 @@ NIX_HOST="$(printenv NIX_HOST || true)"
 [[ -n "$NIX_HOST" ]] || NIX_HOST="book3"
 
 COOLDOWN="$(printenv SYSTEM_UPDATE_COOLDOWN || true)"
-[[ -n "$COOLDOWN" ]] || COOLDOWN=43200
+[[ -n "$COOLDOWN" ]] || COOLDOWN=36000
 FAILURE_COOLDOWN="$(printenv SYSTEM_UPDATE_FAILURE_COOLDOWN || true)"
 [[ -n "$FAILURE_COOLDOWN" ]] || FAILURE_COOLDOWN=3600
 IDLE_MIN="$(printenv SYSTEM_UPDATE_IDLE_MIN || true)"
@@ -95,7 +95,7 @@ Environment:
   DEVBOX_USAGE_STATE              state dir (default ~/.local/state/devbox-usage)
   DEVBOX_GLOBAL_REPO              devbox-global checkout
   NIX_CONFIG_REPO                 nix-config checkout
-  SYSTEM_UPDATE_COOLDOWN          seconds between successful runs (43200)
+  SYSTEM_UPDATE_COOLDOWN          seconds between successful runs (36000)
   SYSTEM_UPDATE_IDLE_MIN          idle minutes outside a learned window (20)
   SYSTEM_UPDATE_REBUILD_IDLE_MIN  idle minutes required before the rebuild (10)
 EOF
