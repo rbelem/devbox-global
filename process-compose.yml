@@ -205,18 +205,30 @@ processes:
 
   hc:
     # The herdr-core server ('hc server status' calls it the core): permanent
-    # terminals that keep coding agents alive across clients. hc normally
-    # starts it as its own transient systemd unit (hc-serve-*) and stops it at
-    # logout; here process-compose owns it instead, so restarting the devbox
-    # services restarts the core and its kept terminals resume.
-    # 'hc server restart' hands the core back to herdr's own unit - restart
-    # this service instead.
-    # SHELL is the login shell hc spawns new terminals with. process-compose
-    # starts this service from the devbox environment, which has no SHELL, and
-    # hc falls back to sh: those terminals never read .bashrc, so devbox global
-    # is missing in every one of them.
-    command: herdr-core serve
+    # terminals that keep coding agents alive across clients. This service owns
+    # the core: hc normally starts it as its own transient systemd unit
+    # (hc-serve-*) and stops it at logout, but here process-compose owns it, so
+    # restarting the devbox services restarts the core and its kept terminals
+    # resume. Do not let herdr start its own copy: 'hc server restart' hands the
+    # core back to that transient unit, so restart this service instead.
+    #
+    # The command is not a plain `herdr-core serve`, for two reasons:
+    #
+    # Env: process-compose starts this service inside the devbox services
+    # environment, whose whole tree carries DEVBOX_SHELL_ENABLED=1 (and a stale
+    # DEVBOX_WD). Every terminal the core spawns inherits the flag, so `devbox
+    # shell` refuses to start in every project. process-compose `environment:`
+    # can only set, never unset, so the command scrubs both itself. SHELL stays
+    # below: it is the login shell hc spawns new terminals with, and the devbox
+    # environment has none (hc would fall back to sh, which never reads .bashrc).
+    #
+    # Restart: `herdr-core serve` exits 0 when a core is already running - on
+    # first boot herdr's own transient unit still owns the socket - so `always`
+    # spun this copy ~20k times. on_failure treats that clean exit as success,
+    # not a crash, exactly like the opencode service above.
+    command: >-
+      sh -c 'exec env -u DEVBOX_SHELL_ENABLED -u DEVBOX_WD herdr-core serve'
     environment:
       - "SHELL=/run/current-system/sw/bin/bash"
     availability:
-      restart: "always"
+      restart: "on_failure"
