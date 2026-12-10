@@ -1,9 +1,35 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p $HOME/.bashrc.d
-cat <<EOF > $HOME/.bashrc.d/90-devbox.sh
-[ ! -t 0 ] || [ -z "\$PS1" ] && return
+mkdir -p "$HOME/.bashrc.d"
+
+cat <<'FRAGMENT' > "$HOME/.bashrc.d/90-devbox.sh"
+# The global devbox environment leaks into every terminal it spawns: a session
+# started inside `devbox global run` exports DEVBOX_SHELL_ENABLED=1 with
+# DEVBOX_PROJECT_ROOT=<global dir>, so `devbox shell` in any other project
+# wrongly reports "You are already in an active devbox shell". Scrub that flag
+# here, and only when the root really is the global project.
+
+_devbox_scrub_global_leak() {
+    local _root
+
+    [ "${DEVBOX_SHELL_ENABLED-}" = 1 ] || return 0
+    _root="${DEVBOX_PROJECT_ROOT-}"
+    if [ "$_root" = "${XDG_DATA_HOME:-$HOME/.local/share}/devbox/global/default" ]; then
+        unset DEVBOX_SHELL_ENABLED DEVBOX_WD
+    fi
+    return 0
+}
+
+[ ! -t 0 ] || [ -z "$PS1" ] && return
+
+_devbox_scrub_global_leak
+
 source <(devbox completion bash)
-source <(devbox global shellenv --init-hook)
-EOF
+eval "$(devbox global shellenv --init-hook)"
+FRAGMENT
+
+if [ -f "$HOME/.bashrc" ] && grep -qF 'devbox global shellenv' "$HOME/.bashrc"; then
+    printf 'warning: %s also sources devbox global shellenv; remove that line so the profile is not sourced twice\n' \
+        "$HOME/.bashrc" >&2
+fi

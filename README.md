@@ -61,3 +61,20 @@ devbox global pull https://github.com/rbelem/devbox-global.git
 
 `devbox.json` declares `env` and `shell` (an init hook plus the scripts
 above), so the profile is self-contained.
+
+### The interactive shell
+
+`devbox global run setup-devbox` installs `~/.bashrc.d/90-devbox.sh`. The
+fragment only runs where `~/.bashrc` sources `~/.bashrc.d/`, which
+`devbox global run setup-devbox-bashrc` installs once. In an interactive shell
+it applies the global profile with `devbox global shellenv --init-hook`, so a
+new terminal gets the global packages, `env` and init hook without opening a
+`devbox global shell`.
+
+The fragment also scrubs two inherited variables. A terminal started inside
+the global shell or `devbox global run` — herdr panes, for instance — carries
+`DEVBOX_SHELL_ENABLED=1` and a stale `DEVBOX_WD`, next to a
+`DEVBOX_PROJECT_ROOT` pointing at the global profile. Devbox reads the flag as
+"already in an active devbox shell" and refuses `devbox shell` in every
+project. The fragment unsets both when `DEVBOX_PROJECT_ROOT` is the global
+directory, and leaves them alone otherwise — a project shell keeps its own.
