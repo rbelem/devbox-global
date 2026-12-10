@@ -322,7 +322,7 @@ if FAKE_UNSAFE=1 run_update --json >"$WORK/out-unsafe.json" 2>/dev/null; then
 else
     bad "unsafe gate exits 0 (deferred, not failed)"
 fi
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred", d' "$WORK/out-unsafe.json" && ok "unsafe gate reports deferred" || bad "unsafe gate reports deferred"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred" and "input-now" in d["detail"], d' "$WORK/out-unsafe.json" && ok "unsafe gate reports deferred with its reason" || bad "unsafe gate reports deferred with its reason"
 [[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "unsafe gate changed nothing" || bad "unsafe gate changed nothing"
 
 # -- dry run changes nothing ----------------------------------------------
@@ -334,7 +334,7 @@ grep -q "sudo nixos-rebuild" "$WORK/fake.log" && bad "dry run does not run sudo"
 # -- a user back during the build stops the activation ---------------------
 make_repos
 FAKE_UNSAFE=after-build run_update --force --json >"$WORK/out-after-build.json" 2>/dev/null || true
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="rebuild-deferred", d' "$WORK/out-after-build.json" && ok "a return during the build defers the activation" || bad "a return during the build defers the activation"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="rebuild-deferred" and "input-now" in d["detail"], d' "$WORK/out-after-build.json" && ok "a return during the build defers the activation with its reason" || bad "a return during the build defers the activation with its reason"
 grep -q "nixos-rebuild build" "$WORK/fake.log" && ok "the pre-build still ran" || bad "the pre-build still ran"
 grep -q "nixos-rebuild switch" "$WORK/fake.log" && bad "no switch after the user returned" || ok "no switch after the user returned"
 

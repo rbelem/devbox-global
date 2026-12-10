@@ -143,6 +143,21 @@ fail() {
 # A detached run inherits the server environment, which may predate the
 # secrets cache. Refresh it when the helper is present, then source it so
 # gh sees the token even when the keyring was locked at server start.
+GATE_REASONS=""
+gate_safe() {
+    local idle="$1" quiet="${2:-}" output rc
+    local args=(--json --idle-min "$idle")
+    [[ -n "$quiet" ]] && args+=(--quiet-idle-min "$quiet")
+    if output="$("$USAGE" safe "${args[@]}" 2>>"$LOG")"; then rc=0; else rc=1; fi
+    printf '%s\n' "$output" >>"$LOG"
+    GATE_REASONS="$(printf '%s' "$output" | python3 -c 'import json,sys
+try:
+    print(", ".join(json.load(sys.stdin).get("reasons", [])))
+except Exception:
+    pass' 2>/dev/null)"
+    return $rc
+}
+
 refresh_secrets() {
     local cache="${XDG_RUNTIME_DIR:-}/devbox-secrets.sh"
     if [[ -x "$SCRIPT_DIR/secrets-cache" ]]; then
@@ -513,9 +528,9 @@ update_nix_config() {
     fi
 
     say "nix-config: checking that the machine is still idle before rebuilding"
-    if ! "$USAGE" safe --json --idle-min "$REBUILD_IDLE_MIN" --quiet-idle-min "$REBUILD_IDLE_MIN" >>"$LOG" 2>&1; then
+    if ! gate_safe "$REBUILD_IDLE_MIN" "$REBUILD_IDLE_MIN"; then
         say "nix-config: user is back (or the quiet window ended); rebuild deferred"
-        detail_add "rebuild deferred"
+        if [[ -n "$GATE_REASONS" ]]; then detail_add "rebuild deferred ($GATE_REASONS)"; else detail_add "rebuild deferred"; fi
         state_write "rebuild-deferred" "$DETAIL"
         return 0
     fi
@@ -527,9 +542,9 @@ update_nix_config() {
     fi
 
     say "nix-config: re-checking that the machine is still idle before activation"
-    if ! "$USAGE" safe --json --idle-min "$REBUILD_IDLE_MIN" --quiet-idle-min "$REBUILD_IDLE_MIN" >>"$LOG" 2>&1; then
+    if ! gate_safe "$REBUILD_IDLE_MIN" "$REBUILD_IDLE_MIN"; then
         say "nix-config: user is back before activation; rebuild deferred"
-        detail_add "rebuild deferred before activation"
+        if [[ -n "$GATE_REASONS" ]]; then detail_add "rebuild deferred before activation ($GATE_REASONS)"; else detail_add "rebuild deferred before activation"; fi
         state_write "rebuild-deferred" "$DETAIL"
         return 0
     fi
@@ -642,9 +657,11 @@ if ! $FORCE; then
         exit 0
     fi
     say "checking the idle gate"
-    if ! "$USAGE" safe --json --idle-min "$IDLE_MIN" >>"$LOG" 2>&1; then
+    if ! gate_safe "$IDLE_MIN"; then
         say "idle gate: not safe, deferring"
-        state_write "deferred" "idle gate refused"
+        why="idle gate refused"
+        [[ -n "$GATE_REASONS" ]] && why="idle gate refused ($GATE_REASONS)"
+        state_write "deferred" "$why"
         $JSON && emit 0
         exit 0
     fi
