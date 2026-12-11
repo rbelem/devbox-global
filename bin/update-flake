@@ -710,7 +710,13 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
     # (?? dynamic-version) carry no "older" relation and are never touched.
     declare -a UPGRADABLE=()
     for name in "${FLAKES[@]}"; do
-        [[ "${DET_RELATION[$name]:-}" == "older" ]] && UPGRADABLE+=("$name")
+        [[ "${DET_RELATION[$name]:-}" == "older" ]] || continue
+        hold_dir="${name%%#*}"
+        if [[ -f "$DEVBOX_D/$hold_dir/HOLD" ]]; then
+            echo "  hold: $name — $(head -n 1 "$DEVBOX_D/$hold_dir/HOLD" 2>/dev/null)"
+            continue
+        fi
+        UPGRADABLE+=("$name")
     done
 
     # Tell the user explicitly when --all / -u finds nothing — silent no-op is confusing.
