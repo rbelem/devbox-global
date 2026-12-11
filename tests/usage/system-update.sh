@@ -92,6 +92,10 @@ SH
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'nixos-rebuild %s\n' "$*" >> "$FAKE_LOG"
+if [[ "$1" == "build" && "${FAKE_BUILD_FAIL:-}" == "1" ]]; then
+    echo "error: build failed" >&2
+    exit 1
+fi
 if [[ "$1" == "build" ]]; then
     touch "$FAKE_LOG.build-done"
 fi
@@ -349,6 +353,15 @@ make_repos
 run_update --force --dry-run --json >"$WORK/out-dry.json" 2>/dev/null || true
 [[ "$(commit_count "$WORK/devbox-global")" == 1 && "$(commit_count "$WORK/nix-config")" == 1 ]] && ok "dry run leaves both repos alone" || bad "dry run leaves both repos alone"
 grep -q "sudo nixos-rebuild" "$WORK/fake.log" && bad "dry run does not run sudo" || ok "dry run does not run sudo"
+
+# -- a failed pre-build reverts the flake.lock commit ---------------------
+make_repos
+before_lock="$(cat "$WORK/nix-config/flake.lock")"
+FAKE_BUILD_FAIL=1 run_update --force --json >"$WORK/out-buildfail.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "pre-build failed" in d["detail"], d' "$WORK/out-buildfail.json" && ok "a failed pre-build is named" || bad "a failed pre-build is named"
+[[ "$(cat "$WORK/nix-config/flake.lock")" == "$before_lock" ]] && ok "a failed pre-build reverts flake.lock" || bad "a failed pre-build reverts flake.lock"
+[[ "$(commit_count "$WORK/nix-config")" == 3 ]] && ok "the flake commit and its revert are both recorded" || bad "the flake commit and its revert are both recorded"
+grep -q "nixos-rebuild switch" "$WORK/fake.log" && bad "a failed pre-build never switches" || ok "a failed pre-build never switches"
 
 # -- a user back during the build stops the activation ---------------------
 make_repos

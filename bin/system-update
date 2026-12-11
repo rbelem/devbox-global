@@ -545,9 +545,11 @@ update_nix_config() {
         fail "nix flake update failed"
         return 1
     fi
+    local flake_commit=""
     if [[ -n "$(git -C "$repo" status --porcelain -- flake.lock 2>/dev/null)" ]]; then
         run git -C "$repo" add -- flake.lock
         if commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
+            flake_commit="$(git -C "$repo" rev-parse HEAD)"
             say "nix-config: committed $(git -C "$repo" rev-parse --short HEAD)"
         else
             fail "nix-config commit failed"
@@ -572,6 +574,16 @@ update_nix_config() {
 
     say "nix-config: pre-building the system"
     if ! run_in "$repo" nixos-rebuild build --flake ".#$NIX_HOST"; then
+        if [[ -n "$flake_commit" ]]; then
+            say "nix-config: the build failed; reverting the flake.lock commit"
+            if run git -C "$repo" revert --no-edit "$flake_commit"; then
+                COMMITS+=("$(basename "$repo"):$(git -C "$repo" rev-parse --short HEAD)")
+                CHANGED=true
+                say "nix-config: reverted $(git -C "$repo" rev-parse --short HEAD)"
+            else
+                detail_add "flake revert failed"
+            fi
+        fi
         fail "pre-build failed"
         return 1
     fi
