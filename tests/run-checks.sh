@@ -32,6 +32,7 @@ run "detection oracle" python3 tests/detection/oracle.py
 run "detection refresh" bash tests/detection/refresh-contract.sh
 run "version spelling" bash tests/update/version-spelling.sh
 run "hash resolution" bash tests/update/hash-resolution.sh
+run "hold" bash tests/update/hold.sh
 run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh
 run "system update" bash tests/usage/system-update.sh
