@@ -25,6 +25,7 @@
 # Exit codes: 0 ran or safely skipped, 1 failed, 2 usage error.
 
 set -uo pipefail
+umask 077
 
 SELF="$(readlink -f "$0")"
 STATE_DIR="$(printenv DEVBOX_USAGE_STATE || true)"
@@ -126,6 +127,17 @@ LOCK_FILE="$STATE_DIR/update.lock"
 [[ -n "$RUN_ID" ]] || RUN_ID="$(date +%Y%m%dT%H%M%S)-$$"
 LOG="$STATE_DIR/logs/$RUN_ID.log"
 STARTED_EPOCH="$(date +%s)"
+
+# A failed nix build prints the devbox command, and devbox puts the GitHub
+# access token in that command. Redact it before the log outlives the run.
+redact_log() {
+    local file
+    for file in "$LOG" "$LOG.console"; do
+        [[ -f "$file" ]] || continue
+        sed -i -E 's/(gh[opsu]_[A-Za-z0-9]{20,})/<redacted>/g; s/(github_pat_[A-Za-z0-9_]{20,})/<redacted>/g' "$file" 2>/dev/null || true
+    done
+}
+trap redact_log EXIT
 
 STARTED_ISO="$(date -Is)"
 

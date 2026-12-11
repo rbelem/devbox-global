@@ -48,7 +48,7 @@ case "$*" in
         ;;
     "global install")
         if [[ "${FAKE_DEVBOX_FAIL:-}" == "install" ]]; then
-            echo "fake devbox: install failed" >&2
+            echo "fake devbox: install failed (token gho_abcdefghijklmnopqrstuvwxyz0123456789)" >&2
             exit 1
         fi
         if [[ "${FAKE_DEVBOX_FAIL:-}" == "install-once" && ! -f "$FAKE_LOG.install-failed" ]]; then
@@ -303,6 +303,9 @@ make_repos
 FAKE_DEVBOX_FAIL=install run_update --force --json >"$WORK/out-install.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global install failed" in d["detail"], d' "$WORK/out-install.json" && ok "a failed install is named in the detail" || bad "a failed install is named in the detail"
 [[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "a failed install commits nothing" || bad "a failed install commits nothing"
+log="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["log"])' "$WORK/out-install.json")"
+grep -qE 'gh[opsu]_[A-Za-z0-9]{20,}' "$log" && bad "the run log redacts the token" || ok "the run log redacts the token"
+grep -q '<redacted>' "$log" && ok "the redaction is recorded" || bad "the redaction is recorded"
 
 # -- a transient install failure is retried -------------------------------
 make_repos
