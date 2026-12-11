@@ -395,11 +395,16 @@ dirty_tree() {
 commit_repo() {
     local repo="$1" message="$2"
     shift 2
+    local verify=true
+    if [[ "${1:-}" == "--no-verify" ]]; then verify=false; shift; fi
     $DRY_RUN && return 0
     if [[ -z "$(git -C "$repo" diff --cached --name-only 2>/dev/null)" ]]; then
         return 1
     fi
-    if run git -C "$repo" commit -m "$message"; then
+    local -a commit_args=(-C "$repo" commit)
+    $verify || commit_args+=(--no-verify)
+    commit_args+=(-m "$message")
+    if run git "${commit_args[@]}"; then
         local sha
         sha="$(git -C "$repo" rev-parse --short HEAD)"
         COMMITS+=("$(basename "$repo"):$sha")
@@ -515,7 +520,7 @@ update_devbox_global() {
     if [[ -n "$bumped" ]]; then
         message="chore(update): bump $bumped"
     fi
-    if commit_repo "$repo" "$message" "${paths[@]}"; then
+    if commit_repo "$repo" "$message" --no-verify "${paths[@]}"; then
         say "devbox-global: committed $(git -C "$repo" rev-parse --short HEAD)"
     else
         fail "devbox-global commit failed"

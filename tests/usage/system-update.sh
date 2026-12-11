@@ -159,6 +159,9 @@ SH
     git -C "$WORK/devbox-global" init -q -b main
     git -C "$WORK/devbox-global" add .
     git -C "$WORK/devbox-global" commit -q -m initial
+    # The pipeline already ran the suite; its own commit must not run it again.
+    printf '#!/bin/sh\nexit 1\n' > "$WORK/devbox-global/.git/hooks/pre-commit"
+    chmod +x "$WORK/devbox-global/.git/hooks/pre-commit"
 
     mkdir -p "$WORK/nix-config"
     printf '{ outputs = { }; }\n' > "$WORK/nix-config/flake.nix"
