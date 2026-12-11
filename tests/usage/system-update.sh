@@ -51,6 +51,11 @@ case "$*" in
             echo "fake devbox: install failed" >&2
             exit 1
         fi
+        if [[ "${FAKE_DEVBOX_FAIL:-}" == "install-once" && ! -f "$FAKE_LOG.install-failed" ]]; then
+            touch "$FAKE_LOG.install-failed"
+            echo "error: unrecoverable HTTP protocol violation" >&2
+            exit 1
+        fi
         ;;
     "global run config-sync -- --reverse --sync")
         cp "$FAKE_GLOBAL/devbox.json" "$DEVBOX_GLOBAL_REPO/devbox.json"
@@ -170,7 +175,7 @@ SH
     cp "$WORK/devbox-global/devbox.lock" "$WORK/global/devbox.lock"
     cp "$WORK/devbox-global/devbox.d/pkg/flake.nix" "$WORK/global/devbox.d/pkg/flake.nix"
     : > "$WORK/fake.log"
-    rm -f "$WORK/fake.log.build-done" "$WORK/fake.log.repair-needed" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
+    rm -f "$WORK/fake.log.build-done" "$WORK/fake.log.install-failed" "$WORK/fake.log.repair-needed" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
 }
 
 run_update() {
@@ -182,6 +187,7 @@ run_update() {
     NIX_CONFIG_REPO="$WORK/nix-config" \
     NIX_HOST=testhost \
     SYSTEM_UPDATE_COOLDOWN="${SYSTEM_UPDATE_COOLDOWN_OVERRIDE:-0}" \
+    SYSTEM_UPDATE_RETRY_DELAY="${SYSTEM_UPDATE_RETRY_DELAY_OVERRIDE:-0}" \
     FAKE_GLOBAL="$WORK/global" \
     DEVBOX_GLOBAL_REPO="$WORK/devbox-global" \
     FAKE_LOG="$WORK/fake.log" \
@@ -297,6 +303,12 @@ make_repos
 FAKE_DEVBOX_FAIL=install run_update --force --json >"$WORK/out-install.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global install failed" in d["detail"], d' "$WORK/out-install.json" && ok "a failed install is named in the detail" || bad "a failed install is named in the detail"
 [[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "a failed install commits nothing" || bad "a failed install commits nothing"
+
+# -- a transient install failure is retried -------------------------------
+make_repos
+FAKE_DEVBOX_FAIL=install-once run_update --force --json >"$WORK/out-retry.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated", d' "$WORK/out-retry.json" && ok "a transient install failure is retried" || bad "a transient install failure is retried"
+[[ "$(grep -c '^devbox global install$' "$WORK/fake.log")" == 2 ]] && ok "the install ran twice" || bad "the install ran twice"
 
 # -- a repo edited during the run is not synced over ----------------------
 make_repos

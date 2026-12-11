@@ -58,6 +58,8 @@ FAILURE_COOLDOWN="$(printenv SYSTEM_UPDATE_FAILURE_COOLDOWN || true)"
 [[ -n "$FAILURE_COOLDOWN" ]] || FAILURE_COOLDOWN=3600
 IDLE_MIN="$(printenv SYSTEM_UPDATE_IDLE_MIN || true)"
 [[ -n "$IDLE_MIN" ]] || IDLE_MIN=20
+RETRY_DELAY="$(printenv SYSTEM_UPDATE_RETRY_DELAY || true)"
+[[ -n "$RETRY_DELAY" ]] || RETRY_DELAY=20
 REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
 [[ -n "$REBUILD_IDLE_MIN" ]] || REBUILD_IDLE_MIN=10
 
@@ -124,6 +126,7 @@ LOCK_FILE="$STATE_DIR/update.lock"
 [[ -n "$RUN_ID" ]] || RUN_ID="$(date +%Y%m%dT%H%M%S)-$$"
 LOG="$STATE_DIR/logs/$RUN_ID.log"
 STARTED_EPOCH="$(date +%s)"
+
 STARTED_ISO="$(date -Is)"
 
 say() {
@@ -429,10 +432,23 @@ update_devbox_global() {
     # packages stay missing. install is the headless refresh-global - it builds
     # the profile, regenerates the cached shellenv and syncs the lockfile.
     say "devbox-global: devbox global install (build and install the updated pins)"
-    if ! run devbox global install; then
-        fail "devbox global install failed"
-        return 1
-    fi
+    local attempt=1
+    while true; do
+        if run devbox global install; then
+            break
+        fi
+        if (( attempt >= 3 )); then
+            fail "devbox global install failed after $attempt attempts"
+            return 1
+        fi
+        if ! tail -n 80 "$LOG" | grep -qiE 'unrecoverable HTTP protocol violation|Stream error in the HTTP/2|Temporary failure|Could not resolve|Connection reset|timed out'; then
+            fail "devbox global install failed"
+            return 1
+        fi
+        say "devbox-global: transient install failure; retrying ($attempt/3)"
+        sleep "$RETRY_DELAY"
+        attempt=$((attempt + 1))
+    done
     say "devbox-global: reverse-sync the global copy into the repo"
     if [[ "$(git -C "$repo" rev-parse HEAD)" != "$start_head" ]] ||
        dirty_repo "$repo" devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md tests/detection; then
