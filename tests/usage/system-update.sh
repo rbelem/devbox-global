@@ -32,7 +32,7 @@ set -euo pipefail
 printf 'devbox %s\n' "$*" >> "$FAKE_LOG"
 case "$*" in
     "global path") printf '%s\n' "$FAKE_GLOBAL" ;;
-    "global update")
+    "global update --no-install")
         if [[ "${FAKE_TOUCH_REPO:-}" == "1" ]]; then
             printf 'user edit\n' >> "$DEVBOX_GLOBAL_REPO/AGENTS.md"
         fi
@@ -219,6 +219,7 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 [[ "$(git -C "$WORK/devbox-global" log -1 --format=%s)" == "chore(update): bump pkg" ]] && ok "the commit names the bumped flake" || bad "the commit names the bumped flake"
+grep -q "global update --no-install" "$WORK/fake.log" && ok "the lockfile is updated without installing" || bad "the lockfile is updated without installing"
 grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
 grep -q "^devbox global install$" "$WORK/fake.log" && ok "the updated pins are built and installed" || bad "the updated pins are built and installed"
 flake_line="$(grep -n 'devbox global run update-flake' "$WORK/fake.log" | head -1 | cut -d: -f1)"

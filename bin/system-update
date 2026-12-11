@@ -429,7 +429,9 @@ update_devbox_global() {
         return 1
     fi
     say "devbox-global: devbox global update"
-    if ! run devbox global update; then
+    # --no-install only updates the lockfile; the install step below builds it,
+    # so a package build failure is attributed to that stage and can retry.
+    if ! run devbox global update --no-install; then
         fail "devbox global update failed"
         return 1
     fi
