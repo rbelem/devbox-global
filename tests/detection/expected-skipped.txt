@@ -16,7 +16,6 @@ docling
 fx
 goose
 graphify
-hermes-agent
 hermes-canary
 iii-engine
 jcode

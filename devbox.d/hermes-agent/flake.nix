@@ -1,135 +1,280 @@
+# Hermes Desktop — the native desktop shell for Hermes Agent, packaged from
+# the official prebuilt Linux AppImage.
+#
+# Why the AppImage and not the source build this flake used to carry: upstream
+# builds via uv2nix and its nix tree only applies on a pinned patchelf
+# 0.19.2 (NixOS/patchelf#672); the branch tip ships 0.15.2, so the source
+# build needed a second, older nixpkgs input. The AppImage is the same code
+# with the agent runtime (python store, venv, tools) already baked in, and it
+# carries its own electron-updater feed — see the installPhase note.
+#
+# The prebuilt electron dlopens the host's GBM driver from
+# /run/opengl-driver/lib/gbm, and a nixpkgs whose glibc is older than the one
+# that host mesa was built with cannot load it:
+#   MESA-LOADER: failed to open dri: .../libm.so.6:
+#     version `GLIBC_2.43' not found (required by .../libgallium-*.so)
+# The GPU process then dies and the shell renders in software. Our nixpkgs
+# ships a new-enough glibc; keep it that way when bumping the flake.
+#
+# upstream: NousResearch/hermes-agent
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Pin to a tag (not main) so update-flake can parse the version from
-    # the input URL and detect updates. Upstream builds via uv2nix and
-    # exports packages.default (full build), minimal, messaging, tui, web
-    # and desktop.
-    hermes-agent.url = "github:NousResearch/hermes-agent/v0.23.3";
-    # The tree deliberately does not build against the nixos-unstable
-    # branch: upstream's flake.lock at v0.23.2 pins nixpkgs at
-    # 02c087f3fe673c9e317f206a627cb6b910336dbe (patchelf 0.19.2). Their pm
-    # artifacts (ffmpeg, node, pnpm, python prebuilts) are patchelf'd with a
-    # NixOS/patchelf#672 fix that only applies to 0.19.2, and the branch
-    # tip today ships 0.15.2, in which the patch does not apply. Keep this
-    # rev in sync with the hermes-agent flake.lock whenever the hermes
-    # input is bumped. Our own nixpkgs (used for the Electron desktop, see
-    # below) stays at the nixos-unstable branch.
-    hermes-agent.inputs.nixpkgs.url = "github:NixOS/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
-  };
+  description = "hermes-desktop - native desktop shell for Hermes Agent";
+
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      hermes-agent,
-      ...
-    }:
+    { self, nixpkgs }:
     let
-      systems = [ "x86_64-linux" ];
-      forAllSystems = nixpkgs.lib.genAttrs systems;
+      supportedSystems = [
+        "x86_64-linux"
+      ];
+      forAllSystems =
+        f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
+
+      version = "1.0.2";
+
+      # The release directory carries the CI run prefix ("rc.3-", not a
+      # pre-release of 1.0.2), so a bump needs that directory confirmed by
+      # hand; only the version in the file name is interpolated here.
+      systemToUrl = {
+        "x86_64-linux" =
+          "https://hermes-assets.nousresearch.com/releases/tag/rc.3-v${version}/HermesBundled-${version}-linux-x86_64.AppImage";
+      };
+
+      # sha256 of the AppImage. electron-updater's feed publishes a sha512
+      # instead; sha256 is the repo convention because bin/update-flake resets
+      # and re-resolves sha256 hashes only.
+      systemToHash = {
+        "x86_64-linux" = "sha256-y1xzvouiAMvO2hHNwwvfY2Rmnf943ZAk7QHeIpzeMCE=";
+      };
     in
     {
-      packages = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-          upstream = hermes-agent.packages.${system};
-          # Upstream's nix source build stamps the agent as v0.0.0 (the
-          # derivation `version` argument defaults to "0.0.0" and nothing
-          # overrides it), which makes `hermes --version` print the
-          # placeholder and its update notifier always report an update.
-          # Thread the tag's version through; update-flake rewrites both
-          # spellings.
-          upstreamAgent = upstream.default.override { version = "0.23.3"; };
-          # Scrub host python env: an inherited PYTHONPATH from a different
-          # python minor (e.g. the devbox profile's python3.14 site-packages)
-          # shadows the bundled pydantic_core cpython-312 .so and crashes
-          # `hermes serve` (backend dies -> desktop shows no agent).
-          hermes =
-            pkgs.runCommand "hermes-agent"
-              {
-                nativeBuildInputs = [ pkgs.makeWrapper ];
-                meta.mainProgram = "hermes";
-              }
-              ''
-                mkdir -p $out/bin
-                for f in hermes hermes-agent hermes-acp; do
-                  makeWrapper ${upstreamAgent}/bin/$f $out/bin/$f \
-                    --unset PYTHONPATH --unset VIRTUAL_ENV
-                done
-              '';
+      packages = forAllSystems (pkgs: rec {
+        desktop = pkgs.stdenv.mkDerivation rec {
+          pname = "hermes-desktop";
+          inherit version;
 
-          # Upstream's nix/desktop.nix builds node-pty against
-          # `electron.headers` (version-locked to the `electron` it is given)
-          # instead of a pinned tarball + hash, so there is no hash to
-          # substitute anymore. Upstream also renders its icons into a
-          # separate output, but the tag ships the rendered icons in the
-          # tree (CI checks them against the generator); copy them instead
-          # of re-rendering with a venv of Pillow + resvg.
-          # GBM note: the prebuilt electron dlopens the host's GBM driver
-          # from /run/opengl-driver/lib/gbm, and a nixpkgs whose glibc is
-          # older than the one that host mesa was built with cannot load it:
-          #   MESA-LOADER: failed to open dri: .../libm.so.6:
-          #     version `GLIBC_2.43' not found (required by .../libgallium-26.2.6.so)
-          # The GPU process then dies and the shell renders in software.
-          # Our nixpkgs ships a new-enough glibc; keep it that way when
-          # bumping the flake.
-          desktopIcons = pkgs.runCommand "hermes-icons" { } ''
-            mkdir -p $out/apps/desktop
-            cp -r ${hermes-agent}/apps/desktop/public $out/apps/desktop/public
-            cp -r ${hermes-agent}/apps/desktop/assets $out/apps/desktop/assets
-          '';
-          # Electron desktop app (hermes-desktop binary + XDG launcher).
-          # The `hermes desktop` CLI subcommand is source-checkout-only;
-          # upstream's nix build ships the GUI as this separate package.
-          # Upstream also exports packages.desktop, but it is built against
-          # the `electron` of this nixpkgs, and this nixpkgs builds electron
-          # from Chromium source; electron_43-bin is the prebuilt of the same
-          # 43.x series and ships the version-locked headers node-pty
-          # compiles against (${electron.headers}, no pinned tarball hash
-          # involved).
-          desktopApp = pkgs.callPackage "${hermes-agent}/nix/desktop.nix" {
-            hermesNpmLib = upstreamAgent.passthru.hermesNpmLib;
-            hermesAgent = upstreamAgent;
-            # electron_43-bin, not `electron`: on Linux nixpkgs now builds
-            # electron from Chromium source.
-            electron = pkgs.electron_43-bin;
-            installStampFile = upstreamAgent.passthru.installStampFile;
-            generatedIcons = desktopIcons;
+          src = pkgs.fetchurl {
+            url = systemToUrl.${pkgs.stdenv.hostPlatform.system};
+            hash = systemToHash.${pkgs.stdenv.hostPlatform.system};
           };
-        in
-        rec {
-          inherit hermes;
-          default = hermes;
-          # Rewrapped to point HERMES_DESKTOP_HERMES at the scrubbed agent
-          # above. Upstream's launcher is a bash script with that export
-          # baked in, so a --set here would be clobbered a line later: patch
-          # the export itself and wrap the copy.
-          desktop =
-            pkgs.runCommand "hermes-desktop"
-              {
-                nativeBuildInputs = [ pkgs.makeWrapper ];
-                meta.mainProgram = "hermes-desktop";
-              }
-              ''
-                mkdir -p $out/bin $out/libexec
-                install -Dm755 ${desktopApp}/bin/hermes-desktop \
-                  $out/libexec/hermes-desktop
-                # Force X11: on this machine the Wayland ozone platform
-                # crashes the GPU process at launch (wayland_surface_factory
-                # / GPU process isn't usable -> FATAL), because Electron
-                # cannot pair Wayland with Vulkan there; x11 works. An
-                # explicit --ozone-platform passed by the caller still wins
-                # (it lands after ours in argv).
-                substituteInPlace $out/libexec/hermes-desktop \
-                  --replace-fail "${upstreamAgent}/bin/hermes" "${hermes}/bin/hermes" \
-                  --replace-fail " --enable-features=WaylandWindowDecorations " \
-                  " --enable-features=WaylandWindowDecorations --ozone-platform=x11 "
-                makeWrapper $out/libexec/hermes-desktop $out/bin/hermes-desktop \
-                  --unset PYTHONPATH --unset VIRTUAL_ENV
-              '';
-        }
-      );
+
+          # The AppImage is an ELF runtime followed by a squashfs image. The
+          # payload is extracted and patched (autoPatchelfHook) rather than
+          # FUSE-mounted, so the bundled Electron/Chromium and the agent
+          # runtime resolve their libraries from /nix/store.
+          dontUnpack = true;
+          dontStrip = true;
+
+          nativeBuildInputs = [
+            pkgs.autoPatchelfHook
+            pkgs.binutils
+            pkgs.makeWrapper
+            pkgs.squashfsTools
+          ];
+
+          buildInputs =
+            (with pkgs; [
+              alsa-lib
+              at-spi2-atk
+              at-spi2-core
+              cairo
+              cups
+              dbus
+              expat
+              fontconfig
+              freetype
+              gdk-pixbuf
+              glib
+              gsettings-desktop-schemas
+              gtk3
+              libappindicator-gtk3
+              libdrm
+              libgbm
+              libGL
+              libnotify
+              libpulseaudio
+              libx11
+              libxcb
+              libxcomposite
+              libxdamage
+              libxext
+              libxfixes
+              libxkbcommon
+              libxrandr
+              nspr
+              nss
+              pango
+              systemd
+              vulkan-loader
+              wayland
+              libxscrnsaver
+              libxtst
+            ])
+            # The bundled agent payload (python store, node, ffmpeg, gh,
+            # ripgrep, uv, ...) is a set of prebuilts that link against the
+            # usual generic-distro libraries.
+            ++ (with pkgs; [
+              bzip2
+              libffi
+              openssl
+              sqlite
+              util-linux
+              xz
+              zlib
+              stdenv.cc.cc.lib
+            ]);
+
+          installPhase = ''
+            runHook preInstall
+
+            # unsquashfs wants the payload offset: the end of the ELF
+            # runtime, i.e. section table offset + entry size * entry count
+            # (the arithmetic nixpkgs' appimageTools uses).
+            offset=$(LC_ALL=C readelf -h "$src" |
+              awk 'NR==13{e_shoff=$5} NR==18{e_shentsize=$5} NR==19{e_shnum=$5} END{print e_shoff+e_shentsize*e_shnum}')
+
+            appDir=$out/lib/hermes-desktop
+            mkdir -p "$appDir"
+            unsquashfs -q -o "$offset" -d "$appDir" "$src"
+
+            # The AppImage ships compatibility shims for old distros here:
+            # libappindicator3 without the libdbusmenu-gtk3 it needs,
+            # libgconf, libindicator3, libXss, libXtst. The store's copies
+            # (libappindicator-gtk3, libxscrnsaver, libxtst above)
+            # replace them, so the tray never loads a mixed-ABI pair.
+            rm -rf "$appDir/usr/lib"
+
+            # electron-updater (6.8.10) would stage a ~1 GB update in the
+            # user cache and then rewrite the app directory in place: under
+            # /nix/store that write fails (read-only), and a bump belongs in
+            # this flake. Point the feed at the local discard port so the
+            # check fails before anything is downloaded; the APPIMAGE
+            # variable electron-updater requires to install is never set by
+            # the wrapper either.
+            substituteInPlace "$appDir/resources/app-update.yml" \
+              --replace-fail "https://hermes-assets.nousresearch.com/releases/linux/stable/" \
+              "http://127.0.0.1:9/"
+
+            # Electron answers --version with the Chromium/Electron version,
+            # not the app's, so report the packaged one.
+            mkdir -p $out/libexec
+            cat > $out/libexec/hermes-desktop <<'SCRIPT'
+            #! ${pkgs.runtimeShell}
+            set -eu
+
+            if [ "''${1-}" = "--version" ]; then
+              printf '%s\n' "${version}"
+              exit 0
+            fi
+
+            # X11 is the verified-stable ozone platform here; measured
+            # working, so it stays forced. Native Wayland was also tried
+            # with --no-sandbox and the GPU process does launch, but
+            # hardware GL could not be confirmed on it. Prepended, so an
+            # explicit --ozone-platform from the caller still wins (later
+            # argv entry).
+            set -- --ozone-platform=x11 "$@"
+
+            # chrome-sandbox cannot be setuid inside /nix/store, and under
+            # Chromium's namespace sandbox the GPU process never launches
+            # on this machine: measured 'GPU process launch failed:
+            # error_code=1002' followed by 'GPU process isn't usable.
+            # Goodbye.', after which the app's own linuxGpuChildDeathPath
+            # writes ~/.config/Hermes/linux-gpu-fallback.json and every
+            # later launch is software-rendered. The unshare probe this
+            # wrapper used to run succeeds here (unprivileged user
+            # namespaces are allowed), so it added no flag at all; pass
+            # --no-sandbox unconditionally, which was measured to map the
+            # host Mesa hardware drivers in the GPU process.
+            set -- --no-sandbox "$@"
+
+            # Upstream writes package.json into its launch CWD (its
+            # packagedWorkingDirectoryTarget is win32-only, so it never
+            # chdirs on Linux), so run from a stable state dir instead of
+            # whatever directory the caller was in. Path arguments are
+            # resolved against the caller's CWD first so relative ones
+            # still point at the same files.
+            origpwd=$(pwd)
+            statedir="''${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
+            mkdir -p "$statedir"
+            args=()
+            for arg in "$@"; do
+              case "$arg" in
+                -*) args+=("$arg") ;;
+                /*) args+=("$arg") ;;
+                *)
+                  if [ -e "$origpwd/$arg" ]; then
+                    args+=("$origpwd/$arg")
+                  else
+                    args+=("$arg")
+                  fi
+                  ;;
+              esac
+            done
+            cd "$statedir"
+
+            exec "${placeholder "out"}/lib/hermes-desktop/Hermes Agent" "''${args[@]}"
+            SCRIPT
+            chmod 755 $out/libexec/hermes-desktop
+
+            # Scrub host python env: an inherited PYTHONPATH from a
+            # different python minor (e.g. the devbox profile's
+            # python3.14 site-packages) shadows the bundled pydantic_core
+            # cpython-312 .so and crashes the backend, which leaves the
+            # desktop window with no agent.
+            makeWrapper $out/libexec/hermes-desktop $out/bin/hermes-desktop \
+              --unset PYTHONPATH \
+              --unset PYTHONHOME \
+              --unset VIRTUAL_ENV \
+              --suffix XDG_DATA_DIRS : "$appDir/usr/share:/usr/share" \
+              --set GSETTINGS_SCHEMA_DIR "${pkgs.gsettings-desktop-schemas}/share/glib-2.0/schemas"
+
+            while IFS= read -r -d "" icon; do
+              size=$(basename "$(dirname "$(dirname "$icon")")")
+              install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/hermes-desktop.png"
+            done < <(find "$appDir/usr/share/icons" -name '*.png' -print0)
+
+            # A fresh-profile launch reports WM_CLASS
+            # "com.nousresearch.hermes-bundled" (upstream's desktopName, not
+            # the window title), so match that for icon/taskbar association.
+            install -Dm644 /dev/stdin $out/share/applications/hermes-desktop.desktop <<EOF
+            [Desktop Entry]
+            Type=Application
+            Name=Hermes Desktop
+            Comment=Native desktop shell for Hermes Agent
+            Exec=$out/bin/hermes-desktop %U
+            Icon=hermes-desktop
+            Terminal=false
+            Categories=Development;
+            MimeType=x-scheme-handler/hermes;
+            StartupWMClass=com.nousresearch.hermes-bundled
+            EOF
+
+            runHook postInstall
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Native desktop shell for Hermes Agent";
+            homepage = "https://github.com/NousResearch/hermes-agent";
+            # MIT, from the bundle's resources/agent-payload/hermes-agent/LICENSE
+            # (upstream's repo reports NOASSERTION; app.asar has no license field).
+            license = licenses.mit;
+            mainProgram = "hermes-desktop";
+            platforms = supportedSystems;
+            sourceProvenance = [ sourceTypes.binaryNativeCode ];
+          };
+        };
+
+        default = desktop;
+      });
+
+      apps = forAllSystems (pkgs: {
+        desktop = {
+          type = "app";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.desktop}/bin/hermes-desktop";
+        };
+        default = self.apps.${pkgs.stdenv.hostPlatform.system}.desktop;
+      });
     };
 }
