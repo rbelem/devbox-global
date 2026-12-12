@@ -7,7 +7,7 @@
 # dependency set and no bundled libraries, so it is extracted directly.
 #
 # The upstream URL embeds the file's sha256 as a path segment (the
-# 396dd20f… hex below IS the sha256 of the file, also recorded as the SRI
+# 42008435… hex below IS the sha256 of the file, also recorded as the SRI
 # srcHash). The dev channel publishes no versioned URLs, so a bump means
 # re-prefetching the …/dev/linux-x64.deb URL and pasting the new hash and
 # version. An arm64 DEB is published too (same URL pattern with
@@ -23,13 +23,13 @@
       supportedSystems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      # The deb control Version is 0.0.0~dev.566; keep this literal so
+      # The deb control Version is 0.0.0~dev.600; keep this literal so
       # bin/update-flake can parse it.
-      version = "0.0.0-dev-566";
+      version = "0.0.0-dev-600";
 
       # Literal SRI hash, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset it.
-      srcHash = "sha256-OW3SD0cTGhIUBy7cRwKK7Ovh5rSz6IwGCfa8iOZxmvI=";
+      srcHash = "sha256-QgCENVzhkPumjEf2X3ZjZSgYAac6I+XE4hbhSWTodS0=";
     in
     {
       packages = forAllSystems (
@@ -43,7 +43,7 @@
             inherit version;
 
             src = pkgs.fetchurl {
-              url = "https://anoma.ly/release/opencode/files/396dd20f47131a1214072edc47028aecebe1e6b4b3e88c0609f6bc88e6719af2/OpenCode-Rune-${version}-linux-x64.deb";
+              url = "https://anoma.ly/release/opencode/files/420084355ce190fba68c47f65f766365281801a73a23e5c4e216e14964e8752d/OpenCode-Rune-${version}-linux-x64.deb";
               hash = srcHash;
             };
 
@@ -89,7 +89,13 @@
               # The store path is read-only, so the in-app self-updater will
               # fail; bump by rebuilding this flake instead.
               ar vx "$src"
-              unzstd -q -f data.tar.zst -o data.tar
+              # The data payload is zstd up to dev-566 and xz from dev-600 on,
+              # so accept either instead of pinning the compression.
+              if [ -e data.tar.zst ]; then
+                unzstd -q -f data.tar.zst -o data.tar
+              else
+                mv data.tar.xz data.tar
+              fi
               tar -xf data.tar
 
               # Keep $out/bin/opencode-rune and $out/share/… so the
