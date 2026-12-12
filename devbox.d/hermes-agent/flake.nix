@@ -182,26 +182,39 @@
               exit 0
             fi
 
-            # X11 is the verified-stable ozone platform here; measured
-            # working, so it stays forced. Native Wayland was also tried
-            # with --no-sandbox and the GPU process does launch, but
-            # hardware GL could not be confirmed on it. Prepended, so an
+            # Ozone, session-detected, mirroring the app's own
+            # linuxOzoneBackend signal: XDG_SESSION_TYPE=wayland, or
+            # WAYLAND_DISPLAY set with DISPLAY unset. Prepended, so an
             # explicit --ozone-platform from the caller still wins (later
             # argv entry).
-            set -- --ozone-platform=x11 "$@"
+            if [ "''${XDG_SESSION_TYPE-}" = "wayland" ] ||
+              { [ -n "''${WAYLAND_DISPLAY-}" ] && [ -z "''${DISPLAY-}" ]; }; then
+              set -- --ozone-platform=wayland --enable-features=WaylandWindowDecorations "$@"
+            else
+              set -- --ozone-platform=x11 "$@"
+            fi
 
-            # chrome-sandbox cannot be setuid inside /nix/store, and under
-            # Chromium's namespace sandbox the GPU process never launches
-            # on this machine: measured 'GPU process launch failed:
-            # error_code=1002' followed by 'GPU process isn't usable.
-            # Goodbye.', after which the app's own linuxGpuChildDeathPath
-            # writes ~/.config/Hermes/linux-gpu-fallback.json and every
-            # later launch is software-rendered. The unshare probe this
-            # wrapper used to run succeeds here (unprivileged user
-            # namespaces are allowed), so it added no flag at all; pass
-            # --no-sandbox unconditionally, which was measured to map the
-            # host Mesa hardware drivers in the GPU process.
-            set -- --no-sandbox "$@"
+            # No sandbox flag at all: with Chromium's default namespace
+            # sandbox (unprivileged user namespaces are allowed on this
+            # host) the renderer is measured Seccomp:2 / NoNewPrivs:1 and
+            # the GPU process maps the host Mesa drivers, hardware GL
+            # included. The 'GPU process launch failed: error_code=1002' /
+            # 'GPU process isn't usable. Goodbye.' pair logged by
+            # content/browser/gpu/gpu_process_host.cc is a GPU child that
+            # died before launch, which on Linux spawns through the zygote;
+            # here it was the app's own fallback firing (its
+            # electron-chunk-main writes <userData>/linux-gpu-fallback.json
+            # and relaunches with --disable-gpu), not a sandbox block.
+            # chrome-sandbox is never needed: the namespace sandbox is the
+            # default.
+
+            # The app's GPU fallback cookie is sticky: linuxGpuChildDeathPath
+            # writes <userData>/linux-gpu-fallback.json as {"state":"fallback"}
+            # and decideLinuxGpuLaunch honours it until the version changes,
+            # so one bad start pins software rendering forever. Delete just
+            # that cookie so every launch re-probes.
+            gpucookie="''${HERMES_DESKTOP_USER_DATA_DIR:-''${XDG_CONFIG_HOME:-$HOME/.config}/Hermes}/linux-gpu-fallback.json"
+            [ -e "$gpucookie" ] && rm -f -- "$gpucookie"
 
             # Upstream writes package.json into its launch CWD (its
             # packagedWorkingDirectoryTarget is win32-only, so it never
