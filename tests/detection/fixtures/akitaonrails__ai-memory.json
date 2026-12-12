@@ -4,126 +4,133 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-3.7.4-1.aarch64.rpm",
-     "name": "ai-memory-3.7.4-1.aarch64.rpm"
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-3.7.5-1.aarch64.rpm",
+     "name": "ai-memory-3.7.5-1.aarch64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-3.7.4-1.aarch64.rpm.sha256",
-     "name": "ai-memory-3.7.4-1.aarch64.rpm.sha256"
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-3.7.5-1.aarch64.rpm.sha256",
+     "name": "ai-memory-3.7.5-1.aarch64.rpm.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-3.7.4-1.x86_64.rpm",
-     "name": "ai-memory-3.7.4-1.x86_64.rpm"
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-3.7.5-1.x86_64.rpm",
+     "name": "ai-memory-3.7.5-1.x86_64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-3.7.4-1.x86_64.rpm.sha256",
-     "name": "ai-memory-3.7.4-1.x86_64.rpm.sha256"
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-3.7.5-1.x86_64.rpm.sha256",
+     "name": "ai-memory-3.7.5-1.x86_64.rpm.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-claude-plugin.zip",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-claude-plugin.zip",
      "name": "ai-memory-claude-plugin.zip"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-claude-plugin.zip.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-claude-plugin.zip.sha256",
      "name": "ai-memory-claude-plugin.zip.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-hooks.tar.gz",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-hooks.tar.gz",
      "name": "ai-memory-hooks.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-hooks.tar.gz.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-hooks.tar.gz.sha256",
      "name": "ai-memory-hooks.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-install-hooks",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-install-hooks",
      "name": "ai-memory-install-hooks"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-install-hooks.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-install-hooks.sha256",
      "name": "ai-memory-install-hooks.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-linux-aarch64.tar.gz",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-linux-aarch64.tar.gz",
      "name": "ai-memory-linux-aarch64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-linux-aarch64.tar.gz.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-linux-aarch64.tar.gz.sha256",
      "name": "ai-memory-linux-aarch64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-linux-x86_64.tar.gz",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-linux-x86_64.tar.gz",
      "name": "ai-memory-linux-x86_64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-linux-x86_64.tar.gz.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-linux-x86_64.tar.gz.sha256",
      "name": "ai-memory-linux-x86_64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-macos-aarch64.tar.gz",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-macos-aarch64.tar.gz",
      "name": "ai-memory-macos-aarch64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-macos-aarch64.tar.gz.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-macos-aarch64.tar.gz.sha256",
      "name": "ai-memory-macos-aarch64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-macos-x86_64.tar.gz",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-macos-x86_64.tar.gz",
      "name": "ai-memory-macos-x86_64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-macos-x86_64.tar.gz.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-macos-x86_64.tar.gz.sha256",
      "name": "ai-memory-macos-x86_64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-windows-x86_64.zip",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-windows-x86_64.zip",
      "name": "ai-memory-windows-x86_64.zip"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-windows-x86_64.zip.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-windows-x86_64.zip.sha256",
      "name": "ai-memory-windows-x86_64.zip.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-wrapper",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-wrapper",
      "name": "ai-memory-wrapper"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-wrapper.cmd",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-wrapper.cmd",
      "name": "ai-memory-wrapper.cmd"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-wrapper.cmd.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-wrapper.cmd.sha256",
      "name": "ai-memory-wrapper.cmd.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-wrapper.ps1",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-wrapper.ps1",
      "name": "ai-memory-wrapper.ps1"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-wrapper.ps1.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-wrapper.ps1.sha256",
      "name": "ai-memory-wrapper.ps1.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/ai-memory-wrapper.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/ai-memory-wrapper.sha256",
      "name": "ai-memory-wrapper.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/install.ps1",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/install.ps1",
      "name": "install.ps1"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/install.ps1.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/install.ps1.sha256",
      "name": "install.ps1.sha256"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/install.sh",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/install.sh",
      "name": "install.sh"
     },
     {
-     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.4/install.sh.sha256",
+     "browser_download_url": "https://github.com/akitaonrails/ai-memory/releases/download/v3.7.5/install.sh.sha256",
      "name": "install.sh.sha256"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-12T16:35:52Z",
+   "tag_name": "v3.7.5"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-07T21:18:40Z",
@@ -679,6 +686,7 @@
  "repo": "akitaonrails/ai-memory",
  "tag_dates": {},
  "tags": [
+  "v3.7.5",
   "v3.7.4",
   "v3.7.3",
   "v3.7.2",
