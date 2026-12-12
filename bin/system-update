@@ -433,6 +433,14 @@ update_devbox_global() {
         fail "gh is not authenticated (or cannot reach the API); cannot check flake releases"
         return 1
     fi
+    # The repo is the committed source of truth. Push it to the live copy
+    # first: a committed bin/ or devbox.json change that was never forward
+    # synced would otherwise be overwritten by the reverse sync at the end.
+    say "devbox-global: forward-sync the committed repo into the global copy"
+    if ! run devbox global run config-sync -- --sync; then
+        fail "config-sync forward failed"
+        return 1
+    fi
     say "devbox-global: devbox global update"
     # --no-install only updates the lockfile; the install step below builds it,
     # so a package build failure is attributed to that stage and can retry.

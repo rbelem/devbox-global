@@ -57,6 +57,11 @@ case "$*" in
             exit 1
         fi
         ;;
+    "global run config-sync -- --sync")
+        cp "$DEVBOX_GLOBAL_REPO/devbox.json" "$FAKE_GLOBAL/devbox.json"
+        cp "$DEVBOX_GLOBAL_REPO/devbox.lock" "$FAKE_GLOBAL/devbox.lock"
+        cp -a "$DEVBOX_GLOBAL_REPO/devbox.d/." "$FAKE_GLOBAL/devbox.d/"
+        ;;
     "global run config-sync -- --reverse --sync")
         cp "$FAKE_GLOBAL/devbox.json" "$DEVBOX_GLOBAL_REPO/devbox.json"
         cp "$FAKE_GLOBAL/devbox.lock" "$DEVBOX_GLOBAL_REPO/devbox.lock"
@@ -226,6 +231,14 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 [[ "$(git -C "$WORK/devbox-global" log -1 --format=%s)" == "chore(update): bump pkg" ]] && ok "the commit names the bumped flake" || bad "the commit names the bumped flake"
+grep -q "global run config-sync -- --sync" "$WORK/fake.log" && ok "the committed repo is forward-synced first" || bad "the committed repo is forward-synced first"
+forward_line="$(grep -n 'config-sync -- --sync' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+update_line="$(grep -n 'global update --no-install' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+if [[ -n "$forward_line" && -n "$update_line" && "$forward_line" -lt "$update_line" ]]; then
+    ok "the forward sync runs before the update"
+else
+    bad "the forward sync runs before the update"
+fi
 grep -q "global update --no-install" "$WORK/fake.log" && ok "the lockfile is updated without installing" || bad "the lockfile is updated without installing"
 grep -q "refresh-detection --changed" "$WORK/fake.log" && ok "the contract refresh ran" || bad "the contract refresh ran"
 grep -q "^devbox global install$" "$WORK/fake.log" && ok "the updated pins are built and installed" || bad "the updated pins are built and installed"
