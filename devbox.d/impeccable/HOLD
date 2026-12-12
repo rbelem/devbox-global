@@ -1,0 +1,2 @@
+Hold: package-lock.json must be regenerated for every release (see flake.nix).
+Remove this file after regenerating the lock and the fetchNpmDeps hash.
