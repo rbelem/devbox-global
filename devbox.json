@@ -147,6 +147,7 @@
       ],
       "config-sync":   "\"$(devbox global path)/bin/config-sync\" \"$@\"",
       "first-install": [
+        "devbox global run setup-secrets-service",
         "devbox global run setup-bws",
         "devbox global run setup-git",
         "devbox global run setup-tmux",
@@ -181,7 +182,8 @@
       "setup-tmux":                "\"$(devbox global path)/bin/setup-tmux\" \"$@\"",
       "setup-herdr":               "\"$(devbox global path)/bin/setup-herdr\" \"$@\"",
       "setup-desktop-entries":     "\"$(devbox global path)/bin/setup-desktop-entries\" \"$@\"",
-      "setup-kde-secrets-service": "\"$(devbox global path)/bin/setup-kde-secrets-service\" \"$@\"",
+      "setup-secrets-service":     "\"$(devbox global path)/bin/setup-secrets-service\" \"$@\"",
+      "setup-kde-secrets-service": "\"$(devbox global path)/bin/setup-kde-secrets-service\" \"$@\"", // deprecated: use setup-secrets-service
       "setup-user-services":       "\"$(devbox global path)/bin/setup-user-services\" \"$@\"",
       "secrets-cache":             "\"$(devbox global path)/bin/secrets-cache\" \"$@\"",
       "nix-store-gc":              "nix store gc"
