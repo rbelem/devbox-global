@@ -44,6 +44,7 @@ case "$*" in
         printf '{"locked":true}\n' > "$FAKE_GLOBAL/devbox.lock"
         ;;
     "global run update-flake -- -a")
+        printf '  hold: pkg — test hold\n'
         printf '# bumped\n' >> "$FAKE_GLOBAL/devbox.d/pkg/flake.nix"
         ;;
     "global install")
@@ -225,6 +226,7 @@ d = json.load(open(sys.argv[1]))
 assert d["phase"] == "updated", d
 assert d["changed"] is True, d
 assert len(d["commits"]) == 2, d
+assert "held: pkg" in d["detail"], d
 assert "nix-config:" in d["detail"] and "rebuild complete" in d["detail"], d
 PY
 if (( $? == 0 )); then ok "result says updated with two commits"; else bad "result says updated with two commits"; fi

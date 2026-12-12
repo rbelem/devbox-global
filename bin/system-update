@@ -453,6 +453,12 @@ update_devbox_global() {
         fail "update-flake failed"
         return 1
     fi
+    local held
+    held="$(grep -E '^  hold: ' "$LOG" | sed -E 's/^  hold: ([^ ]+).*/\1/' | sort -u | tr '\n' ' ')"
+    held="${held% }"
+    if [[ -n "$held" ]]; then
+        detail_add "held: $held"
+    fi
     # update-flake rewrites devbox.d/*/flake.nix after the update above already
     # installed its lockfile bumps, so without this the new pins are committed
     # but never built: the next shell reports a stale environment and the
@@ -748,6 +754,7 @@ if (( rc == 0 )); then
             if [[ -n "$summary" ]]; then summary="$summary; rebuild complete"; else summary="rebuild complete"; fi
         fi
         state_write "updated" "$summary"
+        DETAIL="$summary"
     elif [[ -n "$DETAIL" ]]; then
         state_write "noop" "$DETAIL"
     else
