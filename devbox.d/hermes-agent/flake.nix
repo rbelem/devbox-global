@@ -69,6 +69,7 @@
           nativeBuildInputs = [
             pkgs.autoPatchelfHook
             pkgs.binutils
+            pkgs.jq
             pkgs.makeWrapper
             pkgs.squashfsTools
           ];
@@ -155,6 +156,19 @@
             substituteInPlace "$appDir/resources/app-update.yml" \
               --replace-fail "https://hermes-assets.nousresearch.com/releases/linux/stable/" \
               "http://127.0.0.1:9/"
+
+            # pm.nix_admission.nix_package() reads this stamp to decide the
+            # runtime is a Nix install and admits the bundled venv
+            # (_sync_nix) instead of rebuilding it from the read-only
+            # source: the old "desktop-app" stamp made 'pm install' copy
+            # 0444 store files and fail on EACCES, and 'hermes update' falls
+            # back to its generic refusal. jq keeps the rest of the stamp
+            # (commit, versions, runtime) intact.
+            stamp=$appDir/resources/agent-payload/hermes-agent/install-stamp.json
+            jq --arg site "$appDir/resources/agent-payload/venv/lib/python3.14/site-packages" \
+              '.distribution = "nix" | .pythonPath = [ $site ]' \
+              "$stamp" > "$stamp.tmp"
+            mv "$stamp.tmp" "$stamp"
 
             # Electron answers --version with the Chromium/Electron version,
             # not the app's, so report the packaged one.
