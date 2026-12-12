@@ -85,7 +85,7 @@
     "path:devbox.d/herdr":                {},
     "path:devbox.d/herdr-core":           {},
     "path:devbox.d/herdr-app":            {},
-    //"path:devbox.d/hermes-agent":         {},
+    "path:devbox.d/hermes-agent":         {},
     "path:devbox.d/hermes-agent#desktop": {},
     //"path:devbox.d/hermes-canary":        {},
     //"path:devbox.d/hermes-canary#desktop": {},
