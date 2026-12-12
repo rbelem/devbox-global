@@ -40,6 +40,7 @@ run "user services" bash tests/user-services.sh
 run "process-compose hc" bash tests/process-compose-hc.sh
 run "setup-devbox-bashrc" bash tests/setup-devbox-bashrc.sh
 run "setup-devbox-scrub" bash tests/setup-devbox-scrub.sh
+run "setup-secrets-service" bash tests/setup-secrets-service.sh
 run "flake conventions" bash tests/flake-conventions.sh
 run "doc links" bash tests/docs-links.sh
 run "repo stats" bash tests/repo-stats.sh
