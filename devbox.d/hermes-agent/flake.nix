@@ -266,7 +266,56 @@
           };
         };
 
-        default = desktop;
+        # The AppImage already carries a complete, self-contained agent
+        # runtime, so the CLI is a re-exposure of the payload's own wrappers
+        # rather than a second package: no source build and no extra download.
+        # The payload sits in the desktop output (read-only), and the wrappers
+        # resolve their install root by walking their own symlink chain, so
+        # they keep working when launched straight out of that path.
+        hermes =
+          pkgs.runCommand "hermes-${version}"
+            {
+              nativeBuildInputs = [ pkgs.makeWrapper ];
+              meta = {
+                description = "CLI for Hermes Agent, from the desktop bundle's agent payload";
+                homepage = "https://github.com/NousResearch/hermes-agent";
+                license = pkgs.lib.licenses.mit;
+                mainProgram = "hermes";
+                platforms = supportedSystems;
+                sourceProvenance = [ pkgs.lib.sourceTypes.binaryNativeCode ];
+              };
+            }
+            ''
+              # Measured, so nothing here has to guess at store writes: the payload
+              # wrappers unset PYTHONPATH/PYTHONHOME themselves and skip the
+              # venv-sync relaunch (prepare_launch bails out when the install root
+              # carries no .git/pyproject.toml), and every writable path they use
+              # hangs off HERMES_HOME, whose default 'hermes config path' resolves
+              # to $HOME/.hermes/config.yaml:
+              #   hermes update                  -> exit 2, "runs from inside the
+              #     desktop app bundle", receipt only under
+              #     $HERMES_HOME/logs/update_receipts
+              #   hermes pm install --tools-only -> exit 0, downloads into
+              #     $HERMES_HOME/{installs,tools,cache}
+              #   hermes pm install              -> syncs in $HERMES_HOME/cache;
+              #     exit 1 with "retry, or run hermes pm doctor" when the
+              #     baked read-only uv cache lock defeats it
+              # A strace of --version, --help, update and pm status shows no
+              # write-mode open, mkdir, rename or unlink under /nix/store, and
+              # 'touch .../agent-payload/venv/.probe' answers "Read-only file
+              # system". Bytecode is pinned to $PYTHONPYCACHEPREFIX (default
+              # ~/.cache/hermes-pycache) by the payload wrapper for the same
+              # reason.
+              mkdir -p $out/bin
+              for f in hermes hermes-agent hermes-acp; do
+                makeWrapper ${desktop}/lib/hermes-desktop/resources/agent-payload/bin/$f $out/bin/$f \
+                  --unset PYTHONPATH \
+                  --unset PYTHONHOME \
+                  --unset VIRTUAL_ENV
+              done
+            '';
+
+        default = hermes;
       });
 
       apps = forAllSystems (pkgs: {
