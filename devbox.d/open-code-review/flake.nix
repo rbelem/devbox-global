@@ -22,15 +22,15 @@
         aarch64-darwin = "darwin-arm64";
       };
 
-      version = "1.14.11";
+      version = "1.14.12";
 
       # Hashes via API asset digests / nix store prefetch-file — never build-capture
       # for this repo (its CDN serves stale release bytes; see skill pitfall 12).
       perArchSha256 = {
-        x86_64-linux = "sha256-+flNJkojirdrgDQ5PPtkncq19c8fCpsqdfvi5B/VwA8=";
-        aarch64-linux = "sha256-HsKinSlcALQgBFJTqArVB+XwKeoGU25ngrH/6htCqGY=";
-        x86_64-darwin = "sha256-+ovBxJj/jbVgN/aqw9i3CVm165gpzxAuuC8ziroilFo=";
-        aarch64-darwin = "sha256-RrHt6GVX7skwlodlqH6myCyd6GwKhlmCOEXS+f2tQNo=";
+        x86_64-linux = "sha256-Iz9DbZDyLl444Bpdxi9hUW80KFqIfeaWJT69/zR1cx8=";
+        aarch64-linux = "sha256-koWfGbGPF4IGL13X8/mWmhk8bLi555/6wW46HJhwB9w=";
+        x86_64-darwin = "sha256-l6NSO4ftx3tAYMZb7EA+TFcRXmMqe0odl32x+k1f5Bw=";
+        aarch64-darwin = "sha256-vs3Ht6xN6SsWg2xfvwHLkA41z7QmLed2VDeaLFFIgDM=";
       };
     in
     {
