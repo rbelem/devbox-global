@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     ezdwg-src = {
-      url = "github:monozukuri-ai/ezdwg/v0.23.0";
+      url = "github:monozukuri-ai/ezdwg/v0.24.0";
       flake = false;
     };
     steelpy-src = {
@@ -40,14 +40,14 @@
             # Not in nixpkgs; upstream ships no flake.
             ezdwg = pfinal.buildPythonPackage rec {
               pname = "ezdwg";
-              version = "0.23.0";
+              version = "0.24.0";
               pyproject = true;
 
               src = ezdwg-src;
 
               cargoDeps = final.rustPlatform.fetchCargoVendor {
                 inherit pname version src;
-                hash = "sha256-va5gPIXWV0fhd3BCj4to1UWU4+SSmOGGt8oUHCVmm8s=";
+                hash = "sha256-R3NP3I9KU3s1bCqHkITciHhdjKH0dJX9L4A7oRu2AMk=";
               };
 
               nativeBuildInputs = [

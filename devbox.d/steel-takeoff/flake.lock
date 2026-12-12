@@ -3,16 +3,16 @@
     "ezdwg-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796683151,
-        "narHash": "sha256-my98CAvKJFmw+CkjYVKzDCNxESNSQ8gipuD04oGara4=",
+        "lastModified": 1797048698,
+        "narHash": "sha256-SjBnK6mXJtkRsQLHnewoWACPqfUwD90FvIgkxvPsfbs=",
         "owner": "monozukuri-ai",
         "repo": "ezdwg",
-        "rev": "a5ab854e0570066cfe10d5b3b88d899e6ec7b863",
+        "rev": "43b0db84ec1b41f735f4b04ef884b05853c719df",
         "type": "github"
       },
       "original": {
         "owner": "monozukuri-ai",
-        "ref": "v0.23.0",
+        "ref": "v0.24.0",
         "repo": "ezdwg",
         "type": "github"
       }
