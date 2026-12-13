@@ -7,7 +7,7 @@
 # dependency set and no bundled libraries, so it is extracted directly.
 #
 # The upstream URL embeds the file's sha256 as a path segment (the
-# 42008435… hex below IS the sha256 of the file, also recorded as the SRI
+# 137abe3e… hex below IS the sha256 of the file, also recorded as the SRI
 # srcHash). The dev channel publishes no versioned URLs, so a bump means
 # re-prefetching the …/dev/linux-x64.deb URL and pasting the new hash and
 # version. An arm64 DEB is published too (same URL pattern with
@@ -23,13 +23,13 @@
       supportedSystems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      # The deb control Version is 0.0.0~dev.600; keep this literal so
+      # The deb control Version is 0.0.0~dev.605; keep this literal so
       # bin/update-flake can parse it.
-      version = "0.0.0-dev-600";
+      version = "0.0.0-dev-605";
 
       # Literal SRI hash, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset it.
-      srcHash = "sha256-QgCENVzhkPumjEf2X3ZjZSgYAac6I+XE4hbhSWTodS0=";
+      srcHash = "sha256-E3q+PsD7Rsbq8d68Quqn2FtiBdEbTQL/4KO0CKoi1+8=";
     in
     {
       packages = forAllSystems (
@@ -43,7 +43,7 @@
             inherit version;
 
             src = pkgs.fetchurl {
-              url = "https://anoma.ly/release/opencode/files/420084355ce190fba68c47f65f766365281801a73a23e5c4e216e14964e8752d/OpenCode-Rune-${version}-linux-x64.deb";
+              url = "https://anoma.ly/release/opencode/files/137abe3ec0fb46c6eaf1debc42eaa7d85b6205d11b4d02ffe0a3b408aa22d7ef/OpenCode-Rune-${version}-linux-x64.deb";
               hash = srcHash;
             };
 
