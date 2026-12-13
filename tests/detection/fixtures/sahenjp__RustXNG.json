@@ -1,7 +1,126 @@
 {
  "default_branch": "main",
- "releases": [],
+ "releases": [
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/LICENSE",
+     "name": "LICENSE"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/NOTICE",
+     "name": "NOTICE"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/release-manifest.json",
+     "name": "release-manifest.json"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-aarch64-apple-darwin",
+     "name": "rustxng-v0.40.1-aarch64-apple-darwin"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-aarch64-apple-darwin.sha256",
+     "name": "rustxng-v0.40.1-aarch64-apple-darwin.sha256"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-aarch64-unknown-linux-gnu",
+     "name": "rustxng-v0.40.1-aarch64-unknown-linux-gnu"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-aarch64-unknown-linux-gnu.sha256",
+     "name": "rustxng-v0.40.1-aarch64-unknown-linux-gnu.sha256"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-apple-darwin",
+     "name": "rustxng-v0.40.1-x86_64-apple-darwin"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-apple-darwin.sha256",
+     "name": "rustxng-v0.40.1-x86_64-apple-darwin.sha256"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-pc-windows-msvc.exe",
+     "name": "rustxng-v0.40.1-x86_64-pc-windows-msvc.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-pc-windows-msvc.exe.sha256",
+     "name": "rustxng-v0.40.1-x86_64-pc-windows-msvc.exe.sha256"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-unknown-linux-gnu",
+     "name": "rustxng-v0.40.1-x86_64-unknown-linux-gnu"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-unknown-linux-gnu.sha256",
+     "name": "rustxng-v0.40.1-x86_64-unknown-linux-gnu.sha256"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-unknown-linux-musl",
+     "name": "rustxng-v0.40.1-x86_64-unknown-linux-musl"
+    },
+    {
+     "browser_download_url": "https://github.com/sahenjp/RustXNG/releases/download/v0.40.1/rustxng-v0.40.1-x86_64-unknown-linux-musl.sha256",
+     "name": "rustxng-v0.40.1-x86_64-unknown-linux-musl.sha256"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-13T11:48:16Z",
+   "tag_name": "v0.40.1"
+  }
+ ],
  "repo": "sahenjp/RustXNG",
  "tag_dates": {},
- "tags": []
+ "tags": [
+  "v0.40.1",
+  "v0.40.0",
+  "v0.32.0",
+  "v0.31.2",
+  "v0.31.1",
+  "v0.31.0",
+  "v0.30.0",
+  "v0.29.0",
+  "v0.28.0",
+  "v0.27.1",
+  "v0.27.0",
+  "v0.26.0",
+  "v0.25.0",
+  "v0.24.0",
+  "v0.23.1",
+  "v0.23.0",
+  "v0.22.0",
+  "v0.21.1",
+  "v0.21.0",
+  "v0.20.2",
+  "v0.20.1",
+  "v0.20.0",
+  "v0.19.0",
+  "v0.18.2",
+  "v0.18.1",
+  "v0.18.0",
+  "v0.17.1",
+  "v0.17.0",
+  "v0.16.0",
+  "v0.15.1",
+  "v0.15.0",
+  "v0.14.0",
+  "v0.13.1",
+  "v0.13.0",
+  "v0.12.0",
+  "v0.11.0",
+  "v0.10.0",
+  "v0.9.0",
+  "v0.8.0",
+  "v0.7.0",
+  "v0.6.1",
+  "v0.6.0",
+  "v0.5.1",
+  "v0.5.0",
+  "v0.4.1",
+  "v0.4.0",
+  "v0.3.0",
+  "v0.2.0",
+  "v0.1.0"
+ ]
 }

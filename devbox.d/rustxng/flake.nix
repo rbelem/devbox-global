@@ -16,10 +16,10 @@
       systems = [ "x86_64-linux" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (s: f nixpkgs.legacyPackages.${s});
 
-      version = "0.32.0";
+      version = "0.40.1";
       # Upstream publishes a .sha256 sidecar next to every release asset; this
       # is that sidecar for the musl asset, converted with `nix hash to-sri`.
-      srcHash = "sha256-zwXVrMGCy3AsxEeteOZeEEAUwF+9wRoAxh2XXU+2MO8=";
+      srcHash = "sha256-ueK1ecp2h1jnEdwx4ShhkQ9peuA7+RaCOrolf2LckbQ=";
     in
     {
       packages = forAllSystems (pkgs: rec {
