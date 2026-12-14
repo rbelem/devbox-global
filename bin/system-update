@@ -417,6 +417,16 @@ commit_repo() {
     return 1
 }
 
+# A failed install leaves the live copy with the uncommitted flake bumps from
+# update-flake; the repo is still the last good state. Push it back so the
+# next run (and the user's next shell) starts from what git has.
+restore_devbox_global() {
+    say "devbox-global: restoring the live copy to the committed repo"
+    if ! run devbox global run config-sync -- --sync --delete; then
+        say "devbox-global: live copy restore failed"
+    fi
+}
+
 update_devbox_global() {
     local repo="$1"
     if [[ ! -d "$repo/.git" ]]; then
@@ -473,10 +483,12 @@ update_devbox_global() {
             break
         fi
         if (( attempt >= 3 )); then
+            restore_devbox_global
             fail "devbox global install failed after $attempt attempts"
             return 1
         fi
         if ! tail -n 80 "$LOG" | grep -qiE 'unrecoverable HTTP protocol violation|Stream error in the HTTP/2|Temporary failure|Could not resolve|Connection reset|timed out'; then
+            restore_devbox_global
             fail "devbox global install failed"
             return 1
         fi

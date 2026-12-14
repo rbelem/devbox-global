@@ -330,6 +330,7 @@ make_repos
 FAKE_DEVBOX_FAIL=install run_update --force --json >"$WORK/out-install.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "devbox global install failed" in d["detail"], d' "$WORK/out-install.json" && ok "a failed install is named in the detail" || bad "a failed install is named in the detail"
 [[ "$(commit_count "$WORK/devbox-global")" == 1 ]] && ok "a failed install commits nothing" || bad "a failed install commits nothing"
+grep -q '# bumped' "$WORK/global/devbox.d/pkg/flake.nix" && bad "a failed install restores the live copy" || ok "a failed install restores the live copy"
 log="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["log"])' "$WORK/out-install.json")"
 grep -qE 'gh[opsu]_[A-Za-z0-9]{20,}' "$log" && bad "the run log redacts the token" || ok "the run log redacts the token"
 grep -q '<redacted>' "$log" && ok "the redaction is recorded" || bad "the redaction is recorded"
