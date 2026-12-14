@@ -13,8 +13,8 @@ BOLD=$'\033[1m'
 NC=$'\033[0m'
 
 # ── Paths ──
-REPO_DIR="$(ghq root)/github.com/rbelem/devbox-global"
-GLOBAL_DIR="$(devbox global path)"
+REPO_DIR="${CONFIG_SYNC_REPO_DIR:-$(ghq root)/github.com/rbelem/devbox-global}"
+GLOBAL_DIR="${CONFIG_SYNC_GLOBAL_DIR:-$(devbox global path)}"
 ITEMS=("devbox.json" "devbox.d" "bin" "process-compose.yml" "AGENTS.md")
 
 # ── Help ──
@@ -35,6 +35,7 @@ Options:
   -s, --sync        Apply changes (default is dry-run)
   -d, --diff         Show unified diff before syncing
   -r, --reverse      Reverse direction (global → repo)
+  -x, --delete       Mirror the source: delete destination files it lacks
   -i, --interactive  Confirm each file before syncing
   -h, --help         Show this help
 EOF
@@ -45,6 +46,7 @@ EOF
 DRY_RUN=true       # dry-run by default (opt in with --sync)
 SHOW_DIFF=false
 REVERSE=false
+DELETE=false
 INTERACTIVE=false
 
 while [[ $# -gt 0 ]]; do
@@ -52,6 +54,7 @@ while [[ $# -gt 0 ]]; do
         -s|--sync) DRY_RUN=false; shift ;;
         -d|--diff) SHOW_DIFF=true; shift ;;
         -r|--reverse) REVERSE=true; shift ;;
+        -x|--delete) DELETE=true; shift ;;
         -i|--interactive) INTERACTIVE=true; shift ;;
         -h|--help) usage ;;
         *) echo "${RED}Unknown option:${NC} $1"; usage ;;
@@ -173,6 +176,7 @@ for item in "${ITEMS[@]}"; do
     fi
 
     rsync_args=(-ai)
+    $DELETE && rsync_args+=(--delete)
     $DRY_RUN && rsync_args+=(-n)
 
     if rsync "${rsync_args[@]}" "$src" "$DST_DIR/"; then
