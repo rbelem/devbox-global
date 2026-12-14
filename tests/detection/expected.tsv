@@ -46,8 +46,13 @@ kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
 open-code-review	alibaba/open-code-review	asset	v	1	1.14.12	1.14.12	✓
+opencode	anomalyco/opencode	source	v	2	2.0.27	2.5.1	↓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
-opencode-rune	unknown	none	v	0	0.0.0-dev-605	unknown	??
+# opencode-native's download URL carries the literal tag
+# cli-rs-v0.1.0-preview.6 before ${version} in the filename, so the
+# detector derives that whole tag as the prefix and no candidate version
+# follows it: latest "unknown", status "??".
+opencode-native	anomalyco/opencode	asset	cli-rs-v0.1.0-preview.6	0	0.1.0-preview.6	unknown	??
 pdf-inspector	firecrawl/pdf-inspector	source	v	1	1.27.0	1.27.0	✓
 playwright-cli	microsoft/playwright-cli	source	v	0	0.1.26	0.1.26	✓
 rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓

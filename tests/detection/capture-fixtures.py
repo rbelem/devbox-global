@@ -24,12 +24,11 @@ FIXTURES = os.path.join(HERE, "fixtures")
 # look-alikes are captured on purpose: the test must fail loudly when the
 # script picks one of them instead of the real package source.
 #
-# devbox.d/opencode is not here: the package is disabled in devbox.json, so
-# the detection table does not cover it.
 REPOS = [
     "akitaonrails/ai-memory",
     "alibaba/open-code-review",
     "anomalyco/hex",
+    "anomalyco/opencode",
     "oven-sh/bun",
     "akinomyoga/ble.sh",
     "Andyyyy64/whichllm",
