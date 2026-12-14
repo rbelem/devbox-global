@@ -23,6 +23,9 @@ bad() { printf 'FAIL %s\n' "$1" >&2; failures=$((failures + 1)); }
 
 export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid
 export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid
+# A caller such as a pre-commit hook may point git at an outer repository;
+# the throwaway repos below must use their own git environment.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 
 make_fakes() {
     mkdir -p "$WORK/fakebin"
@@ -171,6 +174,8 @@ touch "$WORK/checks-ran"
 SH
     chmod +x "$WORK/devbox-global/tests/run-checks.sh"
     git -C "$WORK/devbox-global" init -q -b main
+    git -C "$WORK/devbox-global" config user.name test
+    git -C "$WORK/devbox-global" config user.email test@example.invalid
     git -C "$WORK/devbox-global" add .
     git -C "$WORK/devbox-global" commit -q -m initial
     # The pipeline already ran the suite; its own commit must not run it again.
@@ -181,6 +186,8 @@ SH
     printf '{ outputs = { }; }\n' > "$WORK/nix-config/flake.nix"
     printf '{"nodes":{}}\n' > "$WORK/nix-config/flake.lock"
     git -C "$WORK/nix-config" init -q -b main
+    git -C "$WORK/nix-config" config user.name test
+    git -C "$WORK/nix-config" config user.email test@example.invalid
     git -C "$WORK/nix-config" add .
     git -C "$WORK/nix-config" commit -q -m initial
 
@@ -404,6 +411,14 @@ FAKE_SUDO_FAIL=rebuild run_update --force --json >"$WORK/out-sudo.json" 2>/dev/n
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="needs-sudo", d' "$WORK/out-sudo.json" && ok "rebuild needing a password reports needs-sudo" || bad "rebuild needing a password reports needs-sudo"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "the flake commit survives a rebuild that needs sudo" || bad "the flake commit survives a rebuild that needs sudo"
 grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "generations are not pruned when the rebuild fails" || ok "generations are not pruned when the rebuild fails"
+
+# -- a bogus inherited git identity never reaches a commit ----------------
+make_repos
+GIT_AUTHOR_NAME=--global GIT_AUTHOR_EMAIL='<--global>' GIT_COMMITTER_NAME=--global GIT_COMMITTER_EMAIL='<--global>' run_update --force --json >"$WORK/out-bogus-identity.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated", d' "$WORK/out-bogus-identity.json" && ok "a run with a bogus inherited identity still updates" || bad "a run with a bogus inherited identity still updates"
+identity="$(git -C "$WORK/devbox-global" log -1 --format='%an %ae %cn %ce')"
+[[ "$identity" != "--global <--global> --global <--global>" ]] && ok "the commit does not carry the bogus inherited identity" || bad "the commit does not carry the bogus inherited identity"
+[[ "$identity" == "test test@example.invalid test test@example.invalid" ]] && ok "the commit uses the repo-configured test identity" || bad "the commit uses the repo-configured test identity"
 
 if (( failures > 0 )); then
     printf '%d system-update test(s) failed\n' "$failures" >&2

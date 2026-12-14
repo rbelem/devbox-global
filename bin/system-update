@@ -403,10 +403,21 @@ commit_repo() {
     if [[ -z "$(git -C "$repo" diff --cached --name-only 2>/dev/null)" ]]; then
         return 1
     fi
-    local -a commit_args=(-C "$repo" commit)
+    # Do not trust inherited GIT_AUTHOR_*/GIT_COMMITTER_* env: a bogus
+    # --global identity there created 41 broken commits on 2026-12-09..12.
+    # Force the identity from this repo's git config instead.
+    local identity_name identity_email
+    identity_name="$(git -C "$repo" config user.name 2>/dev/null || true)"
+    identity_email="$(git -C "$repo" config user.email 2>/dev/null || true)"
+    if [[ -z "$identity_name" || -z "$identity_email" ]]; then
+        fail "$(basename "$repo"): no git user.name/user.email configured; refusing to commit"
+        git -C "$repo" reset -q -- "$@" 2>/dev/null || true
+        return 1
+    fi
+    local -a commit_args=(-C "$repo" -c "user.name=$identity_name" -c "user.email=$identity_email" commit)
     $verify || commit_args+=(--no-verify)
     commit_args+=(-m "$message")
-    if run git "${commit_args[@]}"; then
+    if run env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git "${commit_args[@]}"; then
         local sha
         sha="$(git -C "$repo" rev-parse --short HEAD)"
         COMMITS+=("$(basename "$repo"):$sha")
@@ -604,7 +615,14 @@ update_nix_config() {
     if ! run_in "$repo" nixos-rebuild build --flake ".#$NIX_HOST"; then
         if [[ -n "$flake_commit" ]]; then
             say "nix-config: the build failed; reverting the flake.lock commit"
-            if run git -C "$repo" revert --no-edit "$flake_commit"; then
+            # Same bogus-inherited-identity guard as commit_repo: strip the
+            # GIT_AUTHOR_*/GIT_COMMITTER_* env and force this repo's config.
+            local revert_name revert_email
+            revert_name="$(git -C "$repo" config user.name 2>/dev/null || true)"
+            revert_email="$(git -C "$repo" config user.email 2>/dev/null || true)"
+            if [[ -z "$revert_name" || -z "$revert_email" ]]; then
+                fail "nix-config: no git user.name/user.email configured for $repo; refusing to revert"
+            elif run env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$repo" -c "user.name=$revert_name" -c "user.email=$revert_email" revert --no-edit "$flake_commit"; then
                 COMMITS+=("$(basename "$repo"):$(git -C "$repo" rev-parse --short HEAD)")
                 CHANGED=true
                 say "nix-config: reverted $(git -C "$repo" rev-parse --short HEAD)"
