@@ -23,7 +23,7 @@
 
       systemToHash = {
         "x86_64-linux" = "sha256-wj/k5LzFncN3VIKmI8c8eYTGKy+N0P/ewKkua+v/ZgU=";
-        "aarch64-linux" = "sha256-AAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        "aarch64-linux" = "sha256-8kn5/g7UAY7KUYA7ENWal9r5GHwYyG1rfTlbOffa3AY=";
       };
     in
     {
