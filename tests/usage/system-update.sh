@@ -33,6 +33,9 @@ printf 'devbox %s\n' "$*" >> "$FAKE_LOG"
 case "$*" in
     "global path") printf '%s\n' "$FAKE_GLOBAL" ;;
     "global update --no-install")
+        if [[ "${FAKE_NO_CHANGES:-}" == "1" ]]; then
+            exit 0
+        fi
         if [[ "${FAKE_TOUCH_REPO:-}" == "1" ]]; then
             printf 'user edit\n' >> "$DEVBOX_GLOBAL_REPO/AGENTS.md"
         fi
@@ -45,6 +48,7 @@ case "$*" in
         ;;
     "global run update-flake -- -a")
         printf '  hold: pkg — test hold\n'
+        [[ "${FAKE_NO_CHANGES:-}" == "1" ]] && exit 0
         printf '# bumped\n' >> "$FAKE_GLOBAL/devbox.d/pkg/flake.nix"
         ;;
     "global install")
@@ -58,7 +62,7 @@ case "$*" in
             exit 1
         fi
         ;;
-    "global run config-sync -- --sync")
+    "global run config-sync -- --sync --delete")
         cp "$DEVBOX_GLOBAL_REPO/devbox.json" "$FAKE_GLOBAL/devbox.json"
         cp "$DEVBOX_GLOBAL_REPO/devbox.lock" "$FAKE_GLOBAL/devbox.lock"
         cp -a "$DEVBOX_GLOBAL_REPO/devbox.d/." "$FAKE_GLOBAL/devbox.d/"
@@ -67,7 +71,7 @@ case "$*" in
         cp "$FAKE_GLOBAL/devbox.json" "$DEVBOX_GLOBAL_REPO/devbox.json"
         cp "$FAKE_GLOBAL/devbox.lock" "$DEVBOX_GLOBAL_REPO/devbox.lock"
         cp -a "$FAKE_GLOBAL/devbox.d/." "$DEVBOX_GLOBAL_REPO/devbox.d/"
-        printf '#!/bin/sh\n' > "$DEVBOX_GLOBAL_REPO/bin/new-tool"
+        [[ "${FAKE_NO_CHANGES:-}" == "1" ]] || printf '#!/bin/sh\n' > "$DEVBOX_GLOBAL_REPO/bin/new-tool"
         ;;
     *) printf 'fake devbox: unexpected args: %s\n' "$*" >&2; exit 2 ;;
 esac
@@ -233,7 +237,7 @@ if (( $? == 0 )); then ok "result says updated with two commits"; else bad "resu
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 [[ "$(git -C "$WORK/devbox-global" log -1 --format=%s)" == "chore(update): bump pkg" ]] && ok "the commit names the bumped flake" || bad "the commit names the bumped flake"
-grep -q "global run config-sync -- --sync" "$WORK/fake.log" && ok "the committed repo is forward-synced first" || bad "the committed repo is forward-synced first"
+grep -q "global run config-sync -- --sync --delete" "$WORK/fake.log" && ok "the committed repo is forward-synced first" || bad "the committed repo is forward-synced first"
 forward_line="$(grep -n 'config-sync -- --sync' "$WORK/fake.log" | head -1 | cut -d: -f1)"
 update_line="$(grep -n 'global update --no-install' "$WORK/fake.log" | head -1 | cut -d: -f1)"
 if [[ -n "$forward_line" && -n "$update_line" && "$forward_line" -lt "$update_line" ]]; then
@@ -368,6 +372,14 @@ make_repos
 run_update --force --dry-run --json >"$WORK/out-dry.json" 2>/dev/null || true
 [[ "$(commit_count "$WORK/devbox-global")" == 1 && "$(commit_count "$WORK/nix-config")" == 1 ]] && ok "dry run leaves both repos alone" || bad "dry run leaves both repos alone"
 grep -q "sudo nixos-rebuild" "$WORK/fake.log" && bad "dry run does not run sudo" || ok "dry run does not run sudo"
+
+# -- a dirty noop waits for the success window, not an hour ----------------
+make_repos
+printf '# local\n' >> "$WORK/nix-config/flake.nix"
+FAKE_NO_CHANGES=1 run_update --json >"$WORK/out-noop.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="noop" and "nix-config dirty" in d["detail"], d' "$WORK/out-noop.json" && ok "a dirty nix-config noops" || { cat "$WORK/out-noop.json" >&2; git -C "$WORK/devbox-global" show --stat --oneline HEAD >&2; bad "a dirty nix-config noops"; }
+SYSTEM_UPDATE_COOLDOWN_OVERRIDE=3600 FAKE_NO_CHANGES=1 run_update --json >"$WORK/out-noop2.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred" and "cooldown" in d["detail"], d' "$WORK/out-noop2.json" && ok "a noop waits for the success window" || bad "a noop waits for the success window"
 
 # -- a failed pre-build reverts the flake.lock commit ---------------------
 make_repos

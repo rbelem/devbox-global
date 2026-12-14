@@ -347,7 +347,9 @@ else:
     elif phase == "updated":
         window = success
     elif phase == "noop":
-        window = failure if "dirty" in detail else success
+        # A noop did nothing; a dirty repo does not become less dirty in an
+        # hour. Use the success window instead of retrying the suite hourly.
+        window = success
     else:
         window = 0
     left = window - (now - int(last.get("finished_epoch", 0)))
@@ -437,7 +439,7 @@ update_devbox_global() {
     # first: a committed bin/ or devbox.json change that was never forward
     # synced would otherwise be overwritten by the reverse sync at the end.
     say "devbox-global: forward-sync the committed repo into the global copy"
-    if ! run devbox global run config-sync -- --sync; then
+    if ! run devbox global run config-sync -- --sync --delete; then
         fail "config-sync forward failed"
         return 1
     fi
