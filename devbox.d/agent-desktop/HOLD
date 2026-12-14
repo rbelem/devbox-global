@@ -1,0 +1,1 @@
+Hold: update-flake resolves only the host hash from the build; the other architecture stays fake. Set all per-arch hashes from the release asset digests and remove this file.

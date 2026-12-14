@@ -60,12 +60,12 @@ fetch_calls = (
     "fetchTarball",
     "fetchsvn",
 )
-placeholder = "sha256-" + "A" * 43 + "="
+fake_prefix = "sha256-AAAA"
 
 for path in sorted(glob.glob("devbox.d/*/flake.nix")):
     source = open(path, encoding="utf-8").read()
-    if placeholder in source:
-        fail(f"{path}: placeholder hash {placeholder}")
+    if fake_prefix in source:
+        fail(f"{path}: update-flake fake hash prefix {fake_prefix}")
     for call in fetch_calls:
         for match in re.finditer(r"\b" + call + r"\s*\{", source):
             depth = 1
