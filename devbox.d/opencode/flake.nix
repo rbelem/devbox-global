@@ -71,11 +71,24 @@
               runHook postInstall
             '';
 
+            doInstallCheck = true;
+            installCheckPhase = ''
+              runHook preInstallCheck
+              export HOME="$TMPDIR"
+              $out/bin/opencode --version | grep -q "${version}"
+              runHook postInstallCheck
+            '';
+
             meta = with pkgs.lib; {
               description = "OpenCode v2 - AI coding agent TUI (prebuilt deb CLI)";
               homepage = "https://opencode.ai/v2/docs";
               license = licenses.mit;
               mainProgram = "opencode";
+              # Lower than the default priority (5), so this deb CLI wins
+              # bin/opencode collisions in nix profile / buildEnv-style
+              # managers, protecting it if a future native tarball
+              # reintroduces bin/opencode.
+              priority = 1;
               platforms = supportedSystems;
             };
           };
