@@ -61,7 +61,6 @@
     "path:devbox.d/opencode":             {},
     "path:devbox.d/opencode-browser":             {},
     "path:devbox.d/opencode-native":      {},
-    //"path:devbox.d/opencode-rune":        {},
     //"path:devbox.d/graphify":             {},
     "path:devbox.d/skills":               {},
     "path:devbox.d/rtk":                  {},

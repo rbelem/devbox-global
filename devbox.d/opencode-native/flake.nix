@@ -5,7 +5,6 @@
 #   - v2.5.1 desktop (.deb/AppImage) and bun CLI tarballs in the latest
 #     overall GitHub release;
 #   - devbox.d/opencode, the source build on our own bun;
-#   - devbox.d/opencode-rune, the Rune DESKTOP client from a .deb.
 #
 # The tarball ships TWO distinct ELF binaries side by side (not a symlink):
 # opencode-native (113 MB stripped PIE, this package at
@@ -112,7 +111,7 @@
           '';
 
           meta = {
-            description = "OpenCode native Rust CLI (prebuilt cli-rs prerelease binary; not the devbox.d/opencode source build or the opencode-rune desktop client)";
+            description = "OpenCode native Rust CLI (prebuilt cli-rs prerelease binary; not the devbox.d/opencode source build)";
             homepage = "https://github.com/anomalyco/opencode";
             sourceProvenance = [ pkgs.lib.sourceTypes.binaryNativeCode ];
             license = pkgs.lib.licenses.mit;

@@ -1918,10 +1918,6 @@
       "last_modified": "2026-12-12T11:44:10Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode-browser?lastModified=1797075850&narHash=sha256-AEV2kzVNZwyaxA1isi9vTAvCi0QaFmvu6AO3STqUPQw%3D"
     },
-    "path:devbox.d/opencode-rune": {
-      "last_modified": "2026-12-13T01:41:17Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode-rune?lastModified=1797126077&narHash=sha256-SP7BNaog9toIxWTKwzbXVQ8UdOw73D0%2FAo4elJdN0So%3D"
-    },
     "path:devbox.d/pdf-inspector": {
       "last_modified": "2026-12-12T11:44:10Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/pdf-inspector?lastModified=1797075850&narHash=sha256-KhNY%2Ff9MiFXdfnb2cbqtnsFzy%2BPv0o2ievFxBThxKDc%3D"

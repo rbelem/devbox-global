@@ -22,7 +22,6 @@ jcode
 oh-my-pi
 omniroute
 open-design
-opencode-rune
 opencommit
 openspec
 pi
