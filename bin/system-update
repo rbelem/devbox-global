@@ -476,8 +476,12 @@ update_devbox_global() {
         fail "update-flake failed"
         return 1
     fi
-    local held
-    held="$(grep -E '^  hold: ' "$LOG" | sed -E 's/^  hold: ([^ ]+).*/\1/' | sort -u | tr '\n' ' ')"
+    local held="" hold_file
+    for hold_file in "$repo"/devbox.d/*/HOLD; do
+        [[ -f "$hold_file" ]] || continue
+        held="${held:+$held }$(basename "$(dirname "$hold_file")")"
+    done
+    held="$(printf '%s\n' "$held" | tr ' ' '\n' | sed '/^$$/d' | sort | tr '\n' ' ')"
     held="${held% }"
     if [[ -n "$held" ]]; then
         detail_add "held: $held"

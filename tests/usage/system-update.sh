@@ -164,6 +164,7 @@ SH
 JSON
     printf '{"locked":false}\n' > "$WORK/devbox-global/devbox.lock"
     printf '{ }\n' > "$WORK/devbox-global/devbox.d/pkg/flake.nix"
+    printf 'Hold: test\n' > "$WORK/devbox-global/devbox.d/pkg/HOLD"
     cat > "$WORK/devbox-global/tests/run-checks.sh" <<SH
 #!/usr/bin/env bash
 if [[ -f "$WORK/fake.log.repair-needed" ]]; then
