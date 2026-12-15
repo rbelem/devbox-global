@@ -10,7 +10,7 @@
       forAllSystems =
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
-      version = "0.3.119";
+      version = "0.3.120";
     in
     {
       packages = forAllSystems (pkgs: rec {
@@ -24,7 +24,7 @@
           # the standard appimage FHS env instead.
           src = pkgs.fetchurl {
             url = "https://github.com/FrigadeHQ/yogurt/releases/download/v${version}/Yogurt-linux-x86_64.AppImage";
-            hash = "sha256-zyozpUFeoTTdk/luanCtoIFiXCn3ejODpyMtPm8I1U8=";
+            hash = "sha256-G+Q7ASXE7opWOsDRgL+Ngo2HB6EzRnXageSMqXUeDFk=";
           };
 
           # The AppImage bundles chromium/electron but not the GTK side; the
