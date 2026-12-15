@@ -1,16 +1,17 @@
-# OpenCode v2 CLI, packaged from the upstream prebuilt desktop DEB.
+# OpenCode dev CLI, packaged from the upstream dev desktop DEB.
 #
 # Why the desktop DEB: upstream publishes no standalone CLI binary for the
-# amd64 line; the desktop DEB bundles the real CLI at
-# opt/OpenCode/resources/opencode-cli, which is extracted here. The full
-# Electron desktop app (opt/OpenCode/ai.opencode + app.asar) is not packaged.
+# amd64 line; the dev desktop DEB bundles the real CLI at
+# usr/share/opencode-dev/opencode-cli, which is extracted here. The full
+# Electron desktop app (opt/OpenCode Dev/ai.opencode.desktop.dev) is not packaged.
 #
-# Bump: update `version` and `srcHash` (from the new release's
-# SHA256SUMS / asset digest, converted to SRI) declared below. The URL
-# embeds v${version} under releases/download/ so bin/update-flake keeps
-# working.
+# Bump: re-fetch https://opencode.ai/update/api/dev/desktop/opencode/,
+# take `.version` and `metadata.targets["linux-x64-deb"]` (url, sha256),
+# convert the hex sha256 to SRI (sha256-<base64 of the raw digest>), and
+# update the literal `version` and `srcHash` declared below. The URL
+# embeds ${version} under files/bin/.
 {
-  description = "OpenCode v2 - AI coding agent TUI (prebuilt deb CLI)";
+  description = "OpenCode dev desktop build - AI coding agent TUI (prebuilt deb CLI)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -20,12 +21,12 @@
       supportedSystems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      # Keep this literal so bin/update-flake can parse it.
-      version = "2.5.1";
+      # Keep this literal so repo detectors can parse it.
+      version = "0.0.0-dev-1461";
 
       # Literal SRI hash, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset it.
-      srcHash = "sha256-nAt7uNolxiin3sQXedJCsPwzCmV3I44p04LrY2Mk0/I=";
+      srcHash = "sha256-5OmUdmyF8rGnpEvVO0ShQ8aZgGXyhrVZbBhC1Dx9nuo=";
     in
     {
       packages = forAllSystems (
@@ -39,7 +40,7 @@
             inherit version;
 
             src = pkgs.fetchurl {
-              url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-linux-amd64.deb";
+              url = "https://opencode.ai/files/bin/${version}/opencode-desktop-linux-amd64.deb";
               hash = srcHash;
             };
 
@@ -56,8 +57,8 @@
               runHook preInstall
 
               ar vx "$src"
-              # The data payload is xz in v2.5.1 (zstd in other lines upstream),
-              # so accept either instead of pinning the compression.
+              # The data payload may be xz or zstd, so accept either
+              # instead of pinning the compression.
               if [ -e data.tar.zst ]; then
                 unzstd -q -f data.tar.zst -o data.tar
               else
@@ -65,8 +66,8 @@
               fi
               tar -xf data.tar
 
-              install -D -m755 opt/OpenCode/resources/opencode-cli $out/bin/opencode
-              install -D -m644 opt/OpenCode/resources/opencode-cli.version $out/share/opencode/opencode-cli.version
+              install -D -m755 usr/share/opencode-dev/opencode-cli $out/bin/opencode
+              install -D -m644 usr/share/opencode-dev/opencode-cli.version $out/share/opencode/opencode-cli.version
 
               runHook postInstall
             '';
@@ -80,7 +81,7 @@
             '';
 
             meta = with pkgs.lib; {
-              description = "OpenCode v2 - AI coding agent TUI (prebuilt deb CLI)";
+              description = "OpenCode dev desktop build - AI coding agent TUI (prebuilt deb CLI)";
               homepage = "https://opencode.ai/v2/docs";
               license = licenses.mit;
               mainProgram = "opencode";

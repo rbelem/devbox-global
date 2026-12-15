@@ -46,7 +46,7 @@ kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
 open-code-review	alibaba/open-code-review	asset	v	1	1.14.12	1.14.12	✓
-opencode	anomalyco/opencode	asset	v	2	2.5.1	2.5.1	✓
+opencode	unknown	none	v	0	0.0.0-dev-1461	unknown	??
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 # opencode-native's download URL carries the literal tag
 # cli-rs-v0.1.0-preview.6 before ${version} in the filename, so the
