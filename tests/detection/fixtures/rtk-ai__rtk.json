@@ -4,301 +4,153 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/checksums.txt",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/checksums.txt",
      "name": "checksums.txt"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-0.49.0-1.aarch64.rpm",
-     "name": "rtk-0.49.0-1.aarch64.rpm"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-1.4.0-1.aarch64.rpm",
+     "name": "rtk-1.4.0-1.aarch64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-0.49.0-1.x86_64.rpm",
-     "name": "rtk-0.49.0-1.x86_64.rpm"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-1.4.0-1.x86_64.rpm",
+     "name": "rtk-1.4.0-1.x86_64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-aarch64-apple-darwin.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-aarch64-apple-darwin.tar.gz",
      "name": "rtk-aarch64-apple-darwin.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-aarch64-unknown-linux-gnu.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-aarch64-unknown-linux-gnu.tar.gz",
      "name": "rtk-aarch64-unknown-linux-gnu.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-aarch64-unknown-linux-musl.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-aarch64-unknown-linux-musl.tar.gz",
      "name": "rtk-aarch64-unknown-linux-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-0.49.0-1.aarch64.rpm",
-     "name": "rtk-oss-0.49.0-1.aarch64.rpm"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-1.4.0-1.aarch64.rpm",
+     "name": "rtk-oss-1.4.0-1.aarch64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-0.49.0-1.x86_64.rpm",
-     "name": "rtk-oss-0.49.0-1.x86_64.rpm"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-1.4.0-1.x86_64.rpm",
+     "name": "rtk-oss-1.4.0-1.x86_64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-aarch64-apple-darwin.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-aarch64-apple-darwin.tar.gz",
      "name": "rtk-oss-aarch64-apple-darwin.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-aarch64-unknown-linux-gnu.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-aarch64-unknown-linux-gnu.tar.gz",
      "name": "rtk-oss-aarch64-unknown-linux-gnu.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-aarch64-unknown-linux-musl.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-aarch64-unknown-linux-musl.tar.gz",
      "name": "rtk-oss-aarch64-unknown-linux-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-x86_64-apple-darwin.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-x86_64-apple-darwin.tar.gz",
      "name": "rtk-oss-x86_64-apple-darwin.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-x86_64-pc-windows-msvc.zip",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-x86_64-pc-windows-msvc.zip",
      "name": "rtk-oss-x86_64-pc-windows-msvc.zip"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss-x86_64-unknown-linux-musl.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-x86_64-unknown-linux-musl.tar.gz",
      "name": "rtk-oss-x86_64-unknown-linux-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss.aarch64.rpm",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss.aarch64.rpm",
      "name": "rtk-oss.aarch64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss.x86_64.rpm",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss.x86_64.rpm",
      "name": "rtk-oss.x86_64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss_0.49.0-1_amd64.deb",
-     "name": "rtk-oss_0.49.0-1_amd64.deb"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss_1.4.0-1_amd64.deb",
+     "name": "rtk-oss_1.4.0-1_amd64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss_0.49.0-1_arm64.deb",
-     "name": "rtk-oss_0.49.0-1_arm64.deb"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss_1.4.0-1_arm64.deb",
+     "name": "rtk-oss_1.4.0-1_arm64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss_amd64.deb",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss_amd64.deb",
      "name": "rtk-oss_amd64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-oss_arm64.deb",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss_arm64.deb",
      "name": "rtk-oss_arm64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-proxy-aarch64-apple-darwin.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-proxy-aarch64-apple-darwin.tar.gz",
      "name": "rtk-proxy-aarch64-apple-darwin.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-proxy-aarch64-unknown-linux-gnu.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-proxy-aarch64-unknown-linux-gnu.tar.gz",
      "name": "rtk-proxy-aarch64-unknown-linux-gnu.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-proxy-aarch64-unknown-linux-musl.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-proxy-aarch64-unknown-linux-musl.tar.gz",
      "name": "rtk-proxy-aarch64-unknown-linux-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-proxy-x86_64-apple-darwin.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-proxy-x86_64-apple-darwin.tar.gz",
      "name": "rtk-proxy-x86_64-apple-darwin.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-proxy-x86_64-pc-windows-msvc.zip",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-proxy-x86_64-pc-windows-msvc.zip",
      "name": "rtk-proxy-x86_64-pc-windows-msvc.zip"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-proxy-x86_64-unknown-linux-musl.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-proxy-x86_64-unknown-linux-musl.tar.gz",
      "name": "rtk-proxy-x86_64-unknown-linux-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-x86_64-apple-darwin.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-apple-darwin.tar.gz",
      "name": "rtk-x86_64-apple-darwin.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-x86_64-pc-windows-msvc.zip",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-windows-msvc.zip",
      "name": "rtk-x86_64-pc-windows-msvc.zip"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-x86_64-unknown-linux-musl.tar.gz",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz",
      "name": "rtk-x86_64-unknown-linux-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk.aarch64.rpm",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk.aarch64.rpm",
      "name": "rtk.aarch64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk.x86_64.rpm",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk.x86_64.rpm",
      "name": "rtk.x86_64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk_0.49.0-1_amd64.deb",
-     "name": "rtk_0.49.0-1_amd64.deb"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk_1.4.0-1_amd64.deb",
+     "name": "rtk_1.4.0-1_amd64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk_0.49.0-1_arm64.deb",
-     "name": "rtk_0.49.0-1_arm64.deb"
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk_1.4.0-1_arm64.deb",
+     "name": "rtk_1.4.0-1_arm64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk_amd64.deb",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk_amd64.deb",
      "name": "rtk_amd64.deb"
     },
     {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk_arm64.deb",
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk_arm64.deb",
      "name": "rtk_arm64.deb"
     }
    ],
    "draft": false,
-   "prerelease": true,
-   "published_at": "2026-12-01T05:09:00Z",
-   "tag_name": "dev-1.3.1-rc.709"
+   "prerelease": false,
+   "published_at": "2026-12-16T08:26:32Z",
+   "tag_name": "v1.4.0"
   },
   {
    "assets": [],
-   "draft": false,
-   "prerelease": true,
-   "published_at": "2026-11-30T15:26:09Z",
-   "tag_name": "dev-1.3.1-rc.708"
-  },
-  {
-   "assets": [
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/checksums.txt",
-     "name": "checksums.txt"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-1.3.0-1.aarch64.rpm",
-     "name": "rtk-1.3.0-1.aarch64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-1.3.0-1.x86_64.rpm",
-     "name": "rtk-1.3.0-1.x86_64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-aarch64-apple-darwin.tar.gz",
-     "name": "rtk-aarch64-apple-darwin.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-aarch64-unknown-linux-gnu.tar.gz",
-     "name": "rtk-aarch64-unknown-linux-gnu.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-aarch64-unknown-linux-musl.tar.gz",
-     "name": "rtk-aarch64-unknown-linux-musl.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-1.3.0-1.aarch64.rpm",
-     "name": "rtk-oss-1.3.0-1.aarch64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-1.3.0-1.x86_64.rpm",
-     "name": "rtk-oss-1.3.0-1.x86_64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-aarch64-apple-darwin.tar.gz",
-     "name": "rtk-oss-aarch64-apple-darwin.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-aarch64-unknown-linux-gnu.tar.gz",
-     "name": "rtk-oss-aarch64-unknown-linux-gnu.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-aarch64-unknown-linux-musl.tar.gz",
-     "name": "rtk-oss-aarch64-unknown-linux-musl.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-x86_64-apple-darwin.tar.gz",
-     "name": "rtk-oss-x86_64-apple-darwin.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-x86_64-pc-windows-msvc.zip",
-     "name": "rtk-oss-x86_64-pc-windows-msvc.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-x86_64-unknown-linux-musl.tar.gz",
-     "name": "rtk-oss-x86_64-unknown-linux-musl.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss.aarch64.rpm",
-     "name": "rtk-oss.aarch64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss.x86_64.rpm",
-     "name": "rtk-oss.x86_64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss_1.3.0-1_amd64.deb",
-     "name": "rtk-oss_1.3.0-1_amd64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss_1.3.0-1_arm64.deb",
-     "name": "rtk-oss_1.3.0-1_arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss_amd64.deb",
-     "name": "rtk-oss_amd64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss_arm64.deb",
-     "name": "rtk-oss_arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-proxy-aarch64-apple-darwin.tar.gz",
-     "name": "rtk-proxy-aarch64-apple-darwin.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-proxy-aarch64-unknown-linux-gnu.tar.gz",
-     "name": "rtk-proxy-aarch64-unknown-linux-gnu.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-proxy-aarch64-unknown-linux-musl.tar.gz",
-     "name": "rtk-proxy-aarch64-unknown-linux-musl.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-proxy-x86_64-apple-darwin.tar.gz",
-     "name": "rtk-proxy-x86_64-apple-darwin.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-proxy-x86_64-pc-windows-msvc.zip",
-     "name": "rtk-proxy-x86_64-pc-windows-msvc.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-proxy-x86_64-unknown-linux-musl.tar.gz",
-     "name": "rtk-proxy-x86_64-unknown-linux-musl.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-apple-darwin.tar.gz",
-     "name": "rtk-x86_64-apple-darwin.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-pc-windows-msvc.zip",
-     "name": "rtk-x86_64-pc-windows-msvc.zip"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz",
-     "name": "rtk-x86_64-unknown-linux-musl.tar.gz"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk.aarch64.rpm",
-     "name": "rtk.aarch64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk.x86_64.rpm",
-     "name": "rtk.x86_64.rpm"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk_1.3.0-1_amd64.deb",
-     "name": "rtk_1.3.0-1_amd64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk_1.3.0-1_arm64.deb",
-     "name": "rtk_1.3.0-1_arm64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk_amd64.deb",
-     "name": "rtk_amd64.deb"
-    },
-    {
-     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk_arm64.deb",
-     "name": "rtk_arm64.deb"
-    }
-   ],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-11-30T08:01:25Z",
@@ -338,6 +190,161 @@
    "prerelease": false,
    "published_at": "2026-10-13T19:51:12Z",
    "tag_name": "v1.0.0"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/checksums.txt",
+     "name": "checksums.txt"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-0.49.0-1.aarch64.rpm",
+     "name": "rtk-0.49.0-1.aarch64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-0.49.0-1.x86_64.rpm",
+     "name": "rtk-0.49.0-1.x86_64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-aarch64-apple-darwin.tar.gz",
+     "name": "rtk-aarch64-apple-darwin.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-aarch64-unknown-linux-gnu.tar.gz",
+     "name": "rtk-aarch64-unknown-linux-gnu.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-aarch64-unknown-linux-musl.tar.gz",
+     "name": "rtk-aarch64-unknown-linux-musl.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-0.49.0-1.aarch64.rpm",
+     "name": "rtk-oss-0.49.0-1.aarch64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-0.49.0-1.x86_64.rpm",
+     "name": "rtk-oss-0.49.0-1.x86_64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-aarch64-apple-darwin.tar.gz",
+     "name": "rtk-oss-aarch64-apple-darwin.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-aarch64-unknown-linux-gnu.tar.gz",
+     "name": "rtk-oss-aarch64-unknown-linux-gnu.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-aarch64-unknown-linux-musl.tar.gz",
+     "name": "rtk-oss-aarch64-unknown-linux-musl.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-x86_64-apple-darwin.tar.gz",
+     "name": "rtk-oss-x86_64-apple-darwin.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-x86_64-pc-windows-msvc.zip",
+     "name": "rtk-oss-x86_64-pc-windows-msvc.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss-x86_64-unknown-linux-musl.tar.gz",
+     "name": "rtk-oss-x86_64-unknown-linux-musl.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss.aarch64.rpm",
+     "name": "rtk-oss.aarch64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss.x86_64.rpm",
+     "name": "rtk-oss.x86_64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss_0.49.0-1_amd64.deb",
+     "name": "rtk-oss_0.49.0-1_amd64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss_0.49.0-1_arm64.deb",
+     "name": "rtk-oss_0.49.0-1_arm64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss_amd64.deb",
+     "name": "rtk-oss_amd64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-oss_arm64.deb",
+     "name": "rtk-oss_arm64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-proxy-aarch64-apple-darwin.tar.gz",
+     "name": "rtk-proxy-aarch64-apple-darwin.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-proxy-aarch64-unknown-linux-gnu.tar.gz",
+     "name": "rtk-proxy-aarch64-unknown-linux-gnu.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-proxy-aarch64-unknown-linux-musl.tar.gz",
+     "name": "rtk-proxy-aarch64-unknown-linux-musl.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-proxy-x86_64-apple-darwin.tar.gz",
+     "name": "rtk-proxy-x86_64-apple-darwin.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-proxy-x86_64-pc-windows-msvc.zip",
+     "name": "rtk-proxy-x86_64-pc-windows-msvc.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-proxy-x86_64-unknown-linux-musl.tar.gz",
+     "name": "rtk-proxy-x86_64-unknown-linux-musl.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-x86_64-apple-darwin.tar.gz",
+     "name": "rtk-x86_64-apple-darwin.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-x86_64-pc-windows-msvc.zip",
+     "name": "rtk-x86_64-pc-windows-msvc.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-x86_64-unknown-linux-musl.tar.gz",
+     "name": "rtk-x86_64-unknown-linux-musl.tar.gz"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk.aarch64.rpm",
+     "name": "rtk.aarch64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk.x86_64.rpm",
+     "name": "rtk.x86_64.rpm"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk_0.49.0-1_amd64.deb",
+     "name": "rtk_0.49.0-1_amd64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk_0.49.0-1_arm64.deb",
+     "name": "rtk_0.49.0-1_arm64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk_amd64.deb",
+     "name": "rtk_amd64.deb"
+    },
+    {
+     "browser_download_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk_arm64.deb",
+     "name": "rtk_arm64.deb"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-15T19:08:01Z",
+   "tag_name": "dev-1.4.0-rc.725"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-14T20:23:45Z",
+   "tag_name": "dev-1.4.0-rc.724"
   },
   {
    "assets": [
@@ -453,6 +460,7 @@
  "repo": "rtk-ai/rtk",
  "tag_dates": {},
  "tags": [
+  "v1.4.0",
   "v1.3.0",
   "v1.2.1",
   "v1.2.0",
@@ -462,8 +470,8 @@
   "v0.52.0",
   "v0.51.0",
   "latest",
-  "dev-1.3.1-rc.709",
-  "dev-1.3.1-rc.708",
+  "dev-1.4.0-rc.725",
+  "dev-1.4.0-rc.724",
   "dev-0.52.0-rc.526",
   "dev-0.52.0-rc.525"
  ]

@@ -56,7 +56,7 @@ opencode-native	anomalyco/opencode	asset	cli-rs-v0.1.0-preview.6	0	0.1.0-preview
 pdf-inspector	firecrawl/pdf-inspector	source	v	1	1.27.0	1.27.0	✓
 playwright-cli	microsoft/playwright-cli	source	v	0	0.1.26	0.1.26	✓
 rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓
-rtk	rtk-ai/rtk	source	v	1	1.3.0	1.3.0	✓
+rtk	rtk-ai/rtk	source	v	1	1.4.0	1.4.0	✓
 rustxng	sahenjp/RustXNG	asset	v	0	0.41.0	0.41.0	✓
 skillranker	Dicklesworthstone/skillranker	source	v	0	dynamic	unknown	?? (dynamic-version)
 skills	vercel-labs/skills	source	v	1	1.11.0	1.11.0	✓
@@ -64,5 +64,5 @@ skillspector	NVIDIA/SkillSpector	source	v	2	2.14.0	2.14.0	✓
 steel-takeoff	monozukuri-ai/ezdwg	source	v	0	0.24.0	0.24.0	✓
 vela	unknown	none	v	0	0.1.6	unknown	??
 wigolo-git	rbelem/wigolo	source	v	0	0.3.5-git.22f8595	unknown	??
-yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.120	0.3.120	✓
+yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.121	0.3.121	✓
 zg	zvec-ai/zvec-grep	source	v	0	0.3.1	0.3.1	✓
