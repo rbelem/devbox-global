@@ -2,6 +2,22 @@
  "default_branch": "main",
  "releases": [
   {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/NVIDIA/SkillSpector/releases/download/v2.14.0/skillspector-2.14.0-py3-none-any.whl",
+     "name": "skillspector-2.14.0-py3-none-any.whl"
+    },
+    {
+     "browser_download_url": "https://github.com/NVIDIA/SkillSpector/releases/download/v2.14.0/skillspector-2.14.0.tar.gz",
+     "name": "skillspector-2.14.0.tar.gz"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-15T18:20:47Z",
+   "tag_name": "v2.14.0"
+  },
+  {
    "assets": [],
    "draft": false,
    "prerelease": false,
@@ -194,6 +210,7 @@
  "repo": "NVIDIA/SkillSpector",
  "tag_dates": {},
  "tags": [
+  "v2.14.0",
   "v2.13.9",
   "v2.13.8",
   "v2.13.7",
