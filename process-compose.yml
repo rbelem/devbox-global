@@ -193,14 +193,20 @@ processes:
     # The shared OpenCode background service on :49374, the Linux default its
     # service config pins. 'opencode service start' is the service's own entry
     # point: it makes sure the server is running and returns 0, leaving
-    # 'opencode serve --service' behind inside this unit's cgroup, so stopping
-    # or restarting the unit stops the server with it.
-    # on_failure, not always: that zero exit is success, not a crash.
-    # Absolute path: the unit's PATH has no ~/.local/bin, and opencode is the
-    # native install rather than a devbox package.
-    command: opencode-cli service start
+    # 'opencode serve --service' behind.
+    command: opencode service start
+    is_daemon: true
+    shutdown:
+      command: opencode service stop
+    liveness_probe:
+      http_get:
+        host: 127.0.0.1
+        port: 49374
+        path: /
+      period_seconds: 10
+      failure_threshold: 3
     availability:
-      restart: "on_failure"
+      restart: "always"
 
 
   herdr-core:

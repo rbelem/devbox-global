@@ -42,8 +42,11 @@ process_block() {
 
 block="$(process_block herdr-core)"
 block_body="$(printf '%s\n' "$block" | strip_comments)"
+opencode_block="$(process_block opencode)"
+opencode_body="$(printf '%s\n' "$opencode_block" | strip_comments)"
 
 [ -n "$block" ] && ok "the herdr-core process is present" || bad "the herdr-core process is present"
+[ -n "$opencode_block" ] && ok "the opencode process is present" || bad "the opencode process is present"
 
 # The command is the documented subcommand, not a `serve` wrapper. It may
 # be plain, or wrapped (e.g. `sh -c '...'`) so long as it ends in
@@ -90,6 +93,27 @@ if printf '%s\n' "$block_body" | grep -qF 'restart: "on_failure"'; then
 else
     ok "the herdr-core restart policy is not on_failure"
 fi
+
+if printf '%s\n' "$opencode_body" \
+    | grep -qE "^[[:space:]]*command:[[:space:]]*opencode service start[[:space:]]*$"; then
+    ok "the opencode command is opencode service start"
+else
+    bad "the opencode command is opencode service start"
+fi
+if printf '%s\n' "$opencode_body" | grep -qF 'opencode-cli'; then
+    bad "the opencode block does not name opencode-cli"
+else
+    ok "the opencode block does not name opencode-cli"
+fi
+printf '%s\n' "$opencode_body" | grep -qF 'is_daemon: true' \
+    && ok "the opencode block is a daemon (is_daemon: true)" \
+    || bad "the opencode block is a daemon (is_daemon: true)"
+printf '%s\n' "$opencode_body" | grep -qF 'command: opencode service stop' \
+    && ok "the opencode shutdown stops the service (opencode service stop)" \
+    || bad "the opencode shutdown stops the service (opencode service stop)"
+printf '%s\n' "$opencode_body" | grep -qF 'restart: "always"' \
+    && ok "the opencode restart policy is always" \
+    || bad "the opencode restart policy is always"
 
 # Every herdr-core launch in the whole spec must neutralise the flag, so a
 # second service cannot reintroduce the leak. A launch is `herdr-core server
