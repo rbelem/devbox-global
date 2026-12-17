@@ -211,12 +211,11 @@ processes:
 
   herdr-core:
     # The herdr-core server ('hc server status' calls it the core): permanent
-    # terminals that keep coding agents alive across clients. This service owns
-    # the core: hc normally starts it as its own transient systemd unit
-    # (hc-serve-*) and stops it at logout, but here process-compose owns it, so
-    # restarting the devbox services restarts the core and its kept terminals
-    # resume. Do not let herdr start its own copy: 'hc server restart' hands the
-    # core back to that transient unit, so restart this service instead.
+    # terminals that keep coding agents alive across clients. hc normally
+    # starts it as its own transient systemd unit (hc-serve-*) and stops it
+    # at logout. Do not let herdr start
+    # its own copy: 'hc server restart' hands the core back to that
+    # transient unit, so restart this service instead.
     #
     # The command is not a plain `herdr-core serve`, for three reasons:
     #

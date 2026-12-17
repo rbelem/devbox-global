@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
-# Offline checks for the `herdr-core` service in process-compose.yml (renamed
-# from `hc`).
+# Offline checks for the `herdr-core` and `opencode` services in
+# process-compose.yml.
 #
 # The devbox services environment carries DEVBOX_SHELL_ENABLED=1 on every
 # process it starts, so a herdr-core started there hands the flag to every
 # terminal it spawns and `devbox shell` refuses to start in every project.
-# devbox's inception guard only trips on the value "1", so the service puts
-# DEVBOX_SHELL_ENABLED=0 in its own `environment:` — `- KEY=0` or `KEY: "0"` —
-# and a command wrapper `env -u DEVBOX_SHELL_ENABLED` is accepted too. And
-# `herdr-core server start` exits 0 when a core is already running (herdr's own
-# transient unit still owns the socket on first boot), so the restart policy
-# must be on_failure, not always.
+# devbox's inception guard only trips on the value "1".
+# `herdr-core server start` also captures its caller's env into the transient
+# core's EnvironmentFile, and the supervisor env carries IN_NIX_SHELL=impure.
 #
 # Usage: tests/process-compose-hc.sh
 set -uo pipefail
