@@ -33,6 +33,7 @@ run "detection refresh" bash tests/detection/refresh-contract.sh
 run "version spelling" bash tests/update/version-spelling.sh
 run "hash resolution" bash tests/update/hash-resolution.sh
 run "hold" bash tests/update/hold.sh
+run "auto-hold" bash tests/update/auto-hold.sh
 run "config-sync" bash tests/config-sync.sh
 run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh

@@ -783,8 +783,30 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
                 echo "  ${BOLD}${name}${NC}: candidate $latest has no downloadable asset (${reason}) — skipping."
                 continue
             fi
+            hold_dir="${name%%#*}"
+            hold_backup="$(mktemp -d)"
+            cp "$DEVBOX_D/$hold_dir/flake.nix" "$hold_backup/flake.nix"
+            if [[ -f "$DEVBOX_D/$hold_dir/flake.lock" ]]; then
+                cp "$DEVBOX_D/$hold_dir/flake.lock" "$hold_backup/flake.lock"
+            fi
             update_flake "$name" "$installed" "$latest" || true
             resolve_hashes "$name" || echo "    ${YELLOW}!${NC} hash resolution incomplete (see above)"
+            if grep -qF "$FAKE_PREFIX" "$DEVBOX_D/$hold_dir/flake.nix" 2>/dev/null; then
+                cp "$hold_backup/flake.nix" "$DEVBOX_D/$hold_dir/flake.nix"
+                if [[ -f "$hold_backup/flake.lock" ]]; then
+                    cp "$hold_backup/flake.lock" "$DEVBOX_D/$hold_dir/flake.lock"
+                fi
+                printf 'Hold: update-flake left fake hashes for %s on %s — set them from the release asset digests before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
+                if [[ ${#LOCK_REFRESHED[@]} -gt 0 ]]; then
+                    filtered=()
+                    for refreshed in "${LOCK_REFRESHED[@]}"; do
+                        [[ "$refreshed" == "$name" ]] || filtered+=("$refreshed")
+                    done
+                    if (( ${#filtered[@]} == 0 )); then LOCK_REFRESHED=(); else LOCK_REFRESHED=("${filtered[@]}"); fi
+                fi
+                echo "  ${YELLOW}!${NC} $name reverted and held: unresolved hashes"
+            fi
+            rm -rf "$hold_backup"
         done
         echo ""
         echo "${BOLD}${GREEN}All updates applied.${NC}"
