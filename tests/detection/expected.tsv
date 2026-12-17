@@ -26,13 +26,13 @@ bun	oven-sh/bun	asset	bun-v	1	1.4.5	1.4.5	✓
 codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
 dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.18.1	0.18.1	✓
 deepsec	vercel-labs/deepsec	source	v	2	2.3.9	unknown	??
-firecrawl	firecrawl/cli	asset	v	1	1.30.0	1.30.0	✓
+firecrawl	firecrawl/cli	asset	v	1	1.31.0	1.31.0	✓
 herdr	ogulcancelik/herdr	asset	v	0	0.9.5	0.9.5	✓
 herdr-app	herdrdev/herdr-app	manifest	v	0	0.1.21	0.1.21	✓
 herdr-core	herdrdev/herdr-core	manifest	v	0	0.1.23	0.1.23	✓
 hermes-agent	NousResearch/hermes-agent	none	v	1	1.0.2	unknown	??
 hermes-agent#desktop	NousResearch/hermes-agent	none	v	1	1.0.2	unknown	??
-hex	anomalyco/hex	asset	v	3	3.8.1	3.8.1	✓
+hex	anomalyco/hex	asset	v	3	3.9.0	3.9.0	✓
 hunk	modem-dev/hunk	asset	v	0	0.25.0	0.25.0	✓
 impeccable	pbakaus/impeccable	source	cli-v	4	4.13.8	4.13.8	✓
 jev-review	rbelem/jev-review	source	v	0	0.1.1-p1	unknown	??
@@ -46,7 +46,7 @@ kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
 open-code-review	alibaba/open-code-review	asset	v	1	1.14.12	1.14.12	✓
-opencode	anomalyco/opencode	asset	v	2	2.6.0	2.6.0	✓
+opencode	anomalyco/opencode	asset	v	2	2.6.3	2.6.3	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 # opencode-native's download URL carries the literal tag
 # cli-rs-v0.1.0-preview.6 before ${version} in the filename, so the
@@ -57,7 +57,7 @@ pdf-inspector	firecrawl/pdf-inspector	source	v	1	1.27.0	1.27.0	✓
 playwright-cli	microsoft/playwright-cli	source	v	0	0.1.26	0.1.26	✓
 rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓
 rtk	rtk-ai/rtk	source	v	1	1.4.0	1.4.0	✓
-rustxng	sahenjp/RustXNG	asset	v	0	0.41.0	0.41.0	✓
+rustxng	sahenjp/RustXNG	asset	v	0	0.70.0	0.70.0	✓
 skillranker	Dicklesworthstone/skillranker	source	v	0	dynamic	unknown	?? (dynamic-version)
 skills	vercel-labs/skills	source	v	1	1.11.0	1.11.0	✓
 skillspector	NVIDIA/SkillSpector	source	v	2	2.14.0	2.14.0	✓

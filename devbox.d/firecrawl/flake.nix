@@ -15,7 +15,7 @@
       forAllSystems =
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
-      version = "1.30.0";
+      version = "1.31.0";
 
       # Node.js ecosystem naming: <os>-<arch>
       systemToTarget = {
@@ -27,10 +27,10 @@
 
       # No SHA256SUMS published; hashes computed per-asset via sha256sum + nix hash to-sri.
       systemToHash = {
-        "x86_64-linux" = "sha256-Lul+RjYzcHjEx9IXRidSeD6S3mRtF0eTuGJnTLa/IUU=";
-        "aarch64-linux" = "sha256-cqwJB6fyZjW6tjVnU0itTNwa5lEYdioreHKCthOcoCg=";
-        "x86_64-darwin" = "sha256-tFLs9Tw+gG+KPtbJlqN/IVP4pVNG5ki4AdUA3MHzFBU=";
-        "aarch64-darwin" = "sha256-dZupq3MFqANHpNDRBHWidoygfHDlR8CIm2vOlKMP+rY=";
+        "x86_64-linux" = "sha256-++ZYCTPzb4fm4mcE3RPhD/IMcarthUc5gk8ztABuiKo=";
+        "aarch64-linux" = "sha256-fqar18mMVcK3Xx2nn8QzV0H6oHPjCCAFSNa5y8drd30=";
+        "x86_64-darwin" = "sha256-zRD0/jDpGDWiMul0BSSHs5XxE0QQCsvl+gYV4YQnJDY=";
+        "aarch64-darwin" = "sha256-ZYmujkFmcgcsGMxkz+i/wIfgCVUv6vsvoUTN0qFwWYg=";
       };
     in
     {
