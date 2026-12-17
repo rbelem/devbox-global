@@ -212,7 +212,7 @@ processes:
     # resume. Do not let herdr start its own copy: 'hc server restart' hands the
     # core back to that transient unit, so restart this service instead.
     #
-    # The command is not a plain `herdr-core serve`, for two reasons:
+    # The command is not a plain `herdr-core serve`, for three reasons:
     #
     # Env: process-compose starts this service inside the devbox services
     # environment, whose whole tree carries DEVBOX_SHELL_ENABLED=1 (and a stale
@@ -222,11 +222,24 @@ processes:
     # below: it is the login shell hc spawns new terminals with, and the devbox
     # environment has none (hc would fall back to sh, which never reads .bashrc).
     #
+    # Graphical env: the supervisor starts at default.target, before a
+    # graphical login imports WAYLAND_DISPLAY, DISPLAY and
+    # HYPRLAND_INSTANCE_SIGNATURE into the user manager's environment, and
+    # `server start` captures its caller's env into the transient hc-serve
+    # core its panes inherit. Starting at once therefore baked in a
+    # headless env (observed on a boot where login came hours after the
+    # supervisor), breaking wl-copy and friends in every pane. The wrapper
+    # polls `systemctl --user show-environment` until WAYLAND_DISPLAY
+    # appears, exports the three vars from it, then execs. Tradeoff: with
+    # no graphical login this process waits, though a manual start from a
+    # graphical shell still works; with no systemctl it proceeds at once.
+    # Shell dollars are doubled so process-compose leaves them for `sh`.
+    #
     # Restart: `herdr-core serve` exits 0 when a core is already running - on
     # first boot herdr's own transient unit still owns the socket - so `always`
     # spun this copy ~20k times. on_failure treats that clean exit as success,
     # not a crash, exactly like the opencode service above.
-    command: herdr-core server start
+    command: sh -c 'SC=$$(command -v systemctl 2>/dev/null || true); if [ -z "$$SC" ]; then if [ -x /run/current-system/sw/bin/systemctl ]; then SC=/run/current-system/sw/bin/systemctl; else exec herdr-core server start; fi; fi; while ! "$$SC" --user show-environment 2>/dev/null | grep -q "^WAYLAND_DISPLAY=."; do sleep 5; done; _env=$$("$$SC" --user show-environment 2>/dev/null); for _v in WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE; do _val=$$(printf "%s\n" "$$_env" | sed -n "s/^$$_v=//p" | head -n 1); [ -n "$$_val" ] && export "$$_v=$$_val"; done; exec herdr-core server start'
     environment:
       - "SHELL=/run/current-system/sw/bin/bash"
       - "DEVBOX_SHELL_ENABLED=0"

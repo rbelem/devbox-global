@@ -39,11 +39,16 @@ block_body="$(printf '%s\n' "$block" | strip_comments)"
 
 [ -n "$block" ] && ok "the herdr-core process is present" || bad "the herdr-core process is present"
 
-# The command is the documented subcommand, not a `serve` wrapper.
-printf '%s\n' "$block_body" \
-    | grep -qE '^[[:space:]]*command:[[:space:]]*herdr-core server start[[:space:]]*$' \
-    && ok "the command is herdr-core server start" \
-    || bad "the command is herdr-core server start"
+# The command is the documented subcommand, not a `serve` wrapper. It may
+# be plain, or wrapped (e.g. `sh -c '...'`) so long as it ends in
+# `exec herdr-core server start` — the wrapper polls
+# `systemctl --user show-environment` for the graphical env, then execs.
+if printf '%s\n' "$block_body" \
+    | grep -qE "^[[:space:]]*command:[[:space:]]*(herdr-core server start|.*exec[[:space:]]+herdr-core[[:space:]]+server[[:space:]]+start'?)[[:space:]]*$"; then
+    ok "the command is herdr-core server start"
+else
+    bad "the command is herdr-core server start"
+fi
 
 # The devbox flag is neutralised in the block itself: =0 in the environment, or
 # the command unsets it.
