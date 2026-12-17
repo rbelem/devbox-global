@@ -1,17 +1,17 @@
-# OpenCode dev CLI, packaged from the upstream dev desktop DEB.
+# OpenCode 2.6.0 CLI, packaged from the upstream GitHub release desktop DEB.
 #
 # Why the desktop DEB: upstream publishes no standalone CLI binary for the
-# amd64 line; the dev desktop DEB bundles the real CLI at
-# usr/share/opencode-dev/opencode-cli, which is extracted here. The full
-# Electron desktop app (opt/OpenCode Dev/ai.opencode.desktop.dev) is not packaged.
+# amd64 line; the desktop DEB bundles the real CLI at
+# usr/share/opencode/opencode-cli, which is extracted here. The full
+# Electron desktop app (opt/OpenCode) is not packaged.
 #
-# Bump: re-fetch https://opencode.ai/update/api/dev/desktop/opencode/,
-# take `.version` and `metadata.targets["linux-x64-deb"]` (url, sha256),
-# convert the hex sha256 to SRI (sha256-<base64 of the raw digest>), and
-# update the literal `version` and `srcHash` declared below. The URL
-# embeds ${version} under files/bin/.
+# Bump: take the release asset
+# https://github.com/anomalyco/opencode/releases/download/v<version>/opencode-desktop-linux-amd64.deb,
+# read its sha256 from the GitHub release asset digest (or the release
+# SHA256SUMS), convert the hex digest to SRI (sha256-<base64 of the raw
+# digest>), and update the literal `version` and `srcHash` declared below.
 {
-  description = "OpenCode dev desktop build - AI coding agent TUI (prebuilt deb CLI)";
+  description = "OpenCode v2.6.0 - AI coding agent TUI (prebuilt deb CLI)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -22,11 +22,11 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.0.0-dev-1461";
+      version = "2.6.0";
 
       # Literal SRI hash, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset it.
-      srcHash = "sha256-5OmUdmyF8rGnpEvVO0ShQ8aZgGXyhrVZbBhC1Dx9nuo=";
+      srcHash = "sha256-hTzZuOY84p66qjRGU7h3p+3YKNfNcWckRmWdw7G592I=";
     in
     {
       packages = forAllSystems (
@@ -40,7 +40,7 @@
             inherit version;
 
             src = pkgs.fetchurl {
-              url = "https://opencode.ai/files/bin/${version}/opencode-desktop-linux-amd64.deb";
+              url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-linux-amd64.deb";
               hash = srcHash;
             };
 
@@ -66,8 +66,8 @@
               fi
               tar -xf data.tar
 
-              install -D -m755 usr/share/opencode-dev/opencode-cli $out/bin/opencode
-              install -D -m644 usr/share/opencode-dev/opencode-cli.version $out/share/opencode/opencode-cli.version
+              install -D -m755 usr/share/opencode/opencode-cli $out/bin/opencode
+              install -D -m644 usr/share/opencode/opencode-cli.version $out/share/opencode/opencode-cli.version
 
               runHook postInstall
             '';
@@ -81,7 +81,7 @@
             '';
 
             meta = with pkgs.lib; {
-              description = "OpenCode dev desktop build - AI coding agent TUI (prebuilt deb CLI)";
+              description = "OpenCode v2.6.0 - AI coding agent TUI (prebuilt deb CLI)";
               homepage = "https://opencode.ai/v2/docs";
               license = licenses.mit;
               mainProgram = "opencode";
