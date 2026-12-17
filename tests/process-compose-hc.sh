@@ -32,9 +32,15 @@ flag_zero='DEVBOX_SHELL_ENABLED[[:space:]]*[=:][[:space:]]*["'"'"']?0([^0-9]|$)'
 # satisfy an assertion.
 strip_comments() { sed -e 's/^[[:space:]]*#.*//' -e 's/[[:space:]]#.*$//'; }
 
-# The herdr-core block: it is the last process, so its block runs from the
-# `  herdr-core:` key to the end of the file.
-block="$(sed -n '/^  herdr-core:$/,$p' "$SPEC")"
+process_block() {
+    awk -v name="  $1:" '
+        $0 == name { in_block = 1 }
+        in_block && /^  [A-Za-z0-9_-]+:[[:space:]]*$/ && $0 != name { exit }
+        in_block { print }
+    ' "$SPEC"
+}
+
+block="$(process_block herdr-core)"
 block_body="$(printf '%s\n' "$block" | strip_comments)"
 
 [ -n "$block" ] && ok "the herdr-core process is present" || bad "the herdr-core process is present"
@@ -65,14 +71,24 @@ printf '%s\n' "$block_body" | grep -qF 'SHELL=/run/current-system/sw/bin/bash' \
     && ok "the block keeps SHELL as the login shell" \
     || bad "the block keeps SHELL as the login shell"
 
-# Restart policy: on_failure (a clean exit 0 is success), never always.
-printf '%s\n' "$block_body" | grep -qF 'restart: "on_failure"' \
-    && ok "the restart policy is on_failure" \
-    || bad "the restart policy is on_failure"
-if printf '%s\n' "$block_body" | grep -qF 'restart: "always"'; then
-    bad "the restart policy is not always"
+printf '%s\n' "$block_body" | grep -qF 'is_daemon: true' \
+    && ok "the herdr-core block is a daemon (is_daemon: true)" \
+    || bad "the herdr-core block is a daemon (is_daemon: true)"
+printf '%s\n' "$block_body" | grep -qF 'command: herdr-core server stop' \
+    && ok "the herdr-core shutdown stops the core (herdr-core server stop)" \
+    || bad "the herdr-core shutdown stops the core (herdr-core server stop)"
+
+printf '%s\n' "$block_body" | grep -qF 'unset IN_NIX_SHELL DEVBOX_WD' \
+    && ok "the wrapper unsets IN_NIX_SHELL and DEVBOX_WD before exec" \
+    || bad "the wrapper unsets IN_NIX_SHELL and DEVBOX_WD before exec"
+
+printf '%s\n' "$block_body" | grep -qF 'restart: "always"' \
+    && ok "the herdr-core restart policy is always" \
+    || bad "the herdr-core restart policy is always"
+if printf '%s\n' "$block_body" | grep -qF 'restart: "on_failure"'; then
+    bad "the herdr-core restart policy is not on_failure"
 else
-    ok "the restart policy is not always"
+    ok "the herdr-core restart policy is not on_failure"
 fi
 
 # Every herdr-core launch in the whole spec must neutralise the flag, so a
