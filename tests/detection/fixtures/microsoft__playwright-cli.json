@@ -5,6 +5,13 @@
    "assets": [],
    "draft": false,
    "prerelease": false,
+   "published_at": "2026-12-17T23:28:33Z",
+   "tag_name": "v0.1.27"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
    "published_at": "2026-12-10T22:28:11Z",
    "tag_name": "v0.1.26"
   },
@@ -222,6 +229,7 @@
   "v0.5.0",
   "v0.4.4",
   "v0.4.3",
+  "v0.1.27",
   "v0.1.26",
   "v0.1.25",
   "v0.1.24",
