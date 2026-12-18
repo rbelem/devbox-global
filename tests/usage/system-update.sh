@@ -314,6 +314,15 @@ grep -q "nix flake update" "$WORK/fake.log" && bad "a dirty nix-config tree is n
 grep -q "nixos-rebuild" "$WORK/fake.log" && bad "a dirty nix-config tree is not rebuilt" || ok "a dirty nix-config tree is not rebuilt"
 [[ "$(commit_count "$WORK/nix-config")" == 1 ]] && ok "a dirty nix-config tree gets no commit" || bad "a dirty nix-config tree gets no commit"
 
+# -- a pending flake.lock is saved instead of blocking the nix update ------
+make_repos
+printf '# pending flake input\n' >> "$WORK/nix-config/flake.lock"
+run_update --force --json >"$WORK/out-pending.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and any(c.startswith("nix-config:") for c in d["commits"]), d' "$WORK/out-pending.json" && ok "a pending flake.lock is saved and the update runs" || bad "a pending flake.lock is saved and the update runs"
+grep -q "nix flake update" "$WORK/fake.log" && ok "the nix half ran after saving the pending lock" || bad "the nix half ran after saving the pending lock"
+grep -q '# pending flake input' "$WORK/nix-config/flake.lock" && ok "the pending flake.lock change is committed" || bad "the pending flake.lock change is committed"
+[[ "$(commit_count "$WORK/nix-config")" == 3 ]] && ok "the pending and refreshed flake.lock are both committed" || bad "the pending and refreshed flake.lock are both committed"
+
 # -- a pre-existing contract drift is repaired and the checks retried ------
 make_repos
 touch "$WORK/fake.log.repair-needed"
@@ -390,13 +399,13 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]==
 SYSTEM_UPDATE_COOLDOWN_OVERRIDE=3600 FAKE_NO_CHANGES=1 run_update --json >"$WORK/out-noop2.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred" and "cooldown" in d["detail"], d' "$WORK/out-noop2.json" && ok "a noop waits for the success window" || bad "a noop waits for the success window"
 
-# -- a failed pre-build reverts the flake.lock commit ---------------------
+# -- a failed pre-build keeps flake.lock saved ----------------------------
 make_repos
 before_lock="$(cat "$WORK/nix-config/flake.lock")"
 FAKE_BUILD_FAIL=1 run_update --force --json >"$WORK/out-buildfail.json" 2>/dev/null || true
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "pre-build failed" in d["detail"], d' "$WORK/out-buildfail.json" && ok "a failed pre-build is named" || bad "a failed pre-build is named"
-[[ "$(cat "$WORK/nix-config/flake.lock")" == "$before_lock" ]] && ok "a failed pre-build reverts flake.lock" || bad "a failed pre-build reverts flake.lock"
-[[ "$(commit_count "$WORK/nix-config")" == 3 ]] && ok "the flake commit and its revert are both recorded" || bad "the flake commit and its revert are both recorded"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "pre-build failed" in d["detail"] and any(c.startswith("nix-config:") for c in d["commits"]), d' "$WORK/out-buildfail.json" && ok "a failed pre-build is named and its flake commit kept" || bad "a failed pre-build is named and its flake commit kept"
+grep -q '# refreshed' "$WORK/nix-config/flake.lock" && [[ "$(cat "$WORK/nix-config/flake.lock")" != "$before_lock" ]] && ok "a failed pre-build keeps flake.lock saved" || bad "a failed pre-build keeps flake.lock saved"
+[[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "the flake commit is saved and not reverted" || bad "the flake commit is saved and not reverted"
 grep -q "nixos-rebuild switch" "$WORK/fake.log" && bad "a failed pre-build never switches" || ok "a failed pre-build never switches"
 
 # -- a user back during the build stops the activation ---------------------

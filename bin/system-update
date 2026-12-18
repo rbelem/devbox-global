@@ -9,7 +9,7 @@
 #                   devbox global run update-flake
 #                   devbox global install (build + install the updated pins)
 #                   reverse-sync global -> repo, run the checks, commit
-#   nix-config      nix flake update (commit flake.lock)
+#   nix-config      nix flake update (flake.lock is always committed)
 #                   sudo nix-env -p /nix/var/nix/profiles/system \
 #                        --delete-generations +1
 #                   sudo nixos-rebuild switch --flake .#book3
@@ -579,20 +579,33 @@ update_nix_config() {
         return 0
     fi
     if dirty_tree "$repo"; then
-        say "skip nix-config: uncommitted tracked changes in $repo"
-        detail_add "nix-config dirty"
-        return 0
+        # flake.lock is the updater's own output: save a pending change
+        # instead of letting it block the update that would commit it. Other
+        # tracked edits still mean a concurrent session owns the tree.
+        local dirty_paths
+        dirty_paths="$(git -C "$repo" status --porcelain --untracked-files=no 2>/dev/null | cut -c4-)"
+        if [[ "$dirty_paths" == "flake.lock" ]]; then
+            say "nix-config: saving the pending flake.lock change"
+            run git -C "$repo" add -- flake.lock
+            if ! commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
+                fail "nix-config flake.lock save failed"
+                return 1
+            fi
+            say "nix-config: saved $(git -C "$repo" rev-parse --short HEAD)"
+        else
+            say "skip nix-config: uncommitted tracked changes in $repo"
+            detail_add "nix-config dirty"
+            return 0
+        fi
     fi
     say "nix-config: nix flake update"
     if ! run_in "$repo" nix flake update; then
         fail "nix flake update failed"
         return 1
     fi
-    local flake_commit=""
     if [[ -n "$(git -C "$repo" status --porcelain -- flake.lock 2>/dev/null)" ]]; then
         run git -C "$repo" add -- flake.lock
         if commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
-            flake_commit="$(git -C "$repo" rev-parse HEAD)"
             say "nix-config: committed $(git -C "$repo" rev-parse --short HEAD)"
         else
             fail "nix-config commit failed"
@@ -617,23 +630,8 @@ update_nix_config() {
 
     say "nix-config: pre-building the system"
     if ! run_in "$repo" nixos-rebuild build --flake ".#$NIX_HOST"; then
-        if [[ -n "$flake_commit" ]]; then
-            say "nix-config: the build failed; reverting the flake.lock commit"
-            # Same bogus-inherited-identity guard as commit_repo: strip the
-            # GIT_AUTHOR_*/GIT_COMMITTER_* env and force this repo's config.
-            local revert_name revert_email
-            revert_name="$(git -C "$repo" config user.name 2>/dev/null || true)"
-            revert_email="$(git -C "$repo" config user.email 2>/dev/null || true)"
-            if [[ -z "$revert_name" || -z "$revert_email" ]]; then
-                fail "nix-config: no git user.name/user.email configured for $repo; refusing to revert"
-            elif run env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$repo" -c "user.name=$revert_name" -c "user.email=$revert_email" revert --no-edit "$flake_commit"; then
-                COMMITS+=("$(basename "$repo"):$(git -C "$repo" rev-parse --short HEAD)")
-                CHANGED=true
-                say "nix-config: reverted $(git -C "$repo" rev-parse --short HEAD)"
-            else
-                detail_add "flake revert failed"
-            fi
-        fi
+        say "nix-config: the build failed; flake.lock stays committed"
+        detail_add "flake.lock saved"
         fail "pre-build failed"
         return 1
     fi
