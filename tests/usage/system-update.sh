@@ -105,6 +105,10 @@ SH
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'nixos-rebuild %s\n' "$*" >> "$FAKE_LOG"
+if [[ "${NIX_CONFIG:-}" != *"sandbox = true"* ]]; then
+    echo "fake nixos-rebuild: system build requires sandbox = true (got: ${NIX_CONFIG:-})" >&2
+    exit 1
+fi
 if [[ "$1" == "build" && "${FAKE_BUILD_FAIL:-}" == "1" ]]; then
     echo "error: build failed" >&2
     exit 1
@@ -118,6 +122,10 @@ SH
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'sudo %s\n' "$*" >> "$FAKE_LOG"
+if [[ "$*" == *nixos-rebuild* && "${NIX_CONFIG:-}" != *"sandbox = true"* ]]; then
+    echo "fake sudo: system switch requires sandbox = true (got: ${NIX_CONFIG:-})" >&2
+    exit 1
+fi
 if [[ "${FAKE_SUDO_FAIL:-}" == "rebuild" && "$*" == *nixos-rebuild* ]]; then
     echo "sudo: a password is required" >&2
     exit 1
@@ -213,6 +221,7 @@ run_update() {
     NIX_HOST=testhost \
     SYSTEM_UPDATE_COOLDOWN="${SYSTEM_UPDATE_COOLDOWN_OVERRIDE:-0}" \
     SYSTEM_UPDATE_RETRY_DELAY="${SYSTEM_UPDATE_RETRY_DELAY_OVERRIDE:-0}" \
+    NIX_CONFIG=$'experimental-features = nix-command flakes\nsandbox = false' \
     FAKE_GLOBAL="$WORK/global" \
     DEVBOX_GLOBAL_REPO="$WORK/devbox-global" \
     FAKE_LOG="$WORK/fake.log" \

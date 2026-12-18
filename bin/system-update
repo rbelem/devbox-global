@@ -63,6 +63,11 @@ RETRY_DELAY="$(printenv SYSTEM_UPDATE_RETRY_DELAY || true)"
 [[ -n "$RETRY_DELAY" ]] || RETRY_DELAY=20
 REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
 [[ -n "$REBUILD_IDLE_MIN" ]] || REBUILD_IDLE_MIN=10
+# devbox global exports NIX_CONFIG with sandbox=false for packages that
+# fetch during build. System builds must stay sandboxed: the omarchy package
+# self-checks nixarchy-version with a temporary XDG config, and without the
+# sandbox the host's /etc/nixarchy/version shadows it and fails the build.
+SYSTEM_NIX_CONFIG="$(printf 'experimental-features = nix-command flakes\nsandbox = true')"
 
 MODE="run"          # run | check | detach
 DRY_RUN=false
@@ -629,7 +634,7 @@ update_nix_config() {
     fi
 
     say "nix-config: pre-building the system"
-    if ! run_in "$repo" nixos-rebuild build --flake ".#$NIX_HOST"; then
+    if ! run_in "$repo" env NIX_CONFIG="$SYSTEM_NIX_CONFIG" nixos-rebuild build --flake ".#$NIX_HOST"; then
         say "nix-config: the build failed; flake.lock stays committed"
         detail_add "flake.lock saved"
         fail "pre-build failed"
@@ -647,7 +652,7 @@ update_nix_config() {
     say "nix-config: sudo nixos-rebuild switch --flake .#$NIX_HOST"
     local marker
     marker="$(wc -l < "$LOG")"
-    if ! run_in "$repo" sudo -n nixos-rebuild switch --flake ".#$NIX_HOST"; then
+    if ! run_in "$repo" env NIX_CONFIG="$SYSTEM_NIX_CONFIG" sudo -n nixos-rebuild switch --flake ".#$NIX_HOST"; then
         if tail -n +"$marker" "$LOG" | grep -qiE 'password is required|terminal is required|no tty present|askpass'; then
             say "nix-config: rebuild needs a password; the NOPASSWD rule is not active yet"
             detail_add "rebuild needs sudo"
