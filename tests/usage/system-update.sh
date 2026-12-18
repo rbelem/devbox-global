@@ -130,6 +130,11 @@ if [[ "${FAKE_SUDO_FAIL:-}" == "rebuild" && "$*" == *nixos-rebuild* ]]; then
     echo "sudo: a password is required" >&2
     exit 1
 fi
+if [[ "${FAKE_SWITCH_UNITS_FAIL:-}" == "1" && "$*" == *nixos-rebuild* ]]; then
+    echo "warning: the following user units failed: omarchy-hyprland.service, omarchy-session.target" >&2
+    echo "warning: user activation for rodrigo failed" >&2
+    exit 4
+fi
 exit 0
 SH
     cat > "$WORK/fakebin/usage-profile" <<'SH'
@@ -440,6 +445,12 @@ FAKE_SUDO_FAIL=rebuild run_update --force --json >"$WORK/out-sudo.json" 2>/dev/n
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="needs-sudo", d' "$WORK/out-sudo.json" && ok "rebuild needing a password reports needs-sudo" || bad "rebuild needing a password reports needs-sudo"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "the flake commit survives a rebuild that needs sudo" || bad "the flake commit survives a rebuild that needs sudo"
 grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "generations are not pruned when the rebuild fails" || ok "generations are not pruned when the rebuild fails"
+
+# -- failed user units are named when a switch fails ---------------------
+make_repos
+FAKE_SWITCH_UNITS_FAIL=1 run_update --force --json >"$WORK/out-units.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "rebuild failed: user units failed: omarchy-hyprland.service, omarchy-session.target" in d["detail"], d' "$WORK/out-units.json" && ok "failed user units are named in a failed rebuild" || bad "failed user units are named in a failed rebuild"
+grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "generations are not pruned when user units fail" || ok "generations are not pruned when user units fail"
 
 # -- a bogus inherited git identity never reaches a commit ----------------
 make_repos

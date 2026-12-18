@@ -669,7 +669,14 @@ update_nix_config() {
             state_write "needs-sudo" "$DETAIL"
             return 0
         fi
-        fail "rebuild failed"
+        local failed_units
+        failed_units="$(tail -n +"$marker" "$LOG" | sed -n 's/^warning: the following user units failed: //p' | tail -1)"
+        if [[ -n "$failed_units" ]]; then
+            say "nix-config: user units failed: $failed_units"
+            fail "rebuild failed: user units failed: $failed_units"
+        else
+            fail "rebuild failed"
+        fi
         state_write "failed" "$DETAIL"
         return 1
     fi
