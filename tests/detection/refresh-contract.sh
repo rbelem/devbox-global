@@ -9,6 +9,10 @@
 # Usage: tests/detection/refresh-contract.sh
 set -euo pipefail
 
+# A caller such as a pre-commit hook may point git at an outer repository;
+# the throwaway repo below must use its own git environment.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 TOOL="$REPO/bin/refresh-detection"
