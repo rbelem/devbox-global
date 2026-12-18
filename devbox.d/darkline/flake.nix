@@ -1,11 +1,12 @@
 {
   description = "darkline - Darkline PDF viewer/editor CLI (headless PDF tools)";
 
-  # Darkline is a PDF viewer/editor; this flake ships only its headless
-  # `darkline` CLI, not the darkline-desktop app. Upstream distributes
-  # prebuilt tarballs via Anomaly's release service and there is no stable
-  # GitHub release yet (the stable manifest 404s; the install script falls
-  # back to the dev channel), so we pin the dev manifest:
+  # Darkline is a PDF viewer/editor; this flake ships its headless
+  # `darkline` CLI (the default/main program) and the `darkline-desktop`
+  # GUI app. Upstream distributes prebuilt tarballs via Anomaly's release
+  # service and there is no stable GitHub release yet (the stable manifest
+  # 404s; the install script falls back to the dev channel), so we pin
+  # the dev manifest:
   #   curl -fsSL https://anoma.ly/release/darkline/cli/dev.json | jq
   # Bump procedure: fetch that manifest, then update version, the
   # per-system URLs and the per-system SRI hashes below together (each URL
@@ -17,13 +18,21 @@
   # mirroring opencode-browser on the same release service.
   #
   # Platform choice: linux-only (x86_64 + aarch64). The gnu linux-x64 and
-  # linux-arm64 `darkline` binaries' readelf NEEDED entries are only
-  # libdl.so.2, libgcc_s.so.1, libpthread.so.0, libm.so.6 and libc.so.6
-  # (verified by inspecting the 0.0.0-dev-288 tarballs), so the gnu
-  # tarballs + autoPatchelfHook + stdenv.cc.cc.lib suffice and the musl
-  # static CLI tarballs are unnecessary. Darwin tarballs likely ship a
-  # .app bundle layout and were not built/verified here, so darwin is
-  # not claimed.
+  # linux-arm64 `darkline` and `darkline-desktop` binaries' readelf
+  # NEEDED entries are only libdl.so.2, libgcc_s.so.1, libpthread.so.0,
+  # libm.so.6 and libc.so.6 (verified by inspecting the
+  # 0.0.0-dev-288 tarballs; arm64 layout is identical to x64), so the
+  # gnu tarballs + autoPatchelfHook + stdenv.cc.cc.lib suffice for
+  # DT_NEEDED and the musl static CLI tarballs are unnecessary. The
+  # desktop binary additionally dlopens libwayland-client/-egl,
+  # libxkbcommon, libfontconfig, libEGL/libvulkan (wgpu), libasound,
+  # libpulse-simple, libgstreamer/libgstapp and libsane at runtime
+  # (proven by a strings scan for lib*.so names), so those libraries
+  # are put on LD_LIBRARY_PATH by a makeWrapper around
+  # darkline-desktop; autoAddDriverRunpath adds /run/opengl-driver/lib
+  # for the EGL/Vulkan drivers libglvnd/vulkan-loader dispatch to.
+  # Darwin tarballs likely ship a .app bundle layout and were not
+  # built/verified here, so darwin is not claimed.
   # License: omitted -- no LICENSE/COPYING file was found in the tarball
   # or the upstream repo (checked the dev branch), so none is invented.
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -67,9 +76,34 @@
             hash = systemToHash.${pkgs.stdenv.hostPlatform.system};
           };
 
-          nativeBuildInputs = [ pkgs.autoPatchelfHook ];
-          # NEEDED is only libdl/libgcc_s/libpthread/libm/libc (see top comment).
-          buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+          nativeBuildInputs = with pkgs; [
+            autoPatchelfHook
+            makeWrapper
+            # Bakes /run/opengl-driver/lib into the runpath on NixOS, so
+            # libglvnd/libvulkan dispatch to the system GPU drivers.
+            autoAddDriverRunpath
+          ];
+
+          # DT_NEEDED is only libdl/libgcc_s/libpthread/libm/libc (see top
+          # comment). The rest are dlopened by darkline-desktop at
+          # runtime (wayland/xkbcommon/fontconfig for the window,
+          # EGL/Vulkan for wgpu, ALSA/PulseAudio for audio, GStreamer
+          # for clips, SANE for scanning) and never show up in
+          # DT_NEEDED, so they are also put on LD_LIBRARY_PATH by the
+          # makeWrapper in postFixup. Keep this list and that one in sync.
+          buildInputs = with pkgs; [
+            stdenv.cc.cc.lib
+            alsa-lib
+            fontconfig
+            gst_all_1.gst-plugins-base
+            gst_all_1.gstreamer
+            libglvnd
+            libpulseaudio
+            libxkbcommon
+            sane-backends
+            vulkan-loader
+            wayland
+          ];
 
           dontConfigure = true;
           dontBuild = true;
@@ -77,13 +111,39 @@
           dontUnpack = true;
 
           # Gnu tarball layout is flat: `darkline` (CLI) beside
-          # `darkline-desktop`, a .desktop file and icons. Ship only the CLI.
+          # `darkline-desktop`, a .desktop file and icons/. Ship all of it.
           installPhase = ''
             runHook preInstall
             tar xzf $src
             mkdir -p $out/bin
             install -m 755 darkline $out/bin/darkline
+            install -m 755 darkline-desktop $out/bin/darkline-desktop
+            install -Dm644 anomaly.darkline.desktop $out/share/applications/anomaly.darkline.desktop
+            sed -i -E "s|^Exec=[^[:space:]]+|Exec=$out/bin/darkline-desktop|" $out/share/applications/anomaly.darkline.desktop
+            cp -r icons $out/share/
             runHook postInstall
+          '';
+
+          # darkline-desktop dlopens its GUI/audio libraries;
+          # they are not in DT_NEEDED, so autoPatchelfHook cannot put
+          # them in the binary's RUNPATH. The wrapper puts them on
+          # LD_LIBRARY_PATH instead. The CLI is left unwrapped.
+          postFixup = ''
+            wrapProgram $out/bin/darkline-desktop \
+              --prefix LD_LIBRARY_PATH : ${
+                pkgs.lib.makeLibraryPath [
+                  pkgs.alsa-lib
+                  pkgs.fontconfig
+                  pkgs.gst_all_1.gst-plugins-base
+                  pkgs.gst_all_1.gstreamer
+                  pkgs.libglvnd
+                  pkgs.libpulseaudio
+                  pkgs.libxkbcommon
+                  pkgs.sane-backends
+                  pkgs.vulkan-loader
+                  pkgs.wayland
+                ]
+              }
           '';
 
           doInstallCheck = true;
@@ -114,6 +174,10 @@
           darkline = {
             type = "app";
             program = "${self.packages.${system}.darkline}/bin/darkline";
+          };
+          darkline-desktop = {
+            type = "app";
+            program = "${self.packages.${system}.darkline}/bin/darkline-desktop";
           };
           default = self.apps.${system}.darkline;
         }
