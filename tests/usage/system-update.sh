@@ -251,6 +251,16 @@ assert "held: pkg" in d["detail"], d
 assert "nix-config:" in d["detail"] and "rebuild complete" in d["detail"], d
 PY
 if (( $? == 0 )); then ok "result says updated with two commits"; else bad "result says updated with two commits"; fi
+log="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["log"])' "$WORK/out.json")"
+if python3 - "$log" <<'PY'
+import sys
+lines = open(sys.argv[1]).read().splitlines()
+assert not any(line.startswith("sandbox = true") for line in lines)
+assert any(line.startswith("+ (cd ") and "NIX_CONFIG=" in line and "sandbox = true" in line for line in lines)
+PY
+then ok "a command with a multi-line env value stays on one log line"
+else bad "a command with a multi-line env value stays on one log line"
+fi
 [[ -f "$WORK/checks-ran" ]] && ok "the repo checks ran" || bad "the repo checks ran"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "devbox-global has one update commit" || bad "devbox-global has one update commit"
 [[ "$(git -C "$WORK/devbox-global" log -1 --format=%s)" == "chore(update): bump pkg" ]] && ok "the commit names the bumped flake" || bad "the commit names the bumped flake"

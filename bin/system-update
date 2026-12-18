@@ -191,8 +191,17 @@ refresh_secrets() {
     fi
 }
 
+log_command() {
+    local arg
+    for arg in "$@"; do
+        printf ' %q' "$arg" >>"$LOG"
+    done
+    printf '\n' >>"$LOG"
+}
+
 run() {
-    printf '+ %s\n' "$*" >>"$LOG"
+    printf '+' >>"$LOG"
+    log_command "$@"
     if $DRY_RUN; then
         say "DRY-RUN: $*"
         return 0
@@ -203,7 +212,8 @@ run() {
 run_in() {
     local dir="$1"
     shift
-    printf '+ (cd %s) %s\n' "$dir" "$*" >>"$LOG"
+    printf '+ (cd %s)' "$dir" >>"$LOG"
+    log_command "$@"
     if $DRY_RUN; then
         say "DRY-RUN: (cd $dir) $*"
         return 0
