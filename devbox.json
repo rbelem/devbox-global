@@ -110,6 +110,7 @@
     "path:devbox.d/rea":                  {},
     "path:devbox.d/yogurt":               {},
     "path:devbox.d/hex":                  {},
+    "path:devbox.d/darkline":             {},
     "path:devbox.d/kitesurf":             {},
     "path:devbox.d/kitesurf#kitesurf-engine": {},
     "ast-grep":                           "latest"

@@ -24,6 +24,12 @@ blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.6.0	0.6.0	✓
 bun	oven-sh/bun	asset	bun-v	1	1.4.5	1.4.5	✓
 codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
+# darkline's artifact comes from Anomaly's anoma.ly release-service dev
+# channel (there is no stable GitHub release and no GitHub release assets
+# for the CLI yet); the version is pinned from the dev.json manifest, so
+# the detector has no GitHub release line to compare against: latest
+# "unknown", status "??".
+darkline	unknown	none	v	0	0.0.0-dev-288	unknown	??
 dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.18.1	0.18.1	✓
 deepsec	vercel-labs/deepsec	source	v	2	2.3.9	unknown	??
 firecrawl	firecrawl/cli	asset	v	1	1.31.0	1.31.0	✓
