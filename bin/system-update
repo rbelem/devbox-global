@@ -703,7 +703,7 @@ update_nix_config() {
     # Keeping that generation rooted until a switch restarts everything stops
     # GC from deleting the files under a running desktop session.
     local kept_old_generation=false
-    if tail -n +"$marker" "$LOG" | grep -qE '^NOT restarting the following (user )?units:'; then
+    if tail -n +"$marker" "$LOG" | grep -qE '^NOT restarting the following (changed |user )?units:'; then
         kept_old_generation=true
         say "nix-config: live units kept their old definition; keeping the previous generation"
         detail_add "previous generation kept"

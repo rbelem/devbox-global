@@ -142,6 +142,10 @@ if [[ "${FAKE_SWITCH_SKIP_UNITS:-}" == "1" && "$*" == *nixos-rebuild* ]]; then
     echo "NOT restarting the following user units: omarchy-hyprland.service" >&2
     exit 0
 fi
+if [[ "${FAKE_SWITCH_SKIP_CHANGED_UNITS:-}" == "1" && "$*" == *nixos-rebuild* ]]; then
+    echo "NOT restarting the following changed units: greetd.service" >&2
+    exit 0
+fi
 exit 0
 SH
     cat > "$WORK/fakebin/usage-profile" <<'SH'
@@ -349,6 +353,12 @@ make_repos
 FAKE_SWITCH_SKIP_UNITS=1 run_update --force --json >"$WORK/out-kept.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "previous generation kept" in d["detail"] and "rebuild complete" in d["detail"], d' "$WORK/out-kept.json" && ok "a skipped live unit keeps the previous generation" || bad "a skipped live unit keeps the previous generation"
 grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "old generation is not pruned while live units run from it" || ok "old generation is not pruned while live units run from it"
+
+# -- a skipped system unit also keeps the previous generation --------------
+make_repos
+FAKE_SWITCH_SKIP_CHANGED_UNITS=1 run_update --force --json >"$WORK/out-kept-changed.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "previous generation kept" in d["detail"] and "rebuild complete" in d["detail"], d' "$WORK/out-kept-changed.json" && ok "a skipped changed system unit keeps the previous generation" || bad "a skipped changed system unit keeps the previous generation"
+grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "old generation is not pruned while a skipped system unit runs" || ok "old generation is not pruned while a skipped system unit runs"
 
 # -- a dirty nix-config tree is never evaluated or activated ----------------
 make_repos
