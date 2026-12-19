@@ -644,11 +644,25 @@ update_nix_config() {
     fi
 
     say "nix-config: pre-building the system"
+    local build_marker
+    build_marker="$(wc -l < "$LOG")"
     if ! run_in "$repo" env NIX_CONFIG="$SYSTEM_NIX_CONFIG" nixos-rebuild build --flake ".#$NIX_HOST"; then
         say "nix-config: the build failed; flake.lock stays committed"
         detail_add "flake.lock saved"
         fail "pre-build failed"
         return 1
+    fi
+
+    # A lock bump of a disabled input can rebuild the same system path. A
+    # switch to the active system only re-runs activation and restarts
+    # services for no change, so leave the live machine alone.
+    local built_system active_system
+    built_system="$(tail -n +"$build_marker" "$LOG" | sed -n 's/^Done\. The new configuration is //p' | tail -1)"
+    active_system="$(readlink -f /run/current-system 2>/dev/null || true)"
+    if [[ -n "$built_system" && "$built_system" == "$active_system" ]]; then
+        say "nix-config: the built system is already active; skipping the switch"
+        detail_add "system already active"
+        return 0
     fi
 
     say "nix-config: re-checking that the machine is still idle before activation"

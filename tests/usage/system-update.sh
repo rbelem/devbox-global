@@ -114,6 +114,9 @@ if [[ "$1" == "build" && "${FAKE_BUILD_FAIL:-}" == "1" ]]; then
     exit 1
 fi
 if [[ "$1" == "build" ]]; then
+    if [[ -n "${FAKE_BUILT_SYSTEM:-}" ]]; then
+        echo "Done. The new configuration is $FAKE_BUILT_SYSTEM"
+    fi
     touch "$FAKE_LOG.build-done"
 fi
 exit 0
@@ -332,6 +335,14 @@ if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"
 else
     bad "cooldown defers the next run"
 fi
+
+# -- an unchanged system is not switched again ---------------------------
+make_repos
+current_system="$(readlink -f /run/current-system)"
+FAKE_BUILT_SYSTEM="$current_system" run_update --force --json >"$WORK/out-active.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "system already active" in d["detail"], d' "$WORK/out-active.json" && ok "an unchanged build reports the system already active" || bad "an unchanged build reports the system already active"
+grep -q "nixos-rebuild switch" "$WORK/fake.log" && bad "an already active system is not switched again" || ok "an already active system is not switched again"
+grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "an already active system skips generation pruning" || ok "an already active system skips generation pruning"
 
 # -- a live unit left on its old definition keeps the old generation ------
 make_repos
