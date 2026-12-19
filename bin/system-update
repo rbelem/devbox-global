@@ -684,12 +684,27 @@ update_nix_config() {
     REBUILD_RAN=true
     say "nix-config: rebuild complete"
 
+    # A unit that was left on its old definition (for example a live
+    # compositor) still runs from the previous generation's store paths.
+    # Keeping that generation rooted until a switch restarts everything stops
+    # GC from deleting the files under a running desktop session.
+    local kept_old_generation=false
+    if tail -n +"$marker" "$LOG" | grep -qE '^NOT restarting the following (user )?units:'; then
+        kept_old_generation=true
+        say "nix-config: live units kept their old definition; keeping the previous generation"
+        detail_add "previous generation kept"
+    fi
+
     # Prune only after the new generation is live: if the switch fails, the
     # previous generations are still the rollback targets.
-    say "nix-config: deleting old system generations (keep 1)"
-    if ! run sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1; then
-        say "nix-config: generation cleanup failed; the new generation is live"
-        detail_add "generation cleanup failed"
+    if $kept_old_generation; then
+        say "nix-config: skipping generation cleanup; live units still use the previous generation"
+    else
+        say "nix-config: deleting old system generations (keep 1)"
+        if ! run sudo -n nix-env -p /nix/var/nix/profiles/system --delete-generations +1; then
+            say "nix-config: generation cleanup failed; the new generation is live"
+            detail_add "generation cleanup failed"
+        fi
     fi
     return 0
 }
