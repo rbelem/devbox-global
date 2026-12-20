@@ -22,11 +22,11 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
       # Keep this literal so repo detectors can parse it.
-      version = "2.6.3";
+      version = "2.6.6";
 
       # Literal SRI hash, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset it.
-      srcHash = "sha256-UlXj8JBIS1PCrHrGasw8iufr0FQu9tIQ5DPPm3WCDkA=";
+      srcHash = "sha256-vjmWdwPIZq51uf58swvpZzFrO7qTpQZTb19X8T4/yYo=";
     in
     {
       packages = forAllSystems (

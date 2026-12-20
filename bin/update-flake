@@ -526,7 +526,7 @@ update_flake() {
     #    Quoted attrs: "platform" = "sha256-..." (agent-browser pattern)
     #    Comment lines are skipped: a comment that quotes an attribute must
     #    not be rewritten into a fake hash.
-    local hash_attrs='hash|srcHash|cargoHash|npmDepsHash|pnpmDepsHash|npmDistHash|nodeModulesHash|outputHash|vendorHash'
+    local hash_attrs='hash|sha256|srcHash|cargoHash|npmDepsHash|pnpmDepsHash|npmDistHash|nodeModulesHash|outputHash|vendorHash'
     local manifest_url="${DET_MANIFEST[$name]:-}"
     if [[ "${DET_KIND[$name]:-}" == "manifest" && -n "$manifest_url" && "$manifest_url" != "-" ]]; then
         local manifest_msg

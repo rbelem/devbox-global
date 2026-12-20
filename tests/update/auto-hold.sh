@@ -21,6 +21,7 @@ printf '#!/bin/sh\nexit 0\n' > "$WORK/global/bin/post-install"
 chmod +x "$WORK/global/bin/post-install"
 cp -r "$REPO/devbox.d/firecrawl" "$WORK/global/devbox.d/firecrawl"
 sed -i -E 's/version = "1\.[0-9]+\.[0-9]+"/version = "1.30.0"/' "$WORK/global/devbox.d/firecrawl/flake.nix"
+rm -f "$WORK/global/devbox.d/firecrawl/HOLD"
 if grep -qF 'sha256-AAAA' "$WORK/global/devbox.d/firecrawl/flake.nix"; then
     echo "FAIL: the fixture flake already has a fake hash"
     exit 1

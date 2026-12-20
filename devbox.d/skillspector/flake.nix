@@ -78,6 +78,32 @@
 
             doCheck = false;
           };
+
+          # Upstream 2.14.0 pins tree-sitter-typescript==0.23.2, which
+          # nixpkgs (at the locked rev) does not ship. Inline sdist build,
+          # like pywhatwgurl above. Without it 22 analyzers fail to import
+          # (analyzer_load_error) and every scan reports partial.
+          treeSitterTypescript = pythonPackages.buildPythonPackage rec {
+            pname = "tree-sitter-typescript";
+            version = "0.23.2";
+            format = "pyproject";
+
+            # GitHub tag, not the PyPI sdist: the sdist omits the vendored
+            # tree_sitter/parser.h the C extension compiles against.
+            src = pkgs.fetchFromGitHub {
+              owner = "tree-sitter";
+              repo = "tree-sitter-typescript";
+              tag = "v${version}";
+              hash = "sha256-CU55+YoFJb6zWbJnbd38B7iEGkhukSVpBN7sli6GkGY=";
+            };
+
+            nativeBuildInputs = with pythonPackages; [
+              setuptools
+              wheel
+            ];
+
+            doCheck = false;
+          };
         in
         {
           default = pythonPackages.buildPythonApplication {
@@ -115,6 +141,17 @@
               # Added upstream in 2.13.4 (the JS/TS analyzer parses with them).
               tree-sitter
               tree-sitter-javascript
+              # Upstream 2.14.0 deps missing from propagatedBuildInputs:
+              # without them 26 analyzers fail to import
+              # (analyzer_load_error: tree_sitter_typescript in 22,
+              # tree_sitter_bash in 1, semver in 3) and scans report
+              # partial with an untrusted LOW/0. nixpkgs semver is 3.0.4
+              # (upstream pin >=3.1); dontCheckRuntimeDeps below already
+              # disables the package-level pin check and 3.0.4 exports
+              # the semver API the analyzers import.
+              treeSitterTypescript
+              tree-sitter-bash
+              semver
               # Upstream 2.12.0 deps that nixpkgs already ships. Without
               # langchain-aws + boto3 the CLI dies on import with
               # "No module named 'boto3'" (the AWS Bedrock analyzer path).

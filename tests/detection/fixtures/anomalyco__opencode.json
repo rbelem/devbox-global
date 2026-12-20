@@ -4,106 +4,127 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-darwin-arm64.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-darwin-arm64.zip",
      "name": "opencode-darwin-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-darwin-x64-baseline.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-darwin-x64-baseline.zip",
      "name": "opencode-darwin-x64-baseline.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-darwin-x64.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-darwin-x64.zip",
      "name": "opencode-darwin-x64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-linux-aarch64.rpm",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-aarch64.rpm",
      "name": "opencode-desktop-linux-aarch64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-linux-amd64.deb",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-amd64.deb",
      "name": "opencode-desktop-linux-amd64.deb"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-linux-arm64.AppImage",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-arm64.AppImage",
      "name": "opencode-desktop-linux-arm64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-linux-arm64.deb",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-arm64.deb",
      "name": "opencode-desktop-linux-arm64.deb"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-linux-x86_64.AppImage",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-x86_64.AppImage",
      "name": "opencode-desktop-linux-x86_64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-linux-x86_64.rpm",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-x86_64.rpm",
      "name": "opencode-desktop-linux-x86_64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-mac-arm64.dmg",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-mac-arm64.dmg",
      "name": "opencode-desktop-mac-arm64.dmg"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-mac-arm64.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-mac-arm64.zip",
      "name": "opencode-desktop-mac-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-mac-x64.dmg",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-mac-x64.dmg",
      "name": "opencode-desktop-mac-x64.dmg"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-mac-x64.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-mac-x64.zip",
      "name": "opencode-desktop-mac-x64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-win-arm64.exe",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-win-arm64.exe",
      "name": "opencode-desktop-win-arm64.exe"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-desktop-win-x64.exe",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-win-x64.exe",
      "name": "opencode-desktop-win-x64.exe"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-arm64-musl.tar.gz",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-arm64-musl.tar.gz",
      "name": "opencode-linux-arm64-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-arm64.tar.gz",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-arm64.tar.gz",
      "name": "opencode-linux-arm64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-x64-baseline-musl.tar.gz",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-x64-baseline-musl.tar.gz",
      "name": "opencode-linux-x64-baseline-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-x64-baseline.tar.gz",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-x64-baseline.tar.gz",
      "name": "opencode-linux-x64-baseline.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-x64-musl.tar.gz",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-x64-musl.tar.gz",
      "name": "opencode-linux-x64-musl.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-x64.tar.gz",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-x64.tar.gz",
      "name": "opencode-linux-x64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-windows-arm64.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-windows-arm64.zip",
      "name": "opencode-windows-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-windows-x64-baseline.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-windows-x64-baseline.zip",
      "name": "opencode-windows-x64-baseline.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-windows-x64.zip",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-windows-x64.zip",
      "name": "opencode-windows-x64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/SHA256SUMS",
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/SHA256SUMS",
      "name": "SHA256SUMS"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-20T07:28:46Z",
+   "tag_name": "v2.6.6"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-19T21:22:27Z",
+   "tag_name": "v2.6.5"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-18T11:30:33Z",
+   "tag_name": "v2.6.4"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-17T20:43:56Z",
@@ -657,6 +678,9 @@
   "vscode-v1.0.0",
   "vscode-v0.0.13",
   "vscode-v0.0.12",
+  "v2.6.6",
+  "v2.6.5",
+  "v2.6.4",
   "v2.6.3",
   "v2.6.1",
   "v2.6.0",

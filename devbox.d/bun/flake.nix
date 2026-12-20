@@ -11,7 +11,7 @@
       systems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
-      version = "1.4.5";
+      version = "1.5.0";
 
       # Bun publishes pre-compiled release zips at this URL. The
       # "baseline" variant targets Nehalem (2008) ISA — no AVX/AVX2 —
@@ -32,7 +32,7 @@
 
             src = pkgs.fetchurl {
               url = releaseUrl;
-              sha256 = "sha256-3LI6GKHC//EtV7zvaW27tC62f94p9DgW7LWVRZokxGM=";
+              sha256 = "sha256-leV+7L4V1FcLA1O60Onu4zZWyKTlM67oZ3ga2+LacB0=";
             };
 
             nativeBuildInputs = [

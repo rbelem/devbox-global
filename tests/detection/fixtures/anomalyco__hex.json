@@ -4,62 +4,69 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-linux-arm64",
-     "name": "hex-3.9.0-linux-arm64"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-linux-arm64",
+     "name": "hex-3.9.1-linux-arm64"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-linux-arm64.deb",
-     "name": "hex-3.9.0-linux-arm64.deb"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-linux-arm64.deb",
+     "name": "hex-3.9.1-linux-arm64.deb"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-linux-arm64.rpm",
-     "name": "hex-3.9.0-linux-arm64.rpm"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-linux-arm64.rpm",
+     "name": "hex-3.9.1-linux-arm64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-linux-x64",
-     "name": "hex-3.9.0-linux-x64"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-linux-x64",
+     "name": "hex-3.9.1-linux-x64"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-linux-x64.deb",
-     "name": "hex-3.9.0-linux-x64.deb"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-linux-x64.deb",
+     "name": "hex-3.9.1-linux-x64.deb"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-linux-x64.rpm",
-     "name": "hex-3.9.0-linux-x64.rpm"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-linux-x64.rpm",
+     "name": "hex-3.9.1-linux-x64.rpm"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-macos-arm64.dmg",
-     "name": "hex-3.9.0-macos-arm64.dmg"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-macos-arm64.dmg",
+     "name": "hex-3.9.1-macos-arm64.dmg"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-macos-arm64.zip",
-     "name": "hex-3.9.0-macos-arm64.zip"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-macos-arm64.zip",
+     "name": "hex-3.9.1-macos-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-windows-arm64.com",
-     "name": "hex-3.9.0-windows-arm64.com"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-windows-arm64.com",
+     "name": "hex-3.9.1-windows-arm64.com"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-windows-arm64.exe",
-     "name": "hex-3.9.0-windows-arm64.exe"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-windows-arm64.exe",
+     "name": "hex-3.9.1-windows-arm64.exe"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-windows-x64.com",
-     "name": "hex-3.9.0-windows-x64.com"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-windows-x64.com",
+     "name": "hex-3.9.1-windows-x64.com"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-3.9.0-windows-x64.exe",
-     "name": "hex-3.9.0-windows-x64.exe"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-windows-x64.exe",
+     "name": "hex-3.9.1-windows-x64.exe"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-setup-3.9.0-windows-arm64.exe",
-     "name": "hex-setup-3.9.0-windows-arm64.exe"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-setup-3.9.1-windows-arm64.exe",
+     "name": "hex-setup-3.9.1-windows-arm64.exe"
     },
     {
-     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.0/hex-setup-3.9.0-windows-x64.exe",
-     "name": "hex-setup-3.9.0-windows-x64.exe"
+     "browser_download_url": "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-setup-3.9.1-windows-x64.exe",
+     "name": "hex-setup-3.9.1-windows-x64.exe"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-19T02:27:07Z",
+   "tag_name": "v3.9.1"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-17T21:10:04Z",
@@ -169,6 +176,13 @@
    "prerelease": false,
    "published_at": "2026-10-31T00:38:49Z",
    "tag_name": "v3.0.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-18T00:04:40Z",
+   "tag_name": "ios-beta-6554fa9f09ff"
   },
   {
    "assets": [],
@@ -1524,6 +1538,7 @@
  "repo": "anomalyco/hex",
  "tag_dates": {},
  "tags": [
+  "v3.9.1",
   "v3.9.0",
   "v3.8.1",
   "v3.8.0",
@@ -1638,6 +1653,7 @@
   "ios-beta-7948eeaca52d",
   "ios-beta-7894cac95151",
   "ios-beta-6776e90841c7",
+  "ios-beta-6554fa9f09ff",
   "ios-beta-5552df8a3f0c",
   "ios-beta-5467eca7d024",
   "ios-beta-3302fb4c0bef",
