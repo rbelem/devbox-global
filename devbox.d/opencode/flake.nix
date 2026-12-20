@@ -1,9 +1,11 @@
-# OpenCode 2.6.0 CLI, packaged from the upstream GitHub release desktop DEB.
+# OpenCode CLI and desktop app, packaged from the upstream GitHub release desktop DEB.
 #
 # Why the desktop DEB: upstream publishes no standalone CLI binary for the
 # amd64 line; the desktop DEB bundles the real CLI at
-# usr/share/opencode/opencode-cli, which is extracted here. The full
-# Electron desktop app (opt/OpenCode) is not packaged.
+# usr/share/opencode/opencode-cli, which is extracted here for the CLI
+# package. The desktop ELF is usr/bin/opencode in the DEB
+# (opt/OpenCode/ai.opencode is just a symlink to it) and is packaged as
+# opencode-desktop, with the bundled CLI installed alongside it.
 #
 # Bump: take the release asset
 # https://github.com/anomalyco/opencode/releases/download/v<version>/opencode-desktop-linux-amd64.deb,
@@ -11,7 +13,7 @@
 # SHA256SUMS), convert the hex digest to SRI (sha256-<base64 of the raw
 # digest>), and update the literal `version` and `srcHash` declared below.
 {
-  description = "OpenCode v2.6.0 - AI coding agent TUI (prebuilt deb CLI)";
+  description = "OpenCode - AI coding agent TUI and desktop app (prebuilt deb)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -33,16 +35,44 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
+
+          src = pkgs.fetchurl {
+            url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-linux-amd64.deb";
+            hash = srcHash;
+          };
+
+          desktopLibs = with pkgs; [
+            alsa-lib
+            fontconfig
+            libxkbcommon
+            wayland
+            libX11
+            nss
+            nspr
+            atk
+            at-spi2-atk
+            at-spi2-core
+            cups
+            libdrm
+            dbus
+            libxcomposite
+            libxdamage
+            libxfixes
+            libxrandr
+            libgbm
+            pango
+            cairo
+            libGL
+            vulkan-loader
+            stdenv.cc.cc.lib
+          ];
+
+          desktopLibPath = pkgs.lib.makeLibraryPath desktopLibs;
         in
         rec {
           opencode = pkgs.stdenv.mkDerivation {
             pname = "opencode";
-            inherit version;
-
-            src = pkgs.fetchurl {
-              url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-linux-amd64.deb";
-              hash = srcHash;
-            };
+            inherit version src;
 
             dontUnpack = true;
             dontStrip = true;
@@ -81,7 +111,7 @@
             '';
 
             meta = with pkgs.lib; {
-              description = "OpenCode v2.6.0 - AI coding agent TUI (prebuilt deb CLI)";
+              description = "OpenCode v${version} - AI coding agent TUI (prebuilt deb CLI)";
               homepage = "https://opencode.ai/v2/docs";
               license = licenses.mit;
               mainProgram = "opencode";
@@ -94,6 +124,67 @@
             };
           };
 
+          opencode-desktop = pkgs.stdenv.mkDerivation {
+            pname = "opencode-desktop";
+            inherit version src;
+
+            dontUnpack = true;
+            dontStrip = true;
+
+            nativeBuildInputs = with pkgs; [
+              autoPatchelfHook
+              xz
+              zstd
+              makeWrapper
+            ];
+
+            buildInputs = desktopLibs;
+
+            installPhase = ''
+              runHook preInstall
+
+              ar vx "$src"
+              if [ -e data.tar.zst ]; then
+                unzstd -q -f data.tar.zst -o data.tar
+              else
+                mv data.tar.xz data.tar
+              fi
+              tar -xf data.tar
+
+              install -D -m755 usr/bin/opencode $out/bin/opencode-desktop-real
+              install -D -m755 usr/share/opencode/opencode-cli $out/share/opencode/opencode-cli
+              install -D -m644 usr/share/opencode/opencode-cli.version $out/share/opencode/opencode-cli.version
+              ln -s ../share/opencode/opencode-cli $out/bin/opencode-cli
+              ln -s ../share/opencode/opencode-cli.version $out/bin/opencode-cli.version
+
+              cp -r usr/share/icons $out/share/icons
+
+              install -D -m644 usr/share/applications/ai.opencode.desktop.desktop $out/share/applications/ai.opencode.desktop.desktop
+              sed -i -e "s|^Exec=/usr/bin/opencode|Exec=$out/bin/opencode-desktop|" $out/share/applications/ai.opencode.desktop.desktop
+
+              makeWrapper $out/bin/opencode-desktop-real $out/bin/opencode-desktop --prefix LD_LIBRARY_PATH : "${desktopLibPath}"
+
+              runHook postInstall
+            '';
+
+            doInstallCheck = true;
+            installCheckPhase = ''
+              runHook preInstallCheck
+              export HOME="$TMPDIR"
+              $out/bin/opencode-desktop --version | grep -q "${version}"
+              $out/bin/opencode-desktop --list-scenes > /dev/null
+              runHook postInstallCheck
+            '';
+
+            meta = with pkgs.lib; {
+              description = "OpenCode v${version} - desktop app (prebuilt deb)";
+              homepage = "https://opencode.ai/v2/docs";
+              license = licenses.mit;
+              mainProgram = "opencode-desktop";
+              platforms = supportedSystems;
+            };
+          };
+
           default = opencode;
         }
       );
@@ -102,6 +193,10 @@
         opencode = {
           type = "app";
           program = "${self.packages.${system}.opencode}/bin/opencode";
+        };
+        opencode-desktop = {
+          type = "app";
+          program = "${self.packages.${system}.opencode-desktop}/bin/opencode-desktop";
         };
         default = self.apps.${system}.opencode;
       });
