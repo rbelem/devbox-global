@@ -6,7 +6,7 @@
   # Pinned to a tag so bin/update-flake can parse and bump the version.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    ai-memory.url = "github:akitaonrails/ai-memory/v3.7.7";
+    ai-memory.url = "github:akitaonrails/ai-memory/v3.7.8";
   };
 
   outputs =
