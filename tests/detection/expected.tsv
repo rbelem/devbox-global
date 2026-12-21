@@ -18,7 +18,7 @@
 # status     the status the table must show
 agent-browser	vercel-labs/agent-browser	asset	v	0	0.45.1	0.45.1	✓
 agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.1	1.4.1	✓
-ai-memory	akitaonrails/ai-memory	source	v	3	3.7.5	3.7.5	✓
+ai-memory	akitaonrails/ai-memory	source	v	3	3.7.6	3.7.6	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.6.0	0.6.0	✓
@@ -66,7 +66,7 @@ rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓
 rtk	rtk-ai/rtk	source	v	1	1.4.0	1.4.0	✓
 rustxng	sahenjp/RustXNG	asset	v	0	0.70.0	0.70.0	✓
 skillranker	Dicklesworthstone/skillranker	source	v	0	dynamic	unknown	?? (dynamic-version)
-skills	vercel-labs/skills	source	v	1	1.11.0	1.11.0	✓
+skills	vercel-labs/skills	source	v	1	1.12.1	1.12.1	✓
 skillspector	NVIDIA/SkillSpector	source	v	2	2.14.0	2.14.0	✓
 steel-takeoff	monozukuri-ai/ezdwg	source	v	0	0.24.0	0.24.0	✓
 vela	unknown	none	v	0	0.1.6	unknown	??
