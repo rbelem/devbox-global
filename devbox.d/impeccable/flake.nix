@@ -16,7 +16,7 @@
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
-      version = "4.13.8";
+      version = "4.13.20";
     in
     {
       packages = forAllSystems (
@@ -28,7 +28,7 @@
             owner = "pbakaus";
             repo = "impeccable";
             rev = "cli-v${version}";
-            hash = "sha256-Wo0pTsJMNW0fvTs8zNYmlY26kfuXKjjnZU1sxS9HNp4=";
+            hash = "sha256-FJdXpDttlpSQFgkOvBeZpvJvGEdE8jAE2MJRmY8cLrs=";
           };
 
           # Inject the package-lock.json into source.
@@ -57,7 +57,7 @@
           npmDeps = pkgs.fetchNpmDeps {
             name = "impeccable-npm-deps";
             src = npmDepsSrc;
-            hash = "sha256-Su52km00wNR0bvS2kpfpIGEYpiAVAV02f3yr+EYVR0k=";
+            hash = "sha256-RpLZKpHczmGy8zzITxHoTbD8Ta4ZfTdt5gJqxFFW4R8=";
             # npmDepsFetcherVersion 2 skips optional deps (which would otherwise
             # be fetched from the lockfile metadata and fail on transient
             # registry errors). Required because 3.3.1+ pulls in platform-specific

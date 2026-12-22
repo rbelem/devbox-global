@@ -1,1 +1,0 @@
-Hold: perArchSha256 must be set from the release asset API or nix store prefetch-file, not build-capture; this repo's CDN serves stale release bytes (see flake.nix). Remove this file after updating the four hashes by hand.

@@ -15,7 +15,7 @@
       forAllSystems =
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
-      version = "0.25.0";
+      version = "0.26.0";
 
       systemToTarget = {
         "x86_64-linux" = "linux-x64";
@@ -25,10 +25,10 @@
       };
 
       systemToHash = {
-        "x86_64-linux" = "sha256-/DMBFRqbNUALAiPXMEHOqF+xiXLW3FyXorvcQn+tKv4=";
-        "aarch64-linux" = "sha256-Es9KOK4d8oLe4p//5TkTTdaUPWZyU6EcI7HZ7CSfHYg=";
-        "x86_64-darwin" = "sha256-0X+YESQuU2/Lw+cYDFjzBuJ+9DqtQOLovHMAiLF2yWA=";
-        "aarch64-darwin" = "sha256-Kld5CbR4JCvHWYK+MLwsXr+aAET8OKrZSxEat+mpkuA=";
+        "x86_64-linux" = "sha256-PtmrS1rX+m8poNSSVrYCaWjtVPt1biJO19w5LOGsUsA=";
+        "aarch64-linux" = "sha256-YxmwEgu59iHujuPZGdIPD0rzguIe1nXBDaWTZsXzuOM=";
+        "x86_64-darwin" = "sha256-CVtf+W6B7CC8Pdgji0uA4Ps5pNfOeccpxLTLJ90HDs0=";
+        "aarch64-darwin" = "sha256-pURE5Nr62+Y+8iIaTZGsrdn/n/Zxcb7IimvS9nuNVUM=";
       };
     in
     {
