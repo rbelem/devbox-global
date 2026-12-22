@@ -32,6 +32,7 @@ run "detection oracle" python3 tests/detection/oracle.py
 run "detection refresh" bash tests/detection/refresh-contract.sh
 run "version spelling" bash tests/update/version-spelling.sh
 run "hash resolution" bash tests/update/hash-resolution.sh
+run "duplicate variants" bash tests/update/duplicate-target.sh
 run "hold" bash tests/update/hold.sh
 run "auto-hold" bash tests/update/auto-hold.sh
 run "config-sync" bash tests/config-sync.sh

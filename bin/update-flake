@@ -871,10 +871,21 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
     if [[ ${#TARGETS[@]} -gt 0 ]]; then
         echo ""
         echo "${BOLD}${CYAN}Applying updates...${NC}"
+        # Variant rows (opencode and opencode#opencode-desktop) share one
+        # flake.nix. Once the first row rewrites it to the new version, the
+        # second row's old version is gone; do not retry and report a fake
+        # "could not find version" failure for an already-updated flake.
+        declare -A SEEN_FLAKE_TARGET=()
         for name in "${TARGETS[@]}"; do
             echo ""
             installed="${DET_INSTALLED[$name]:-unknown}"
             latest="${DET_LATEST[$name]:-unknown}"
+            hold_dir="${name%%#*}"
+            if [[ "${SEEN_FLAKE_TARGET[$hold_dir]:-}" == "$latest" ]]; then
+                echo "  ${BOLD}${name}${NC}: $hold_dir already updated to $latest — skipping duplicate variant"
+                continue
+            fi
+            SEEN_FLAKE_TARGET["$hold_dir"]="$latest"
             # The candidate must resolve to a downloadable release asset before
             # the flake is rewritten: a missing asset means a broken build.
             reason="$(verify_candidate_asset "$name" "$latest")"
@@ -882,7 +893,6 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
                 echo "  ${BOLD}${name}${NC}: candidate $latest has no downloadable asset (${reason}) — skipping."
                 continue
             fi
-            hold_dir="${name%%#*}"
             hold_backup="$(mktemp -d)"
             cp "$DEVBOX_D/$hold_dir/flake.nix" "$hold_backup/flake.nix"
             if [[ -f "$DEVBOX_D/$hold_dir/flake.lock" ]]; then
