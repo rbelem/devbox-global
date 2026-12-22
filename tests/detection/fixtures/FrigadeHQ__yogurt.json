@@ -4,54 +4,61 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/latest-linux.yml",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/latest-linux.yml",
      "name": "latest-linux.yml"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/latest-mac.yml",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/latest-mac.yml",
      "name": "latest-mac.yml"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/latest.yml",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/latest.yml",
      "name": "latest.yml"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-linux-x86_64-setup.AppImage",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-linux-x86_64-setup.AppImage",
      "name": "Yogurt-linux-x86_64-setup.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-linux-x86_64.AppImage",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-linux-x86_64.AppImage",
      "name": "Yogurt-linux-x86_64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-mac-arm64.dmg",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-mac-arm64.dmg",
      "name": "Yogurt-mac-arm64.dmg"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-mac-arm64.dmg.blockmap",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-mac-arm64.dmg.blockmap",
      "name": "Yogurt-mac-arm64.dmg.blockmap"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-mac-arm64.zip",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-mac-arm64.zip",
      "name": "Yogurt-mac-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-mac-arm64.zip.blockmap",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-mac-arm64.zip.blockmap",
      "name": "Yogurt-mac-arm64.zip.blockmap"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-windows-x64-setup.exe",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-windows-x64-setup.exe",
      "name": "Yogurt-windows-x64-setup.exe"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-windows-x64.exe",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-windows-x64.exe",
      "name": "Yogurt-windows-x64.exe"
     },
     {
-     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.123/Yogurt-windows-x64.exe.blockmap",
+     "browser_download_url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.124/Yogurt-windows-x64.exe.blockmap",
      "name": "Yogurt-windows-x64.exe.blockmap"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-22T07:51:34Z",
+   "tag_name": "v0.3.124"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-20T09:05:04Z",
@@ -880,6 +887,7 @@
  "repo": "FrigadeHQ/yogurt",
  "tag_dates": {},
  "tags": [
+  "v0.3.124",
   "v0.3.123",
   "v0.3.122",
   "v0.3.121",

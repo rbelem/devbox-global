@@ -18,7 +18,7 @@
 # status     the status the table must show
 agent-browser	vercel-labs/agent-browser	asset	v	0	0.45.1	0.45.1	✓
 agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.1	1.4.1	✓
-ai-memory	akitaonrails/ai-memory	source	v	3	3.7.8	3.7.8	✓
+ai-memory	akitaonrails/ai-memory	source	v	3	3.8.1	3.8.1	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
@@ -52,8 +52,8 @@ kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
 open-code-review	alibaba/open-code-review	asset	v	1	1.15.0	1.15.0	✓
-opencode	anomalyco/opencode	asset	v	2	2.6.6	2.6.6	✓
-opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.6.6	2.6.6	✓
+opencode	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓
+opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 # opencode-native's download URL carries the literal tag
 # cli-rs-v0.1.0-preview.6 before ${version} in the filename, so the
@@ -66,10 +66,10 @@ rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓
 rtk	rtk-ai/rtk	source	v	1	1.4.0	1.4.0	✓
 rustxng	sahenjp/RustXNG	asset	v	0	0.70.0	0.70.0	✓
 skillranker	Dicklesworthstone/skillranker	source	v	0	dynamic	unknown	?? (dynamic-version)
-skills	vercel-labs/skills	source	v	1	1.12.1	1.12.1	✓
+skills	vercel-labs/skills	source	v	1	1.12.2	1.12.2	✓
 skillspector	NVIDIA/SkillSpector	source	v	2	2.14.0	2.14.0	✓
 steel-takeoff	monozukuri-ai/ezdwg	source	v	0	0.24.0	0.24.0	✓
 vela	unknown	none	v	0	0.1.6	unknown	??
 wigolo-git	rbelem/wigolo	source	v	0	0.3.5-git.22f8595	unknown	??
-yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.123	0.3.123	✓
+yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.124	0.3.124	✓
 zg	zvec-ai/zvec-grep	source	v	0	0.3.1	0.3.1	✓
