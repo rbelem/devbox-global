@@ -464,6 +464,92 @@ print(f"{replaced} hash {noun} from the manifest{suffix}")
 PY
 }
 
+# ── Fill the hashes of an asset flake from the release asset digests ──
+# GitHub publishes a sha256 digest ("sha256:<hex>") for every release asset.
+# When every system in systemToTarget has exactly one asset whose name
+# contains its target and carries a digest, all systemToHash /
+# perArchSha256 entries can be filled from the API and no build is needed
+# to resolve the non-host architectures. All-or-nothing: any miss exits
+# non-zero without writing, and the caller falls back to the fakeHash reset.
+apply_asset_digests() {
+    local flake_nix="$1" new_ver="$2" origin="$3" prefix="$4"
+    python3 - "$flake_nix" "$new_ver" "$origin" "$prefix" <<'PY'
+import json, re, subprocess, sys
+
+flake_nix, new_ver, origin, prefix = sys.argv[1:5]
+if not origin or origin in ("-", "unknown") or "/" not in origin:
+    sys.exit(1)
+tag = new_ver if prefix in ("", "-") else prefix + new_ver
+proc = subprocess.run(["gh", "api", "repos/%s/releases/tags/%s" % (origin, tag)],
+                      capture_output=True, text=True, check=False)
+if proc.returncode != 0:
+    sys.exit(1)
+try:
+    release = json.loads(proc.stdout)
+except ValueError:
+    sys.exit(1)
+assets = release.get("assets") if isinstance(release, dict) else None
+if not isinstance(assets, list) or not assets:
+    sys.exit(1)
+
+text = open(flake_nix).read()
+marker = re.search(r"systemToTarget\s*=\s*{([^}]*)}", text)
+if not marker:
+    sys.exit(1)
+# Keys may be quoted ("x86_64-linux") or bare (x86_64-linux, as in
+# open-code-review's perArchSha256);
+# both spellings appear in the flakes this covers.
+pair = r'(?:"([^"]+)"|([A-Za-z0-9_][A-Za-z0-9_.\-]*))\s*=\s*"([^"]+)"'
+system_to_target = {}
+for quoted, bare, target in re.findall(pair, marker.group(1)):
+    system_to_target[quoted or bare] = target
+if not system_to_target:
+    sys.exit(1)
+
+# Every entry of a per-system hash map must be covered by systemToTarget,
+# or filling only the covered systems would leave a stale hash behind.
+for attr in ("systemToHash", "perArchSha256"):
+    block = re.search(r"\b" + attr + r"\s*=\s*{([^}]*)}", text)
+    if block:
+        keys = {quoted or bare for quoted, bare, _value in
+                re.findall(pair, block.group(1))}
+        if keys != set(system_to_target):
+            sys.exit(1)
+
+def to_sri(hexhash):
+    out = subprocess.run(["nix", "hash", "to-sri", "--type", "sha256", hexhash],
+                         capture_output=True, text=True, check=False)
+    return out.stdout.strip() if out.returncode == 0 else None
+
+resolved = {}
+for system, target in system_to_target.items():
+    matches = []
+    for asset in assets:
+        if not isinstance(asset, dict):
+            continue
+        digest = asset.get("digest") or ""
+        found = re.fullmatch(r"sha256:([0-9a-fA-F]{64})", digest.strip())
+        if found and target in (asset.get("name") or ""):
+            matches.append(found.group(1))
+    if len(matches) != 1:
+        sys.exit(1)
+    sri = to_sri(matches[0])
+    if not sri or not sri.startswith("sha256-"):
+        sys.exit(1)
+    resolved[system] = sri
+
+new_text = text
+for system, sri in resolved.items():
+    pattern = re.compile(r'((?:"%s"|%s)\s*=\s*)"sha256-[^"]*"' % (re.escape(system), re.escape(system)))
+    new_text, count = pattern.subn(lambda m: '%s"%s"' % (m.group(1), sri), new_text)
+    if count != 1:
+        sys.exit(1)
+open(flake_nix, "w").write(new_text)
+noun = "entry" if len(resolved) == 1 else "entries"
+print(f"{len(resolved)} hash {noun} from release asset digests")
+PY
+}
+
 # ── Update a single flake package ──
 update_flake() {
     local name="$1" old_ver="$2" new_ver="$3"
@@ -518,7 +604,9 @@ update_flake() {
         fi
     fi
 
-    # 3. Reset hashes to literal fake hashes (no pkgs dependency, works in any
+    # 3. Fill hashes from release asset digests (asset flakes) when every
+    #    system is covered; otherwise reset hashes to literal fake hashes
+    #    (no pkgs dependency, works in any
     #    scope). Each attribute gets its own fake, so the build error says
     #    which one failed.
     #    Named attrs: hash, srcHash, cargoHash, npmDepsHash, pnpmDepsHash,
@@ -536,6 +624,17 @@ update_flake() {
             echo "    ! could not fill hashes from the manifest — resetting to fakeHash"
             reset_hashes "$flake_nix" "$hash_attrs"
             echo "    ✓ hashes reset to fakeHash"
+        fi
+    elif [[ "${DET_KIND[$name]:-}" == "asset" ]]; then
+        local asset_msg
+        if asset_msg="$(apply_asset_digests "$flake_nix" "$new_ver" "$repo" "${DET_PREFIX[$name]:-}")"; then
+            echo "    ✓ $asset_msg"
+        elif grep -qE "(^|[[:space:]])($hash_attrs)[[:space:]]*=[[:space:]]*\"sha256-" "$flake_nix" 2>/dev/null \
+            || grep -qE '"[^"]+"[[:space:]]*=[[:space:]]*"sha256-' "$flake_nix" 2>/dev/null; then
+            reset_hashes "$flake_nix" "$hash_attrs"
+            echo "    ✓ hashes reset to fakeHash"
+        else
+            echo "    - no hashes to reset"
         fi
     elif grep -qE "(^|[[:space:]])($hash_attrs)[[:space:]]*=[[:space:]]*\"sha256-" "$flake_nix" 2>/dev/null \
         || grep -qE '"[^"]+"[[:space:]]*=[[:space:]]*"sha256-' "$flake_nix" 2>/dev/null; then
