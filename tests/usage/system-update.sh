@@ -4,9 +4,9 @@
 # The pipeline runs against throwaway git repositories with fake devbox, nix,
 # sudo and usage-profile binaries on PATH. No network, no sudo, no rebuild.
 # The contract under test: the idle gate can stop the run, dirty repos are
-# left alone, each repo gets its own atomic commit, the privileged commands
-# are the documented ones, and a password-less failure becomes the
-# needs-sudo phase instead of a crash.
+# left alone, each repo gets its own atomic commit pushed to its fake
+# origin (never forced), the privileged commands are the documented ones,
+# and a password-less failure becomes the needs-sudo phase instead of a crash.
 #
 # Usage: tests/usage/system-update.sh
 set -euo pipefail
@@ -169,7 +169,7 @@ SH
 }
 
 make_repos() {
-    rm -rf "$WORK/devbox-global" "$WORK/nix-config" "$WORK/global"
+    rm -rf "$WORK/devbox-global" "$WORK/nix-config" "$WORK/global" "$WORK/devbox-global-origin.git" "$WORK/nix-config-origin.git" "$WORK/diverged-clone"
     mkdir -p "$WORK/devbox-global/devbox.d/pkg" "$WORK/devbox-global/tests/detection" "$WORK/devbox-global/bin"
     printf 'agents\n' > "$WORK/devbox-global/AGENTS.md"
     printf 'old contract\n' > "$WORK/devbox-global/tests/detection/expected.tsv"
@@ -203,6 +203,9 @@ SH
     git -C "$WORK/devbox-global" config user.email test@example.invalid
     git -C "$WORK/devbox-global" add .
     git -C "$WORK/devbox-global" commit -q -m initial
+    git init -q --bare -b main "$WORK/devbox-global-origin.git"
+    git -C "$WORK/devbox-global" remote add origin "$WORK/devbox-global-origin.git"
+    git -C "$WORK/devbox-global" push -q origin main
     # The pipeline already ran the suite; its own commit must not run it again.
     printf '#!/bin/sh\nexit 1\n' > "$WORK/devbox-global/.git/hooks/pre-commit"
     chmod +x "$WORK/devbox-global/.git/hooks/pre-commit"
@@ -215,6 +218,9 @@ SH
     git -C "$WORK/nix-config" config user.email test@example.invalid
     git -C "$WORK/nix-config" add .
     git -C "$WORK/nix-config" commit -q -m initial
+    git init -q --bare -b main "$WORK/nix-config-origin.git"
+    git -C "$WORK/nix-config" remote add origin "$WORK/nix-config-origin.git"
+    git -C "$WORK/nix-config" push -q origin main
 
     mkdir -p "$WORK/runtime"
     printf 'export GITHUB_TOKEN=from-cache\n' > "$WORK/runtime/devbox-secrets.sh"
@@ -300,6 +306,9 @@ else
 fi
 grep -q "gh-api-ok" "$WORK/fake.log" && ok "the gh preflight used the cached token" || bad "the gh preflight used the cached token"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
+[[ "$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)" == "$(git -C "$WORK/devbox-global" rev-parse HEAD)" ]] && ok "the devbox-global push advanced its remote to the new commit" || bad "the devbox-global push advanced its remote to the new commit"
+[[ "$(git -C "$WORK/nix-config-origin.git" rev-parse refs/heads/main)" == "$(git -C "$WORK/nix-config" rev-parse HEAD)" ]] && ok "the nix-config push advanced its remote to the new commit" || bad "the nix-config push advanced its remote to the new commit"
+python3 -c 'import json,re,sys; d=json.load(open(sys.argv[1])); assert re.search(r"devbox-global:[0-9a-f]+ pushed", d["detail"]), d; assert re.search(r"nix-config:[0-9a-f]+ pushed", d["detail"]), d' "$WORK/out.json" && ok "the detail records both pushes" || bad "the detail records both pushes"
 git -C "$WORK/devbox-global" show --format= --name-only HEAD >"$WORK/db-files"
 if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" "$WORK/db-files" && grep -qx "tests/detection/expected.tsv" "$WORK/db-files" && grep -qx "bin/new-tool" "$WORK/db-files"; then
     ok "the devbox commit holds the updated files, the contract and a new synced file"
@@ -482,6 +491,38 @@ make_repos
 FAKE_SWITCH_UNITS_FAIL=1 run_update --force --json >"$WORK/out-units.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "rebuild failed: user units failed: omarchy-hyprland.service, omarchy-session.target" in d["detail"], d' "$WORK/out-units.json" && ok "failed user units are named in a failed rebuild" || bad "failed user units are named in a failed rebuild"
 grep -q "nix-env -p /nix/var/nix/profiles/system" "$WORK/fake.log" && bad "generations are not pruned when user units fail" || ok "generations are not pruned when user units fail"
+
+# -- a diverged remote refuses the push and keeps the local commit --------
+make_repos
+git clone -q "$WORK/devbox-global-origin.git" "$WORK/diverged-clone"
+git -C "$WORK/diverged-clone" config user.name test
+git -C "$WORK/diverged-clone" config user.email test@example.invalid
+printf 'remote advance\n' >> "$WORK/diverged-clone/AGENTS.md"
+git -C "$WORK/diverged-clone" add AGENTS.md
+git -C "$WORK/diverged-clone" commit -q -m "remote advance"
+git -C "$WORK/diverged-clone" push -q origin main
+remote_head="$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)"
+run_update --force --json >"$WORK/out-diverged.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "push failed: devbox-global" in d["detail"], d' "$WORK/out-diverged.json" && ok "a diverged remote fails the run naming the failed push" || bad "a diverged remote fails the run naming the failed push"
+[[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "the local commit is retained after a refused push" || bad "the local commit is retained after a refused push"
+[[ "$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)" == "$remote_head" ]] && ok "the diverged remote is left untouched by the refused push" || bad "the diverged remote is left untouched by the refused push"
+
+# -- a repo with no origin remote is push-skipped, not failed ---------------
+make_repos
+git -C "$WORK/devbox-global" remote remove origin
+git -C "$WORK/nix-config" remote remove origin
+run_update --force --json >"$WORK/out-no-origin.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "push skipped: devbox-global (no origin remote)" in d["detail"] and "push skipped: nix-config (no origin remote)" in d["detail"], d' "$WORK/out-no-origin.json" && ok "no origin remote skips the push and the run continues" || bad "no origin remote skips the push and the run continues"
+[[ "$(commit_count "$WORK/devbox-global")" == 2 && "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "both repos still commit without an origin" || bad "both repos still commit without an origin"
+
+# -- a detached HEAD fails the push cleanly and keeps the commit ------------
+make_repos
+git -C "$WORK/devbox-global" checkout -q --detach HEAD
+remote_head="$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)"
+run_update --force --json >"$WORK/out-detached.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "push failed: devbox-global" in d["detail"], d' "$WORK/out-detached.json" && ok "a detached HEAD fails the push cleanly" || bad "a detached HEAD fails the push cleanly"
+[[ "$(commit_count "$WORK/devbox-global")" == 2 ]] && ok "the local commit is retained after a detached push failure" || bad "the local commit is retained after a detached push failure"
+[[ "$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)" == "$remote_head" ]] && ok "a detached HEAD push never touches the remote" || bad "a detached HEAD push never touches the remote"
 
 # -- a bogus inherited git identity never reaches a commit ----------------
 make_repos

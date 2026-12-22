@@ -8,15 +8,18 @@
 #   devbox-global   devbox global update
 #                   devbox global run update-flake
 #                   devbox global install (build + install the updated pins)
-#                   reverse-sync global -> repo, run the checks, commit
-#   nix-config      nix flake update (flake.lock is always committed)
+#                   reverse-sync global -> repo, run the checks, commit, push
+#   nix-config      nix flake update (flake.lock is committed, then pushed)
 #                   sudo nix-env -p /nix/var/nix/profiles/system \
 #                        --delete-generations +1
 #                   sudo nixos-rebuild switch --flake .#book3
 #
-# Every repo change is committed on its own (one update, one commit); a
-# failed check leaves the tree dirty and nothing committed. The script never
-# touches a repo with uncommitted tracked changes.
+# Every repo change is committed on its own (one update, one commit) and
+# pushed with a plain `git push origin <branch>` (never force); a failed
+# check leaves the tree dirty and nothing committed. A repo with no origin
+# remote is recorded as push-skipped and the run continues; a refused push
+# (or a detached HEAD) fails the run with the local commits left intact.
+# The script never touches a repo with uncommitted tracked changes.
 #
 # The phase is an explicit state: idle -> running -> updated | noop |
 # rebuild-deferred | needs-sudo | failed. --check prints it, --detach starts
@@ -86,8 +89,8 @@ usage() {
 Usage: system-update [OPTIONS]
 
 Run the idle-gated update pipeline:
-  devbox-global: devbox global update, update-flake, install, reverse sync, checks, commit
-  nix-config:    nix flake update, commit, generation cleanup, nixos-rebuild
+  devbox-global: devbox global update, update-flake, install, reverse sync, checks, commit, push
+  nix-config:    nix flake update, commit, push, generation cleanup, nixos-rebuild
 
 Options:
   --check            print the current phase/usage as JSON and exit
@@ -443,6 +446,41 @@ commit_repo() {
     return 1
 }
 
+push_repo() {
+    local repo="$1"
+    local name branch sha marker reason
+    name="$(basename "$repo")"
+    if ! git -C "$repo" remote get-url origin >/dev/null 2>&1; then
+        detail_add "push skipped: $name (no origin remote)"
+        say "$name: push skipped (no origin remote)"
+        return 0
+    fi
+    branch="$(git -C "$repo" branch --show-current 2>/dev/null || true)"
+    if [[ -z "$branch" ]]; then
+        fail "push failed: $name (detached HEAD)"
+        return 1
+    fi
+    marker="$(wc -l < "$LOG")"
+    if ! run_in "$repo" git push origin "$branch"; then
+        reason="$(tail -n +"$marker" "$LOG" | grep -E 'rejected|^error:|^fatal:' | tail -n 3 | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')"
+        if [[ -z "$reason" ]]; then
+            reason="$(tail -n 2 "$LOG" | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')"
+        fi
+        if [[ -n "$reason" ]]; then
+            fail "push failed: $name ($reason)"
+        else
+            fail "push failed: $name"
+        fi
+        return 1
+    fi
+    if ! $DRY_RUN; then
+        sha="$(git -C "$repo" rev-parse --short HEAD)"
+        detail_add "$name:$sha pushed"
+        say "$name: pushed $sha ($branch)"
+    fi
+    return 0
+}
+
 # A failed install leaves the live copy with the uncommitted flake bumps from
 # update-flake; the repo is still the last good state. Push it back so the
 # next run (and the user's next shell) starts from what git has.
@@ -580,6 +618,9 @@ update_devbox_global() {
     fi
     if commit_repo "$repo" "$message" --no-verify "${paths[@]}"; then
         say "devbox-global: committed $(git -C "$repo" rev-parse --short HEAD)"
+        if ! push_repo "$repo"; then
+            return 1
+        fi
     else
         fail "devbox-global commit failed"
         return 1
@@ -607,6 +648,9 @@ update_nix_config() {
                 return 1
             fi
             say "nix-config: saved $(git -C "$repo" rev-parse --short HEAD)"
+            if ! push_repo "$repo"; then
+                return 1
+            fi
         else
             say "skip nix-config: uncommitted tracked changes in $repo"
             detail_add "nix-config dirty"
@@ -622,6 +666,9 @@ update_nix_config() {
         run git -C "$repo" add -- flake.lock
         if commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
             say "nix-config: committed $(git -C "$repo" rev-parse --short HEAD)"
+            if ! push_repo "$repo"; then
+                return 1
+            fi
         else
             fail "nix-config commit failed"
             return 1
