@@ -8,6 +8,11 @@
 # The flake lint has a ratchet: a parse or nixfmt error always fails, a statix
 # finding fails only outside tests/known-lint-findings.txt. The findings in
 # that list are pre-existing; a new one is a regression.
+#
+# Usage: tests/run-checks.sh [--quiet]
+#   --quiet  print one ok/FAIL line per check and capture passing test output
+#            (failures still print their full output); the hook uses this so a
+#            commit does not flood an agent's context with ~700 lines.
 set -uo pipefail
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -20,7 +25,46 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
     GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_PREFIX GIT_NAMESPACE \
     GIT_CEILING_DIRECTORIES GIT_DISCOVERY_ACROSS_FILESYSTEM
 
-if [[ "${1:-}" == "--check-git-env" ]]; then
+MODE=run
+QUIET=false
+while (( $# > 0 )); do
+    case "$1" in
+        -q|--quiet) QUIET=true; shift ;;
+        --check-git-env) MODE=check-git-env; shift ;;
+        --check-quiet) MODE=check-quiet; QUIET=true; shift ;;
+        *) echo "usage: tests/run-checks.sh [--quiet]" >&2; exit 2 ;;
+    esac
+done
+
+status=0
+
+run() {
+    local name="$1"
+    shift
+    if $QUIET; then
+        local output rc
+        output="$("$@" 2>&1)"
+        rc=$?
+        if (( rc == 0 )); then
+            printf 'ok   %s\n' "$name"
+        else
+            printf 'FAIL %s\n' "$name" >&2
+            [[ -n "$output" ]] && printf '%s\n' "$output" >&2
+            status=1
+        fi
+        return 0
+    fi
+    echo "--- $name"
+    if "$@"; then
+        echo "--- $name: ok"
+    else
+        echo "--- $name: FAILED" >&2
+        status=1
+    fi
+}
+
+# Internal self-checks driven by tests/checks-runner.sh.
+if [[ "$MODE" == "check-git-env" ]]; then
     for name in GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
         GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_PREFIX GIT_NAMESPACE \
         GIT_CEILING_DIRECTORIES GIT_DISCOVERY_ACROSS_FILESYSTEM; do
@@ -32,20 +76,16 @@ if [[ "${1:-}" == "--check-git-env" ]]; then
     echo "run-checks: inherited git environment cleared"
     exit 0
 fi
-
-status=0
-
-run() {
-    local name="$1"
-    shift
-    echo "--- $name"
-    if "$@"; then
-        echo "--- $name: ok"
-    else
-        echo "--- $name: FAILED" >&2
-        status=1
+if [[ "$MODE" == "check-quiet" ]]; then
+    run "probe pass" bash -c 'printf "probe-pass-output\n"'
+    run "probe fail" bash -c 'printf "probe-fail-output\n" >&2; exit 1'
+    if [[ "$status" != 1 ]]; then
+        echo "run-checks: quiet failure probe did not record a failure" >&2
+        exit 1
     fi
-}
+    echo "run-checks: quiet check passed"
+    exit 0
+fi
 
 run "detection contract" bash tests/detection/run.sh
 run "detection heuristics" bash tests/detection/heuristics.sh
@@ -84,7 +124,7 @@ lint_findings() {
 }
 
 if command -v statix >/dev/null 2>&1 && command -v nix-instantiate >/dev/null 2>&1; then
-    echo "--- flake lint"
+    $QUIET || echo "--- flake lint"
     parse_failures="$(lint_findings parse)"
     fmt_failures="$(lint_findings nixfmt)"
     statix_failures="$(lint_findings statix)"
@@ -97,11 +137,13 @@ if command -v statix >/dev/null 2>&1 && command -v nix-instantiate >/dev/null 2>
     done <<< "$statix_failures"
 
     if [[ -n "$parse_failures" || -n "$fmt_failures" || -n "$new_statix" ]]; then
-        echo "--- flake lint: FAILED" >&2
+        if $QUIET; then echo "FAIL flake lint" >&2; else echo "--- flake lint: FAILED" >&2; fi
         [[ -n "$parse_failures" ]] && printf '    parse error: %s\n' $parse_failures >&2
         [[ -n "$fmt_failures" ]] && printf '    unformatted: %s\n' $fmt_failures >&2
         [[ -n "$new_statix" ]] && printf '    new statix finding: %s\n' $new_statix >&2
         status=1
+    elif $QUIET; then
+        echo "ok   flake lint"
     else
         echo "--- flake lint: ok (only known findings)"
     fi

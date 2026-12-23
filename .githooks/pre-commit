@@ -59,7 +59,7 @@ if ! git diff --quiet --ignore-submodules -- \
     fi
 fi
 
-bash tests/run-checks.sh
+bash tests/run-checks.sh --quiet
 status=$?
 
 restore
