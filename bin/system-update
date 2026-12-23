@@ -224,6 +224,45 @@ run_in() {
     ( cd "$dir" && "$@" ) >>"$LOG" 2>&1
 }
 
+# >>> nixos-rebuild output parsing (extracted by tests/usage/rebuild-output.sh)
+# nixos-rebuild and switch-to-configuration expose these facts as prose.
+# Keep every known pattern here, with one fixture test per output form, so a
+# wording change is fixed in one place. The built system prefers the result
+# symlink nixos-rebuild build writes; the log line is the compatibility
+# fallback.
+# marker is the line count captured BEFORE the command; the command and its
+# output start on the next line. tail starts at marker + 1 so a previous run
+# line cannot be mistaken for this command's output.
+rebuild_built_system() {
+    local repo="$1" log="$2" path="" start=$((${3:-0} + 1))
+    if [[ -L "$repo/result" ]]; then
+        path="$(readlink -e "$repo/result" 2>/dev/null || true)"
+    fi
+    if [[ -z "$path" && -r "$log" ]]; then
+        path="$(tail -n +"$start" "$log" | sed -n 's/^Done\. The new configuration is //p' | tail -1)"
+    fi
+    [[ -n "$path" ]] && printf '%s\n' "$path"
+}
+
+rebuild_failed_user_units() {
+    local log="$1" start=$((${2:-0} + 1))
+    [[ -r "$log" ]] || return 0
+    tail -n +"$start" "$log" | sed -n 's/^warning: the following user units failed: //p' | tail -1
+}
+
+rebuild_left_live_units() {
+    local log="$1" start=$((${2:-0} + 1))
+    [[ -r "$log" ]] || return 1
+    tail -n +"$start" "$log" | grep -qE '^NOT restarting the following (changed |user )?units:'
+}
+
+rebuild_needs_password() {
+    local log="$1" start=$((${2:-0} + 1))
+    [[ -r "$log" ]] || return 1
+    tail -n +"$start" "$log" | grep -qiE 'password is required|terminal is required|no tty present|askpass'
+}
+# <<< nixos-rebuild output parsing
+
 state_write() {
     local phase="$1" detail="$2"
     PHASE="$phase"
@@ -704,7 +743,7 @@ update_nix_config() {
     # switch to the active system only re-runs activation and restarts
     # services for no change, so leave the live machine alone.
     local built_system active_system
-    built_system="$(tail -n +"$build_marker" "$LOG" | sed -n 's/^Done\. The new configuration is //p' | tail -1)"
+    built_system="$(rebuild_built_system "$repo" "$LOG" "$build_marker")"
     active_system="$(readlink -f /run/current-system 2>/dev/null || true)"
     if [[ -n "$built_system" && "$built_system" == "$active_system" ]]; then
         say "nix-config: the built system is already active; skipping the switch"
@@ -724,14 +763,14 @@ update_nix_config() {
     local marker
     marker="$(wc -l < "$LOG")"
     if ! run_in "$repo" env NIX_CONFIG="$SYSTEM_NIX_CONFIG" sudo -n nixos-rebuild switch --flake ".#$NIX_HOST"; then
-        if tail -n +"$marker" "$LOG" | grep -qiE 'password is required|terminal is required|no tty present|askpass'; then
+        if rebuild_needs_password "$LOG" "$marker"; then
             say "nix-config: rebuild needs a password; the NOPASSWD rule is not active yet"
             detail_add "rebuild needs sudo"
             state_write "needs-sudo" "$DETAIL"
             return 0
         fi
         local failed_units
-        failed_units="$(tail -n +"$marker" "$LOG" | sed -n 's/^warning: the following user units failed: //p' | tail -1)"
+        failed_units="$(rebuild_failed_user_units "$LOG" "$marker")"
         if [[ -n "$failed_units" ]]; then
             say "nix-config: user units failed: $failed_units"
             fail "rebuild failed: user units failed: $failed_units"
@@ -750,7 +789,7 @@ update_nix_config() {
     # Keeping that generation rooted until a switch restarts everything stops
     # GC from deleting the files under a running desktop session.
     local kept_old_generation=false
-    if tail -n +"$marker" "$LOG" | grep -qE '^NOT restarting the following (changed |user )?units:'; then
+    if rebuild_left_live_units "$LOG" "$marker"; then
         kept_old_generation=true
         say "nix-config: live units kept their old definition; keeping the previous generation"
         detail_add "previous generation kept"
