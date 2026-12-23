@@ -12,6 +12,27 @@ set -uo pipefail
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
+# A pre-commit hook passes repository selection variables (GIT_DIR is absolute
+# in a linked worktree). Tests that create throwaway git repos must not inherit
+# them, or their git commands operate on this checkout instead. Clear them once
+# for every check here, before any test runs.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
+    GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_PREFIX GIT_NAMESPACE \
+    GIT_CEILING_DIRECTORIES GIT_DISCOVERY_ACROSS_FILESYSTEM
+
+if [[ "${1:-}" == "--check-git-env" ]]; then
+    for name in GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
+        GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_PREFIX GIT_NAMESPACE \
+        GIT_CEILING_DIRECTORIES GIT_DISCOVERY_ACROSS_FILESYSTEM; do
+        if [[ -n "${!name:-}" ]]; then
+            echo "run-checks: inherited $name survived" >&2
+            exit 1
+        fi
+    done
+    echo "run-checks: inherited git environment cleared"
+    exit 0
+fi
+
 status=0
 
 run() {
@@ -39,6 +60,7 @@ run "config-sync" bash tests/config-sync.sh
 run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh
 run "system update" bash tests/usage/system-update.sh
+run "checks runner" bash tests/checks-runner.sh
 run "user services" bash tests/user-services.sh
 run "process-compose hc" bash tests/process-compose-hc.sh
 run "setup-devbox-bashrc" bash tests/setup-devbox-bashrc.sh
