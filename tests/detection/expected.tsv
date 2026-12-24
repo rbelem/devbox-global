@@ -51,7 +51,7 @@ kitesurf	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.3.0	0.3.0	✓
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
-open-code-review	alibaba/open-code-review	asset	v	1	1.15.0	1.15.0	✓
+open-code-review	alibaba/open-code-review	asset	v	1	1.15.1	1.15.1	✓
 opencode	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓
 opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
