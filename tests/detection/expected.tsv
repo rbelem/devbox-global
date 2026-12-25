@@ -18,7 +18,7 @@
 # status     the status the table must show
 agent-browser	vercel-labs/agent-browser	asset	v	0	0.45.1	0.45.1	✓
 agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.1	1.4.1	✓
-ai-memory	akitaonrails/ai-memory	source	v	3	3.8.1	3.8.1	✓
+ai-memory	akitaonrails/ai-memory	source	v	3	3.8.2	3.8.2	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
