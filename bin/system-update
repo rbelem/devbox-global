@@ -485,9 +485,37 @@ commit_repo() {
     return 1
 }
 
+# >>> push auth args (extracted by tests/usage/push-auth.sh)
+# Push through gh's credential helper with the refreshed GH_TOKEN. Touch the
+# helper list so a missing global helper (git-credential-libsecret/oauth not
+# on PATH in the unattended environment) is never consulted or allowed to
+# invoke an interactive askpass.
+push_auth_args() {
+    local remote_url="$1"
+    case "$remote_url" in
+        https://github.com/*)
+            printf '%s\n' \
+                "-c" "credential.helper=" \
+                "-c" "credential.https://github.com.helper=" \
+                "-c" "credential.https://github.com.helper=!gh auth git-credential"
+            ;;
+    esac
+}
+# <<< push auth args
+
+push_is_ahead() {
+    local repo="$1" branch remote_ref ahead
+    branch="$(git -C "$repo" branch --show-current 2>/dev/null || true)"
+    [[ -n "$branch" ]] || return 1
+    remote_ref="refs/remotes/origin/$branch"
+    git -C "$repo" rev-parse --verify -q "$remote_ref" >/dev/null 2>&1 || return 1
+    ahead="$(git -C "$repo" rev-list --count "$remote_ref..HEAD" 2>/dev/null || echo 0)"
+    [[ "$ahead" -gt 0 ]]
+}
+
 push_repo() {
     local repo="$1"
-    local name branch sha marker reason
+    local name branch sha marker reason remote_url
     name="$(basename "$repo")"
     if ! git -C "$repo" remote get-url origin >/dev/null 2>&1; then
         detail_add "push skipped: $name (no origin remote)"
@@ -499,9 +527,14 @@ push_repo() {
         fail "push failed: $name (detached HEAD)"
         return 1
     fi
+    refresh_secrets
+    remote_url="$(git -C "$repo" remote get-url origin 2>/dev/null || true)"
+    local -a auth_args=()
+    mapfile -t auth_args < <(push_auth_args "$remote_url")
     marker="$(wc -l < "$LOG")"
-    if ! run_in "$repo" git push origin "$branch"; then
-        reason="$(tail -n +"$marker" "$LOG" | grep -E 'rejected|^error:|^fatal:' | tail -n 3 | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')"
+    if ! run_in "$repo" timeout 120 env GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
+        git "${auth_args[@]}" push origin "$branch"; then
+        reason="$(tail -n +"$((marker + 1))" "$LOG" | grep -E 'rejected|^error:|^fatal:' | tail -n 3 | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')"
         if [[ -z "$reason" ]]; then
             reason="$(tail -n 2 "$LOG" | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')"
         fi
@@ -513,6 +546,7 @@ push_repo() {
         return 1
     fi
     if ! $DRY_RUN; then
+        CHANGED=true
         sha="$(git -C "$repo" rev-parse --short HEAD)"
         detail_add "$name:$sha pushed"
         say "$name: pushed $sha ($branch)"
@@ -645,6 +679,12 @@ update_devbox_global() {
     done < <(git -C "$repo" status --porcelain --untracked-files=all -- devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md tests/detection 2>/dev/null | cut -c4-)
     if (( "${#paths[@]}" == 0 )); then
         say "devbox-global: already up to date"
+        if push_is_ahead "$repo"; then
+            say "devbox-global: retrying push of commits ahead of origin"
+            if ! push_repo "$repo"; then
+                return 1
+            fi
+        fi
         return 0
     fi
     run git -C "$repo" add -- "${paths[@]}"
@@ -714,6 +754,12 @@ update_nix_config() {
         fi
     else
         say "nix-config: flake.lock already current"
+        if push_is_ahead "$repo"; then
+            say "nix-config: retrying push of commits ahead of origin"
+            if ! push_repo "$repo"; then
+                return 1
+            fi
+        fi
     fi
 
     if $NO_REBUILD; then

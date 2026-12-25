@@ -101,6 +101,7 @@ run "disable-package" bash tests/disable-package.sh
 run "usage profile" bash tests/usage/usage-profile.sh
 run "system update" bash tests/usage/system-update.sh
 run "rebuild output" bash tests/usage/rebuild-output.sh
+run "push auth" bash tests/usage/push-auth.sh
 run "checks runner" bash tests/checks-runner.sh
 run "user services" bash tests/user-services.sh
 run "process-compose hc" bash tests/process-compose-hc.sh

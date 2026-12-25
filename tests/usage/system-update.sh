@@ -84,6 +84,7 @@ SH
 set -euo pipefail
 printf 'nix %s\n' "$*" >> "$FAKE_LOG"
 [[ "$*" == "flake update" ]] || { echo "fake nix: $*" >&2; exit 2; }
+[[ "${FAKE_NIX_NO_CHANGE:-}" == "1" ]] && exit 0
 printf '# refreshed\n' >> flake.lock
 SH
     cat > "$WORK/fakebin/gh" <<'SH'
@@ -514,6 +515,26 @@ git -C "$WORK/nix-config" remote remove origin
 run_update --force --json >"$WORK/out-no-origin.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "push skipped: devbox-global (no origin remote)" in d["detail"] and "push skipped: nix-config (no origin remote)" in d["detail"], d' "$WORK/out-no-origin.json" && ok "no origin remote skips the push and the run continues" || bad "no origin remote skips the push and the run continues"
 [[ "$(commit_count "$WORK/devbox-global")" == 2 && "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "both repos still commit without an origin" || bad "both repos still commit without an origin"
+
+# -- commits left ahead by a failed push are retried on the next run --------
+make_repos
+printf 'ahead\n' > "$WORK/devbox-global/LOCAL_AHEAD"
+git -C "$WORK/devbox-global" add LOCAL_AHEAD
+git -C "$WORK/devbox-global" commit -q --no-verify -m "local ahead"
+ahead_sha="$(git -C "$WORK/devbox-global" rev-parse HEAD)"
+printf '# local edit\n' >> "$WORK/nix-config/flake.nix"   # keep this to the devbox retry
+FAKE_NO_CHANGES=1 run_update --force --json >"$WORK/out-push-retry.json" 2>/dev/null || true
+python3 -c 'import json,re,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and re.search(r"devbox-global:[0-9a-f]+ pushed", d["detail"]), d' "$WORK/out-push-retry.json" && ok "an ahead devbox-global is pushed even with no new update" || bad "an ahead devbox-global is pushed even with no new update"
+[[ "$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)" == "$ahead_sha" ]] && ok "the retry advances the devbox-global remote" || bad "the retry advances the devbox-global remote"
+
+make_repos
+printf 'ahead\n' > "$WORK/nix-config/LOCAL_AHEAD"
+git -C "$WORK/nix-config" add LOCAL_AHEAD
+git -C "$WORK/nix-config" commit -q -m "local ahead"
+ahead_sha="$(git -C "$WORK/nix-config" rev-parse HEAD)"
+FAKE_NO_CHANGES=1 FAKE_NIX_NO_CHANGE=1 run_update --force --json >"$WORK/out-push-retry-nix.json" 2>/dev/null || true
+python3 -c 'import json,re,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and re.search(r"nix-config:[0-9a-f]+ pushed", d["detail"]), d' "$WORK/out-push-retry-nix.json" && ok "an ahead nix-config is pushed even with no new update" || bad "an ahead nix-config is pushed even with no new update"
+[[ "$(git -C "$WORK/nix-config-origin.git" rev-parse refs/heads/main)" == "$ahead_sha" ]] && ok "the retry advances the nix-config remote" || bad "the retry advances the nix-config remote"
 
 # -- a detached HEAD fails the push cleanly and keeps the commit ------------
 make_repos
