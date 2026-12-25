@@ -272,6 +272,8 @@ assert d["changed"] is True, d
 assert len(d["commits"]) == 2, d
 assert "held: pkg" in d["detail"], d
 assert "nix-config:" in d["detail"] and "rebuild complete" in d["detail"], d
+assert d["detail"].count("devbox-global:") == 1, d
+assert d["detail"].count("nix-config:") == 1, d
 PY
 if (( $? == 0 )); then ok "result says updated with two commits"; else bad "result says updated with two commits"; fi
 log="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["log"])' "$WORK/out.json")"

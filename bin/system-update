@@ -963,9 +963,17 @@ if (( rc == 0 )); then
         summary="$DETAIL"
         joined=""
         if (( ${#COMMITS[@]} > 0 )); then
-            joined="$(printf '%s, ' "${COMMITS[@]}")"
-            joined="${joined%, }"
-            if [[ -n "$summary" ]]; then summary="$summary; $joined"; else summary="$joined"; fi
+            # push_repo already names pushed commits in the detail; avoid
+            # repeating the same name:sha token in the final summary.
+            unlisted=()
+            for commit in "${COMMITS[@]}"; do
+                [[ "$summary" == *"$commit"* ]] || unlisted+=("$commit")
+            done
+            if (( ${#unlisted[@]} > 0 )); then
+                joined="$(printf '%s, ' "${unlisted[@]}")"
+                joined="${joined%, }"
+                if [[ -n "$summary" ]]; then summary="$summary; $joined"; else summary="$joined"; fi
+            fi
         fi
         if $REBUILD_RAN; then
             if [[ -n "$summary" ]]; then summary="$summary; rebuild complete"; else summary="rebuild complete"; fi
