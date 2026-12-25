@@ -181,6 +181,24 @@ except Exception:
     return $rc
 }
 
+# >>> git credential fallback (extracted by tests/usage/github-token-fallback.sh)
+# The SM manifest normally supplies GITHUB_TOKEN. If that secret is absent,
+# reuse the same git credential helper chain an interactive git push uses;
+# the devbox profile is not on PATH in the unattended environment.
+load_git_github_token() {
+    local profile_bin cred password
+    command -v devbox >/dev/null 2>&1 || return 1
+    profile_bin="$(devbox global path 2>/dev/null)/.devbox/nix/profile/default/bin"
+    [[ -d "$profile_bin" ]] || return 1
+    cred="$(printf 'protocol=https\nhost=github.com\n\n' |
+        PATH="$profile_bin:$PATH" GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
+        timeout 15 git credential fill 2>/dev/null)" || return 1
+    password="$(printf '%s\n' "$cred" | sed -n 's/^password=//p' | head -1)"
+    [[ -n "$password" ]] || return 1
+    printf '%s\n' "$password"
+}
+# <<< git credential fallback
+
 refresh_secrets() {
     local cache="${XDG_RUNTIME_DIR:-}/devbox-secrets.sh"
     if [[ -x "$SCRIPT_DIR/secrets-cache" ]]; then
@@ -191,6 +209,13 @@ refresh_secrets() {
     fi
     if [[ -z "${GH_TOKEN:-}" && -n "${GITHUB_TOKEN:-}" ]]; then
         export GH_TOKEN="$GITHUB_TOKEN"
+    fi
+    if [[ -z "${GH_TOKEN:-}" ]]; then
+        local fallback
+        if fallback="$(load_git_github_token)"; then
+            export GH_TOKEN="$fallback"
+        fi
+        unset fallback
     fi
 }
 

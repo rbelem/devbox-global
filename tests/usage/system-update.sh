@@ -411,6 +411,24 @@ run_update --force --json >"$WORK/out-notoken.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "GH_TOKEN is missing from the secrets cache" in d["detail"], d' "$WORK/out-notoken.json" && ok "a missing cached token names the missing secret" || bad "a missing cached token names the missing secret"
 grep -q "devbox global update" "$WORK/fake.log" && bad "a missing token stops before touching the global copy" || ok "a missing token stops before touching the global copy"
 
+# -- a missing cache token falls back to the git credential helper --------
+make_repos
+: > "$WORK/runtime/devbox-secrets.sh"
+profile_bin="$WORK/global/.devbox/nix/profile/default/bin"
+mkdir -p "$profile_bin"
+cat > "$profile_bin/git-credential-oauth" <<'SH'
+#!/usr/bin/env bash
+cat >/dev/null
+printf 'username=oauth2\npassword=from-git-oauth\n'
+SH
+chmod +x "$profile_bin/git-credential-oauth"
+cat > "$WORK/gitconfig" <<'EOF'
+[credential]
+    helper = oauth
+EOF
+GIT_CONFIG_GLOBAL="$WORK/gitconfig" GIT_CONFIG_NOSYSTEM=1 run_update --force --json >"$WORK/out-gittoken.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "rebuild complete" in d["detail"], d' "$WORK/out-gittoken.json" && ok "a missing cache token falls back to git credential fill" || bad "a missing cache token falls back to git credential fill"
+
 # -- a failed stage names itself in the phase detail ----------------------
 make_repos
 FAKE_DEVBOX_FAIL=update run_update --force --json >"$WORK/out-stage.json" 2>/dev/null || true
