@@ -578,8 +578,13 @@ update_devbox_global() {
     local start_head
     start_head="$(git -C "$repo" rev-parse HEAD)"
     refresh_secrets
-    if ! gh api user >/dev/null 2>&1; then
-        fail "gh is not authenticated (or cannot reach the API); cannot check flake releases"
+    if ! timeout 30 env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
+        gh api user >/dev/null 2>&1; then
+        if [[ -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]]; then
+            fail "gh is not authenticated: GH_TOKEN is missing from the secrets cache (restore the GITHUB_TOKEN secret in Bitwarden SM); cannot check flake releases"
+        else
+            fail "gh is not authenticated (or cannot reach the API); cannot check flake releases"
+        fi
         return 1
     fi
     # The repo is the committed source of truth. Push it to the live copy

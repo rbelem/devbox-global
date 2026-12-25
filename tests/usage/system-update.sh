@@ -404,6 +404,13 @@ FAKE_GH_FAIL=1 run_update --force --json >"$WORK/out-gh.json" 2>/dev/null || tru
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "gh is not authenticated" in d["detail"], d' "$WORK/out-gh.json" && ok "an unauthenticated gh fails with a clear detail" || bad "an unauthenticated gh fails with a clear detail"
 grep -q "devbox global update" "$WORK/fake.log" && bad "the global copy is not touched before the gh preflight" || ok "the global copy is not touched before the gh preflight"
 
+# -- a missing cached token fails fast naming the missing secret ----------
+make_repos
+: > "$WORK/runtime/devbox-secrets.sh"
+run_update --force --json >"$WORK/out-notoken.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "GH_TOKEN is missing from the secrets cache" in d["detail"], d' "$WORK/out-notoken.json" && ok "a missing cached token names the missing secret" || bad "a missing cached token names the missing secret"
+grep -q "devbox global update" "$WORK/fake.log" && bad "a missing token stops before touching the global copy" || ok "a missing token stops before touching the global copy"
+
 # -- a failed stage names itself in the phase detail ----------------------
 make_repos
 FAKE_DEVBOX_FAIL=update run_update --force --json >"$WORK/out-stage.json" 2>/dev/null || true
