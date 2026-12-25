@@ -495,10 +495,17 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]==
 make_repos
 before_lock="$(cat "$WORK/nix-config/flake.lock")"
 FAKE_BUILD_FAIL=1 run_update --force --json >"$WORK/out-buildfail.json" 2>/dev/null || true
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "pre-build failed" in d["detail"] and any(c.startswith("nix-config:") for c in d["commits"]), d' "$WORK/out-buildfail.json" && ok "a failed pre-build is named and its flake commit kept" || bad "a failed pre-build is named and its flake commit kept"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "pre-build failed" in d["detail"] and "flake.lock saved" in d["detail"] and any(c.startswith("nix-config:") for c in d["commits"]), d' "$WORK/out-buildfail.json" && ok "a failed pre-build is named and its flake commit kept" || bad "a failed pre-build is named and its flake commit kept"
 grep -q '# refreshed' "$WORK/nix-config/flake.lock" && [[ "$(cat "$WORK/nix-config/flake.lock")" != "$before_lock" ]] && ok "a failed pre-build keeps flake.lock saved" || bad "a failed pre-build keeps flake.lock saved"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "the flake commit is saved and not reverted" || bad "the flake commit is saved and not reverted"
 grep -q "nixos-rebuild switch" "$WORK/fake.log" && bad "a failed pre-build never switches" || ok "a failed pre-build never switches"
+
+# -- a failed pre-build with an already current lock claims no lock save ---
+make_repos
+before_nolock="$(cat "$WORK/nix-config/flake.lock")"
+FAKE_NIX_NO_CHANGE=1 FAKE_BUILD_FAIL=1 run_update --force --json >"$WORK/out-buildfail-nolock.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "pre-build failed" in d["detail"] and "flake.lock saved" not in d["detail"], d' "$WORK/out-buildfail-nolock.json" && ok "a failed pre-build with an unchanged lock omits flake.lock saved" || bad "a failed pre-build with an unchanged lock omits flake.lock saved"
+[[ "$(commit_count "$WORK/nix-config")" == 1 && "$(cat "$WORK/nix-config/flake.lock")" == "$before_nolock" ]] && ok "an unchanged lock gets no commit" || bad "an unchanged lock gets no commit"
 
 # -- a user back during the build stops the activation ---------------------
 make_repos

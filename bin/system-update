@@ -739,6 +739,7 @@ update_devbox_global() {
 
 update_nix_config() {
     local repo="$1"
+    local lock_saved=false
     if [[ ! -d "$repo/.git" ]]; then
         say "skip nix-config: no checkout at $repo"
         return 0
@@ -757,6 +758,7 @@ update_nix_config() {
                 return 1
             fi
             say "nix-config: saved $(git -C "$repo" rev-parse --short HEAD)"
+            lock_saved=true
             if ! push_repo "$repo"; then
                 return 1
             fi
@@ -775,6 +777,7 @@ update_nix_config() {
         run git -C "$repo" add -- flake.lock
         if commit_repo "$repo" "chore(flake): update inputs" flake.lock; then
             say "nix-config: committed $(git -C "$repo" rev-parse --short HEAD)"
+            lock_saved=true
             if ! push_repo "$repo"; then
                 return 1
             fi
@@ -810,7 +813,7 @@ update_nix_config() {
     build_marker="$(wc -l < "$LOG")"
     if ! run_in "$repo" env NIX_CONFIG="$SYSTEM_NIX_CONFIG" nixos-rebuild build --flake ".#$NIX_HOST"; then
         say "nix-config: the build failed; flake.lock stays committed"
-        detail_add "flake.lock saved"
+        if $lock_saved; then detail_add "flake.lock saved"; fi
         fail "pre-build failed"
         return 1
     fi
