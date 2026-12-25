@@ -70,7 +70,9 @@ REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
 # fetch during build. System builds must stay sandboxed: the omarchy package
 # self-checks nixarchy-version with a temporary XDG config, and without the
 # sandbox the host's /etc/nixarchy/version shadows it and fails the build.
-SYSTEM_NIX_CONFIG="$(printf 'experimental-features = nix-command flakes\nsandbox = true')"
+# Two six-core jobs keep all 12 cores busy without oversubscribing (12x12
+# threads starved checkmate's software-rendered tests and spiked build disk).
+SYSTEM_NIX_CONFIG="$(printf 'experimental-features = nix-command flakes\nsandbox = true\nmax-jobs = 2\ncores = 6')"
 
 MODE="run"          # run | check | detach
 DRY_RUN=false
