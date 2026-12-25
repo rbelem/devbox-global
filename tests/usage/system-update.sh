@@ -83,6 +83,9 @@ SH
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'nix %s\n' "$*" >> "$FAKE_LOG"
+if [[ "$*" == "store gc" ]]; then
+    exit 0
+fi
 [[ "$*" == "flake update" ]] || { echo "fake nix: $*" >&2; exit 2; }
 [[ "${FAKE_NIX_NO_CHANGE:-}" == "1" ]] && exit 0
 printf '# refreshed\n' >> flake.lock
@@ -244,6 +247,7 @@ run_update() {
     NIX_HOST=testhost \
     SYSTEM_UPDATE_COOLDOWN="${SYSTEM_UPDATE_COOLDOWN_OVERRIDE:-0}" \
     SYSTEM_UPDATE_RETRY_DELAY="${SYSTEM_UPDATE_RETRY_DELAY_OVERRIDE:-0}" \
+    SYSTEM_BUILD_MIN_FREE="${SYSTEM_BUILD_MIN_FREE_OVERRIDE:-0}" \
     NIX_CONFIG=$'experimental-features = nix-command flakes\nsandbox = false' \
     FAKE_GLOBAL="$WORK/global" \
     DEVBOX_GLOBAL_REPO="$WORK/devbox-global" \
@@ -490,6 +494,18 @@ FAKE_NO_CHANGES=1 run_update --json >"$WORK/out-noop.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="noop" and "nix-config dirty" in d["detail"], d' "$WORK/out-noop.json" && ok "a dirty nix-config noops" || { cat "$WORK/out-noop.json" >&2; git -C "$WORK/devbox-global" show --stat --oneline HEAD >&2; bad "a dirty nix-config noops"; }
 SYSTEM_UPDATE_COOLDOWN_OVERRIDE=3600 FAKE_NO_CHANGES=1 run_update --json >"$WORK/out-noop2.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="deferred" and "cooldown" in d["detail"], d' "$WORK/out-noop2.json" && ok "a noop waits for the success window" || bad "a noop waits for the success window"
+
+# -- low free space triggers a full store GC before the pre-build --------
+make_repos
+SYSTEM_BUILD_MIN_FREE_OVERRIDE=999999999999999 run_update --force --json >"$WORK/out-gc.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated", d' "$WORK/out-gc.json" && ok "a low-disk run still updates after store GC" || bad "a low-disk run still updates after store GC"
+gc_line="$(grep -n '^nix store gc$' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+gc_build_line="$(grep -n '^nixos-rebuild build' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+if [[ -n "$gc_line" && -n "$gc_build_line" && "$gc_line" -lt "$gc_build_line" ]]; then
+    ok "store GC runs before the pre-build"
+else
+    bad "store GC runs before the pre-build"
+fi
 
 # -- a failed pre-build keeps flake.lock saved ----------------------------
 make_repos

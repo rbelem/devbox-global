@@ -66,6 +66,8 @@ RETRY_DELAY="$(printenv SYSTEM_UPDATE_RETRY_DELAY || true)"
 [[ -n "$RETRY_DELAY" ]] || RETRY_DELAY=20
 REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
 [[ -n "$REBUILD_IDLE_MIN" ]] || REBUILD_IDLE_MIN=10
+BUILD_MIN_FREE="$(printenv SYSTEM_BUILD_MIN_FREE || true)"
+[[ -n "$BUILD_MIN_FREE" ]] || BUILD_MIN_FREE=$((20 * 1024 * 1024 * 1024))
 # devbox global exports NIX_CONFIG with sandbox=false for packages that
 # fetch during build. System builds must stay sandboxed: the omarchy package
 # self-checks nixarchy-version with a temporary XDG config, and without the
@@ -111,6 +113,7 @@ Environment:
   SYSTEM_UPDATE_COOLDOWN          seconds between successful runs (28800)
   SYSTEM_UPDATE_IDLE_MIN          idle minutes outside a learned window (20)
   SYSTEM_UPDATE_REBUILD_IDLE_MIN  idle minutes required before the rebuild (10)
+  SYSTEM_BUILD_MIN_FREE           free bytes required before pre-build GC (20 GiB)
 EOF
 }
 
@@ -249,6 +252,31 @@ run_in() {
         return 0
     fi
     ( cd "$dir" && "$@" ) >>"$LOG" 2>&1
+}
+
+# A full system pre-build can need 10+ GiB of store and temporary space. Nix's
+# daemon auto-GC stops at max-free (10 GiB in the running generation), so a
+# build can still hit ENOSPC with dead store paths left behind. Collect all
+# dead paths ourselves before the pre-build when free space is low.
+ensure_store_space() {
+    local free output
+    free="$(df -PB1 /nix/store 2>/dev/null | awk 'NR==2 {print $4}' | tr -d ' ')"
+    [[ "$free" =~ ^[0-9]+$ ]] || return 0
+    (( free >= BUILD_MIN_FREE )) && return 0
+    say "nix store: ${free} bytes free (< ${BUILD_MIN_FREE}); collecting garbage before the pre-build"
+    printf '+ nix store gc\n' >>"$LOG"
+    if $DRY_RUN; then
+        say "DRY-RUN: nix store gc"
+        return 0
+    fi
+    if output="$(nix store gc 2>&1)"; then
+        printf '%s\n' "$output" | tail -n 5 >>"$LOG"
+        say "nix store: garbage collected"
+    else
+        printf '%s\n' "$output" | tail -n 20 >>"$LOG"
+        say "nix store: garbage collection failed"
+        return 1
+    fi
 }
 
 # >>> nixos-rebuild output parsing (extracted by tests/usage/rebuild-output.sh)
@@ -810,6 +838,10 @@ update_nix_config() {
         return 0
     fi
 
+    if ! ensure_store_space; then
+        fail "store garbage collection failed"
+        return 1
+    fi
     say "nix-config: pre-building the system"
     local build_marker
     build_marker="$(wc -l < "$LOG")"
