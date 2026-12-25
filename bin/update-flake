@@ -726,6 +726,23 @@ resolve_hashes() {
     # Idempotent — no-op on clean files.
     sed -i -E 's/;[[:space:]]*#[[:space:]]*FIXME:[[:space:]]*was[[:space:]]*"[^"]*"//g' "$flake_nix" 2>/dev/null || true
 
+    # The resolution loop stops as soon as the last fake hash is substituted,
+    # without building that final state. A version bump can still fail on a
+    # non-hash error (for example a hand-maintained package-lock.json that no
+    # longer matches the upstream package.json). Verify the resolved flake so
+    # the caller can hold it instead of breaking the install step later.
+    if [[ $result -eq 0 ]] && ! grep -qF "$FAKE_PREFIX" "$flake_nix" 2>/dev/null; then
+        echo "    Verifying build with resolved hashes..."
+        local verify_output
+        if verify_output=$(cd "$flake_dir" && timeout 600 nix build --no-link ".#default" 2>&1); then
+            echo "    ${GREEN}✓${NC} build verified"
+        else
+            echo "    ${YELLOW}!${NC} build failed after hashes resolved:"
+            echo "$verify_output" | grep -E '(error:|Error:)' | head -5 | sed 's/^/      /'
+            result=1
+        fi
+    fi
+
     if [[ $result -eq 1 && $attempt -ge $max_attempts ]]; then
         echo "    ${YELLOW}!${NC} max retries reached"
     fi
@@ -899,13 +916,27 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
                 cp "$DEVBOX_D/$hold_dir/flake.lock" "$hold_backup/flake.lock"
             fi
             update_flake "$name" "$installed" "$latest" || true
-            resolve_hashes "$name" || echo "    ${YELLOW}!${NC} hash resolution incomplete (see above)"
+            resolve_ok=true
+            if ! resolve_hashes "$name"; then
+                resolve_ok=false
+                echo "    ${YELLOW}!${NC} build check failed (see above)"
+            fi
+            hold_reason=""
             if grep -qF "$FAKE_PREFIX" "$DEVBOX_D/$hold_dir/flake.nix" 2>/dev/null; then
+                hold_reason="unresolved hashes"
+            elif ! $resolve_ok; then
+                hold_reason="build check failed"
+            fi
+            if [[ -n "$hold_reason" ]]; then
                 cp "$hold_backup/flake.nix" "$DEVBOX_D/$hold_dir/flake.nix"
                 if [[ -f "$hold_backup/flake.lock" ]]; then
                     cp "$hold_backup/flake.lock" "$DEVBOX_D/$hold_dir/flake.lock"
                 fi
-                printf 'Hold: update-flake left fake hashes for %s on %s — set them from the release asset digests before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
+                if [[ "$hold_reason" == "unresolved hashes" ]]; then
+                    printf 'Hold: update-flake left fake hashes for %s on %s — set them from the release asset digests before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
+                else
+                    printf 'Hold: update-flake build check failed for %s on %s — fix the package before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
+                fi
                 if [[ ${#LOCK_REFRESHED[@]} -gt 0 ]]; then
                     filtered=()
                     for refreshed in "${LOCK_REFRESHED[@]}"; do
@@ -913,7 +944,7 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
                     done
                     if (( ${#filtered[@]} == 0 )); then LOCK_REFRESHED=(); else LOCK_REFRESHED=("${filtered[@]}"); fi
                 fi
-                echo "  ${YELLOW}!${NC} $name reverted and held: unresolved hashes"
+                echo "  ${YELLOW}!${NC} $name reverted and held: $hold_reason"
             fi
             rm -rf "$hold_backup"
         done

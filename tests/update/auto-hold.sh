@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline test for update-flake's auto-hold on unresolved hashes.
+# Offline tests for update-flake's auto-hold on flaky updates.
 #
 # A multi-arch flake whose non-host hashes cannot be resolved from a build
 # must not be left rewritten with fake hashes for the next commit to catch.
@@ -7,6 +7,9 @@
 # reports a successful build without filling anything, and the recorded
 # fixtures (latest 1.31.0). The updater must restore 1.30.0, leave no fake
 # hash, write a HOLD, and report the revert.
+#
+# A resolved bump whose final build still fails for a non-hash reason (like
+# staying in sync with a package-lock.json) must be reverted and held too.
 #
 # Usage: tests/update/auto-hold.sh
 set -euo pipefail
@@ -63,6 +66,69 @@ if grep -qF 'sha256-AAAA' "$WORK/global/devbox.d/firecrawl/flake.nix"; then
 fi
 if [ ! -f "$WORK/global/devbox.d/firecrawl/HOLD" ]; then
     echo "FAIL: no HOLD was written"
+    exit 1
+fi
+
+# -- resolved hashes but final build fails: revert and hold ----------------
+GLOBAL2="$WORK/global2"
+FLAKE2="$GLOBAL2/devbox.d/firecrawl"
+BIN2="$WORK/bin2"
+mkdir -p "$FLAKE2" "$BIN2" "$GLOBAL2/bin"
+printf '#!/bin/sh\nexit 0\n' > "$GLOBAL2/bin/post-install"
+chmod +x "$GLOBAL2/bin/post-install"
+cp -r "$REPO/devbox.d/firecrawl/." "$FLAKE2/"
+sed -i -E 's/version = "1\.[0-9]+\.[0-9]+"/version = "1.30.0"/' "$FLAKE2/flake.nix"
+rm -f "$FLAKE2/HOLD"
+printf '{"packages":{"path:devbox.d/firecrawl":{}}}\n' > "$GLOBAL2/devbox.json"
+printf 'firecrawl\n' > "$WORK/enabled2.txt"
+cat > "$BIN2/nix" <<'SH'
+#!/usr/bin/env bash
+set -uo pipefail
+flake="flake.nix"
+[[ -f "$flake" ]] || flake="devbox.d/firecrawl/flake.nix"
+fake="$(grep -oE 'sha256-AAAA[A-Za-z0-9+/=]*' "$flake" | head -1 || true)"
+if [[ -n "$fake" ]]; then
+    cat <<EOF
+error: hash mismatch in fixed-output derivation '/nix/store/xxx-source.drv':
+         specified: $fake
+            got:    sha256-RESOLVEDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+EOF
+    exit 1
+fi
+echo "error: npm ci failed: package-lock.json is out of sync" >&2
+exit 1
+SH
+chmod +x "$BIN2/nix"
+
+if UPDATE_FLAKE_FIXTURES="$REPO/tests/detection/fixtures" \
+   UPDATE_FLAKE_TEST_ROOT="$GLOBAL2" \
+   UPDATE_FLAKE_ENABLED="$WORK/enabled2.txt" \
+   PATH="$BIN2:$REPO/tests/detection/fakebin:$PATH" \
+   bash "$REPO/bin/update-flake" -a >"$WORK/out2.txt" 2>&1; then
+    :
+else
+    echo "FAIL: update-flake exited non-zero after holding a failed build"
+    cat "$WORK/out2.txt" >&2
+    exit 1
+fi
+if ! grep -q "reverted and held: build check failed" "$WORK/out2.txt"; then
+    echo "FAIL: the failed-build revert was not reported"
+    cat "$WORK/out2.txt" >&2
+    exit 1
+fi
+if ! grep -q 'version = "1.30.0"' "$FLAKE2/flake.nix"; then
+    echo "FAIL: the flake was not restored after the failed build"
+    grep -n 'version =' "$FLAKE2/flake.nix" >&2
+    exit 1
+fi
+if grep -qF 'sha256-RESOLVED' "$FLAKE2/flake.nix"; then
+    echo "FAIL: the resolved hash survived the revert"
+    grep -n 'sha256-' "$FLAKE2/flake.nix" >&2
+    exit 1
+fi
+if [ ! -f "$FLAKE2/HOLD" ] || ! grep -q 'build check failed' "$FLAKE2/HOLD"; then
+    echo "FAIL: no build-check HOLD was written"
+    cat "$FLAKE2/HOLD" 2>/dev/null >&2
     exit 1
 fi
 
