@@ -258,9 +258,13 @@ run_in() {
 # daemon auto-GC stops at max-free (10 GiB in the running generation), so a
 # build can still hit ENOSPC with dead store paths left behind. Collect all
 # dead paths ourselves before the pre-build when free space is low.
+store_free_bytes() {
+    df -PB1 /nix/store 2>/dev/null | awk 'NR==2 {print $4}' | tr -d ' '
+}
+
 ensure_store_space() {
     local free output
-    free="$(df -PB1 /nix/store 2>/dev/null | awk 'NR==2 {print $4}' | tr -d ' ')"
+    free="$(store_free_bytes)"
     [[ "$free" =~ ^[0-9]+$ ]] || return 0
     (( free >= BUILD_MIN_FREE )) && return 0
     say "nix store: ${free} bytes free (< ${BUILD_MIN_FREE}); collecting garbage before the pre-build"
@@ -842,10 +846,17 @@ update_nix_config() {
         fail "store garbage collection failed"
         return 1
     fi
+    local build_jobs=2 free_after
+    free_after="$(store_free_bytes)"
+    if [[ "$free_after" =~ ^[0-9]+$ ]] && (( free_after < BUILD_MIN_FREE )); then
+        build_jobs=1
+        say "nix-config: ${free_after} bytes still free; limiting the pre-build to one job"
+    fi
+    local build_nix_config="${SYSTEM_NIX_CONFIG/max-jobs = 2/max-jobs = $build_jobs}"
     say "nix-config: pre-building the system"
     local build_marker
     build_marker="$(wc -l < "$LOG")"
-    if ! run_in "$repo" env NIX_CONFIG="$SYSTEM_NIX_CONFIG" nixos-rebuild build --flake ".#$NIX_HOST"; then
+    if ! run_in "$repo" env NIX_CONFIG="$build_nix_config" nixos-rebuild build --flake ".#$NIX_HOST"; then
         say "nix-config: the build failed; flake.lock stays committed"
         if $lock_saved; then detail_add "flake.lock saved"; fi
         fail "pre-build failed"

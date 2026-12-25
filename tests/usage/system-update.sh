@@ -109,6 +109,7 @@ SH
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'nixos-rebuild %s\n' "$*" >> "$FAKE_LOG"
+printf 'nix-config %s\n' "${NIX_CONFIG//$'\n'/;}" >> "$FAKE_LOG"
 if [[ "${NIX_CONFIG:-}" != *"sandbox = true"* ]]; then
     echo "fake nixos-rebuild: system build requires sandbox = true (got: ${NIX_CONFIG:-})" >&2
     exit 1
@@ -506,6 +507,7 @@ if [[ -n "$gc_line" && -n "$gc_build_line" && "$gc_line" -lt "$gc_build_line" ]]
 else
     bad "store GC runs before the pre-build"
 fi
+grep -q 'nix-config .*max-jobs = 1' "$WORK/fake.log" && ok "a low-disk pre-build is limited to one job" || bad "a low-disk pre-build is limited to one job"
 
 # -- a failed pre-build keeps flake.lock saved ----------------------------
 make_repos
