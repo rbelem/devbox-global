@@ -67,7 +67,7 @@ RETRY_DELAY="$(printenv SYSTEM_UPDATE_RETRY_DELAY || true)"
 REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
 [[ -n "$REBUILD_IDLE_MIN" ]] || REBUILD_IDLE_MIN=10
 BUILD_MIN_FREE="$(printenv SYSTEM_BUILD_MIN_FREE || true)"
-[[ -n "$BUILD_MIN_FREE" ]] || BUILD_MIN_FREE=$((20 * 1024 * 1024 * 1024))
+[[ -n "$BUILD_MIN_FREE" ]] || BUILD_MIN_FREE=$((12 * 1024 * 1024 * 1024))
 # devbox global exports NIX_CONFIG with sandbox=false for packages that
 # fetch during build. System builds must stay sandboxed: the omarchy package
 # self-checks nixarchy-version with a temporary XDG config, and without the
@@ -113,7 +113,7 @@ Environment:
   SYSTEM_UPDATE_COOLDOWN          seconds between successful runs (28800)
   SYSTEM_UPDATE_IDLE_MIN          idle minutes outside a learned window (20)
   SYSTEM_UPDATE_REBUILD_IDLE_MIN  idle minutes required before the rebuild (10)
-  SYSTEM_BUILD_MIN_FREE           free bytes required before pre-build GC (20 GiB)
+  SYSTEM_BUILD_MIN_FREE           free bytes required before pre-build GC (12 GiB)
 EOF
 }
 
@@ -254,10 +254,11 @@ run_in() {
     ( cd "$dir" && "$@" ) >>"$LOG" 2>&1
 }
 
-# A full system pre-build can need 10+ GiB of store and temporary space. Nix's
-# daemon auto-GC stops at max-free (10 GiB in the running generation), so a
-# build can still hit ENOSPC with dead store paths left behind. Collect all
-# dead paths ourselves before the pre-build when free space is low.
+# A full system pre-build can need several GiB of store output; build temp is
+# already on /home (build-dir), and the daemon's max-free is unbounded now, but
+# collect all dead paths before the pre-build when root free falls under 12 GiB.
+# Keep this below the steady-state ~14 GiB: a higher floor ran GC every run and
+# deleted the flake input sources the pre-build immediately re-fetched.
 store_free_bytes() {
     df -PB1 /nix/store 2>/dev/null | awk 'NR==2 {print $4}' | tr -d ' '
 }
