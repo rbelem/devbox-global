@@ -215,6 +215,18 @@ refresh_secrets() {
     if [[ -z "${GH_TOKEN:-}" && -n "${GITHUB_TOKEN:-}" ]]; then
         export GH_TOKEN="$GITHUB_TOKEN"
     fi
+    # gh may already hold a valid token in the login keyring even when the BWS
+    # cache lacks GITHUB_TOKEN. Prefer that over git credential fill, whose
+    # expired libsecret token can otherwise make git-credential-oauth sit in
+    # its browser prompt until the timeout.
+    if [[ -z "${GH_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
+        local keyring_token
+        if keyring_token="$(GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
+            timeout 10 gh auth token 2>/dev/null)" && [[ -n "$keyring_token" ]]; then
+            export GH_TOKEN="$keyring_token"
+        fi
+        unset keyring_token
+    fi
     if [[ -z "${GH_TOKEN:-}" ]]; then
         local fallback
         if fallback="$(load_git_github_token)"; then
@@ -641,9 +653,9 @@ update_devbox_global() {
     if ! timeout 30 env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
         gh api user >/dev/null 2>&1; then
         if [[ -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]]; then
-            fail "gh is not authenticated: GH_TOKEN is missing from the secrets cache (restore the GITHUB_TOKEN secret in Bitwarden SM); cannot check flake releases"
+            fail "gh is not authenticated: no GitHub token in the secrets cache, gh keyring, or git credential helper (restore the GITHUB_TOKEN secret in Bitwarden SM); cannot check flake releases"
         else
-            fail "gh is not authenticated (or cannot reach the API); cannot check flake releases"
+            fail "gh is not authenticated (or cannot reach the API) with the available token; cannot check flake releases"
         fi
         return 1
     fi

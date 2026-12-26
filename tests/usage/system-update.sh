@@ -94,6 +94,11 @@ SH
 #!/usr/bin/env bash
 set -euo pipefail
 printf 'gh %s\n' "$*" >> "$FAKE_LOG"
+if [[ "$*" == "auth token" && -n "${FAKE_GH_KEYRING_TOKEN:-}" ]]; then
+    printf 'gh-keyring-token-used\n' >> "$FAKE_LOG"
+    printf '%s\n' "$FAKE_GH_KEYRING_TOKEN"
+    exit 0
+fi
 if [[ "${FAKE_GH_FAIL:-}" == "1" ]]; then
     echo "gh: not authenticated" >&2
     exit 1
@@ -413,8 +418,15 @@ grep -q "devbox global update" "$WORK/fake.log" && bad "the global copy is not t
 make_repos
 : > "$WORK/runtime/devbox-secrets.sh"
 run_update --force --json >"$WORK/out-notoken.json" 2>/dev/null || true
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "GH_TOKEN is missing from the secrets cache" in d["detail"], d' "$WORK/out-notoken.json" && ok "a missing cached token names the missing secret" || bad "a missing cached token names the missing secret"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "no GitHub token in the secrets cache, gh keyring, or git credential helper" in d["detail"], d' "$WORK/out-notoken.json" && ok "a missing cached token names the missing secret" || bad "a missing cached token names the missing secret"
 grep -q "devbox global update" "$WORK/fake.log" && bad "a missing token stops before touching the global copy" || ok "a missing token stops before touching the global copy"
+
+# -- a missing cache token falls back to gh's keyring token ----------------
+make_repos
+: > "$WORK/runtime/devbox-secrets.sh"
+FAKE_GH_KEYRING_TOKEN=from-gh-keyring run_update --force --json >"$WORK/out-keyring.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated" and "rebuild complete" in d["detail"], d' "$WORK/out-keyring.json" && ok "a missing cache token falls back to gh auth token" || bad "a missing cache token falls back to gh auth token"
+grep -q 'gh-keyring-token-used' "$WORK/fake.log" && ok "the gh keyring token is used" || bad "the gh keyring token is used"
 
 # -- a missing cache token falls back to the git credential helper --------
 make_repos
