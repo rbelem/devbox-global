@@ -508,6 +508,7 @@ else
     bad "store GC runs before the pre-build"
 fi
 grep -q 'nix-config .*max-jobs = 1' "$WORK/fake.log" && ok "a low-disk pre-build is limited to one job" || bad "a low-disk pre-build is limited to one job"
+grep -q 'nix-config .*build-dir = /home/nix-build' "$WORK/fake.log" && ok "the pre-build keeps temporary files off the root filesystem" || bad "the pre-build keeps temporary files off the root filesystem"
 
 # -- a failed pre-build keeps flake.lock saved ----------------------------
 make_repos

@@ -74,7 +74,7 @@ BUILD_MIN_FREE="$(printenv SYSTEM_BUILD_MIN_FREE || true)"
 # sandbox the host's /etc/nixarchy/version shadows it and fails the build.
 # Two six-core jobs keep all 12 cores busy without oversubscribing (12x12
 # threads starved checkmate's software-rendered tests and spiked build disk).
-SYSTEM_NIX_CONFIG="$(printf 'experimental-features = nix-command flakes\nsandbox = true\nmax-jobs = 2\ncores = 6')"
+SYSTEM_NIX_CONFIG="$(printf 'experimental-features = nix-command flakes\nsandbox = true\nmax-jobs = 2\ncores = 6\nbuild-dir = /home/nix-build')"
 
 MODE="run"          # run | check | detach
 DRY_RUN=false
