@@ -233,14 +233,23 @@ def busy_processes() -> list[str]:
             mine.add(pid)
         except (OSError, IndexError, ValueError):
             break
+    # Commands that only inspect the process table can quote an updater in
+    # their arguments (quickshell polls pgrep with a nixos-rebuild regex), so
+    # matching every argv substring would report a busy update that is not
+    # there. Ignore the probe commands themselves.
+    probes = {"pgrep", "pkill", "ps", "grep", "egrep", "fgrep", "rg", "ag", "ack", "journalctl"}
     found = []
     for entry in glob.glob("/proc/[0-9]*/cmdline"):
         try:
             pid = int(entry.split("/")[2])
             if pid in mine:
                 continue
-            cmd = Path(entry).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
+            argv = Path(entry).read_bytes().split(b"\0")
+            cmd = b" ".join(argv).decode("utf-8", "replace")
         except (OSError, ValueError, IndexError):
+            continue
+        exe = os.path.basename(argv[0].decode("utf-8", "replace")) if argv and argv[0] else ""
+        if exe in probes:
             continue
         if any(needle in cmd for needle in needles):
             found.append(f"{pid}: {cmd.strip()}")

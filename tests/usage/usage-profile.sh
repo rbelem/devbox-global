@@ -103,6 +103,26 @@ json_check "thin history falls back to idle-only" "$WORK/safe-thin.json" "d['lea
 "$UP" --state-dir "$WORK/thin" --now "$(epoch 2026-12-02T01:30:00)" status --json >"$WORK/status-thin.json"
 json_check "status keeps a thin window untrusted" "$WORK/status-thin.json" "d['learned'] is False and d['quiet_window'] is None and d['candidate_window'] is not None"
 
+# -- busy detection ignores probes that only quote an updater name --------
+# quickshell polls pgrep with a nixos-rebuild regex; that process is a probe,
+# not an update, and must not make the unattended update gate unsafe.
+bash -c 'exec -a pgrep python3 -c "import time; time.sleep(30)" nixos-rebuild' &
+probe_pid=$!
+sleep 0.2
+"$UP" --state-dir "$STATE" --now "$(epoch 2026-12-02T03:00:00)" safe --events 0 --no-probe --ignore-inhibitors --quiet-idle-min 10 --json >"$WORK/safe-probe.json" || true
+kill "$probe_pid" 2>/dev/null || true
+wait "$probe_pid" 2>/dev/null || true
+json_check "a pgrep probe does not look like an update running" "$WORK/safe-probe.json" "d['safe'] is True and d['busy'] == []"
+
+# An actual updater process still blocks the gate.
+bash -c 'exec -a nixos-rebuild python3 -c "import time; time.sleep(30)"' &
+updater_pid=$!
+sleep 0.2
+"$UP" --state-dir "$STATE" --now "$(epoch 2026-12-02T03:00:00)" safe --events 0 --no-probe --ignore-inhibitors --quiet-idle-min 10 --json >"$WORK/safe-updater.json" || true
+kill "$updater_pid" 2>/dev/null || true
+wait "$updater_pid" 2>/dev/null || true
+json_check "an actual updater process still blocks the gate" "$WORK/safe-updater.json" "d['safe'] is False and 'update-running' in d['reasons'] and any('nixos-rebuild' in x for x in d['busy'])"
+
 # -- report is readable ---------------------------------------------------
 "$UP" --state-dir "$STATE" --now "$(epoch 2026-12-02T12:00:00)" report >"$WORK/report.txt"
 if grep -q "quiet 17:00-09:00" "$WORK/report.txt"; then
