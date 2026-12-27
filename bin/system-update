@@ -680,6 +680,19 @@ update_devbox_global() {
         fail "update-flake failed"
         return 1
     fi
+    # update-flake can rewrite devbox.d/*/flake.nix after the update above, so
+    # path entries in devbox.lock still describe the old revision. Refresh the
+    # lockfile before install so the bump commit carries the matching hashes
+    # instead of leaving a lock-only follow-up commit for the next run.
+    local global_dir
+    global_dir="$(devbox global path 2>/dev/null || true)"
+    if [[ -n "$global_dir" ]] && ! diff -qr "$repo/devbox.d" "$global_dir/devbox.d" >/dev/null 2>&1; then
+        say "devbox-global: devbox global update lockfile after flake bumps"
+        if ! run devbox global update --no-install; then
+            fail "devbox global lockfile refresh failed"
+            return 1
+        fi
+    fi
     local held="" hold_file
     for hold_file in "$repo"/devbox.d/*/HOLD; do
         [[ -f "$hold_file" ]] || continue

@@ -47,7 +47,11 @@ case "$*" in
             exit 1
         fi
         printf '{"packages":{"jq":"latest","newpkg":"latest"}}\n' > "$FAKE_GLOBAL/devbox.json"
-        printf '{"locked":true}\n' > "$FAKE_GLOBAL/devbox.lock"
+        if grep -q '# bumped' "$FAKE_GLOBAL/devbox.d/pkg/flake.nix" 2>/dev/null; then
+            printf '{"locked":true,"bumped":true}\n' > "$FAKE_GLOBAL/devbox.lock"
+        else
+            printf '{"locked":true}\n' > "$FAKE_GLOBAL/devbox.lock"
+        fi
         ;;
     "global run update-flake -- -a")
         printf '  hold: pkg — test hold\n'
@@ -317,6 +321,14 @@ if [[ -n "$flake_line" && -n "$install_line" && "$flake_line" -lt "$install_line
 else
     bad "the install runs after the flake bump"
 fi
+update_count="$(grep -c '^devbox global update --no-install$' "$WORK/fake.log")"
+refresh_line="$(grep -n '^devbox global update --no-install$' "$WORK/fake.log" | tail -1 | cut -d: -f1)"
+if [[ "$update_count" == 2 && -n "$refresh_line" && "$flake_line" -lt "$refresh_line" && "$refresh_line" -lt "$install_line" ]]; then
+    ok "the lockfile is refreshed after the flake bump and before install"
+else
+    bad "the lockfile is refreshed after the flake bump and before install"
+    cat "$WORK/fake.log" >&2
+fi
 grep -q "gh-api-ok" "$WORK/fake.log" && ok "the gh preflight used the cached token" || bad "the gh preflight used the cached token"
 [[ "$(commit_count "$WORK/nix-config")" == 2 ]] && ok "nix-config has one flake commit" || bad "nix-config has one flake commit"
 [[ "$(git -C "$WORK/devbox-global-origin.git" rev-parse refs/heads/main)" == "$(git -C "$WORK/devbox-global" rev-parse HEAD)" ]] && ok "the devbox-global push advanced its remote to the new commit" || bad "the devbox-global push advanced its remote to the new commit"
@@ -328,6 +340,12 @@ if grep -qx "devbox.json" "$WORK/db-files" && grep -qx "devbox.d/pkg/flake.nix" 
 else
     bad "the devbox commit holds only the updated files"
     cat "$WORK/db-files" >&2
+fi
+if grep -qx "devbox.lock" "$WORK/db-files" && grep -q '"bumped":true' "$WORK/devbox-global/devbox.lock"; then
+    ok "the bump commit carries the refreshed lockfile"
+else
+    bad "the bump commit carries the refreshed lockfile"
+    cat "$WORK/devbox-global/devbox.lock" >&2
 fi
 if grep -q "nix-env -p /nix/var/nix/profiles/system --delete-generations +1" "$WORK/fake.log" &&
    grep -q "nixos-rebuild switch --flake .#testhost" "$WORK/fake.log"; then
