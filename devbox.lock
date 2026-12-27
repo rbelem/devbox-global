@@ -1907,8 +1907,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/kitesurf?lastModified=1797075850&narHash=sha256-9pCBiDvLCzSwe4L99Hwe0oO8gqQeO%2FJv4zy4lauQDr8%3D#kitesurf-engine"
     },
     "path:devbox.d/llm-verifier": {
-      "last_modified": "2026-12-24T22:07:31Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/llm-verifier?lastModified=1798150051&narHash=sha256-Fdevr6vJ5%2F90GDAsuDG2tsh0RCEtjeb7dJX5CtGYHC4%3D"
+      "last_modified": "2026-12-27T03:33:22Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/llm-verifier?lastModified=1798342402&narHash=sha256-HZVjCAgH9M6H%2BbjdVqweO6YX08CG%2FOuZn1TAHkUoQls%3D"
     },
     "path:devbox.d/neovim": {
       "last_modified": "2026-12-12T11:44:10Z",

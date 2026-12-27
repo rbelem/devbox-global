@@ -12,12 +12,12 @@
       ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      version = "0.3.0";
+      version = "0.4.0";
 
       # Get the real hash:
       #   set this to pkgs.lib.fakeHash, run "devbox global update",
       #   then paste the sha256-... value from the (multiple) error messages.
-      srcHash = "sha256-DiIpF8aoApKZVjjuVd0WRloc1+W91cZns4pJY2bmiNs=";
+      srcHash = "sha256-zuemZaF2sZNB1UV4IRh7F62KIAe0NrIO3WKJwM4ESOg=";
     in
     {
       packages = forAllSystems (
@@ -33,7 +33,7 @@
             # normalized (llm_verifier-*.tar.gz, underscore) while
             # fetchPypi's pname builds a hyphenated URL → 404.
             src = pkgs.fetchurl {
-              url = "https://files.pythonhosted.org/packages/54/3a/451be3bc6c1f3120b2137e9551938dca132432ce66d1fe6400c13920580e/llm_verifier-${version}.tar.gz";
+              url = "https://files.pythonhosted.org/packages/29/cc/72701ced96977e821e881095659dd269331c3d9d4d96a6b1599797c32824/llm_verifier-${version}.tar.gz";
               hash = srcHash;
             };
 
