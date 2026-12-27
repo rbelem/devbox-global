@@ -1819,8 +1819,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/agent-desktop?lastModified=1797954591&narHash=sha256-cAurY68z9MabQ4r5exDfFZBNiO3b27hMQjgcwcLvypQ%3D"
     },
     "path:devbox.d/ai-memory": {
-      "last_modified": "2026-12-25T06:28:25Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/ai-memory?lastModified=1798180105&narHash=sha256-sWQrpzdaMUXu7sRc2QgJQT6XWKgQNnzRZvGoJlqVcgQ%3D"
+      "last_modified": "2026-12-27T02:34:30Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/ai-memory?lastModified=1798338870&narHash=sha256-kCGW43ao1%2BvVcuhEkV12NfbuM0ry1GrKBe07W7DErZI%3D"
     },
     "path:devbox.d/anydoc": {
       "last_modified": "2026-12-12T11:44:10Z",
@@ -1979,8 +1979,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/wigolo-git?lastModified=1797075850&narHash=sha256-8599oyu0ZWBOzqYXaeFeGFnJkw%2FcSWGkgR5EiSa42zs%3D"
     },
     "path:devbox.d/yogurt": {
-      "last_modified": "2026-12-25T11:16:16Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/yogurt?lastModified=1798197376&narHash=sha256-dmfmz5QKZa1g4NU60GXhbDGVVsHOyzYKCwvlWMYkWiw%3D"
+      "last_modified": "2026-12-27T02:13:21Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/yogurt?lastModified=1798337601&narHash=sha256-lcq0UyZF%2FEOqqtoU0lutVBbMuXRYaP2VMMUiJNIH24U%3D"
     },
     "path:devbox.d/zg": {
       "last_modified": "2026-12-12T11:44:10Z",
