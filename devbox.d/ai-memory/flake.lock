@@ -7,16 +7,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798171407,
-        "narHash": "sha256-B8qBbMv9J8CnMEmwoHWiF+OnfL4mlf0jN0rFa7Md5fk=",
+        "lastModified": 1798308155,
+        "narHash": "sha256-+/DNJv+0v4Wd/uTZZkggwFY9xENXnD77i3R+gniuGsc=",
         "owner": "akitaonrails",
         "repo": "ai-memory",
-        "rev": "2e26980f16023dd41f19754c29afd38dfa44819c",
+        "rev": "f46ecd00f4c4d067aba71214cc3e64f960a404ac",
         "type": "github"
       },
       "original": {
         "owner": "akitaonrails",
-        "ref": "v3.8.2",
+        "ref": "v3.8.3",
         "repo": "ai-memory",
         "type": "github"
       }
