@@ -34,6 +34,7 @@ REPOS = [
     "Andyyyy64/whichllm",
     "browser-use/browser-harness",
     "colbymchenry/codegraph",
+    "context-dot-dev/blood-browser",
     "cloudflare/kitesurf",
     "deepseek-ai/deepseek-harness",
     "Dicklesworthstone/destructive_command_guard",

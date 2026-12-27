@@ -21,6 +21,7 @@ agent-desktop	vercel-labs/agent-desktop	asset	v	1	1.4.1	1.4.1	✓
 ai-memory	akitaonrails/ai-memory	source	v	3	3.8.3	3.8.3	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
+blood-browser	context-dot-dev/blood-browser	asset	v	0	0.1.5	0.1.5	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
 bun	oven-sh/bun	asset	bun-v	1	1.5.0	1.5.0	✓
 codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
