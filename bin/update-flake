@@ -652,6 +652,7 @@ resolve_hashes() {
     local flake_dir="$DEVBOX_D/$dir"
     local flake_nix="$flake_dir/flake.nix"
     local max_attempts=10
+    local build_timeout="${UPDATE_FLAKE_BUILD_TIMEOUT:-1800}"
     local result=1  # default: failure
     local attempt=0
 
@@ -669,10 +670,11 @@ resolve_hashes() {
             fi
 
             # Build the flake and capture output.
-            # `timeout 600` guards against stalled substituters / wedged networks —
-            # max_attempts bounds FAILED attempts but a hung build blocks forever otherwise.
+            # Bound each build against stalled substituters / wedged networks —
+            # 30 minutes by default so a cache-miss rewrite build (ai-memory)
+            # can finish; max_attempts still bounds failed attempts.
             local build_output
-            if build_output=$(cd "$flake_dir" && timeout 600 nix build --no-link ".#default" 2>&1); then
+            if build_output=$(cd "$flake_dir" && timeout "$build_timeout" nix build --no-link ".#default" 2>&1); then
                 echo "    ${GREEN}✓${NC} build succeeded"
                 # The build only evaluates the host system, so the hash
                 # entries of the other architectures can still be fake. Say
@@ -733,9 +735,13 @@ resolve_hashes() {
     # the caller can hold it instead of breaking the install step later.
     if [[ $result -eq 0 ]] && ! grep -qF "$FAKE_PREFIX" "$flake_nix" 2>/dev/null; then
         echo "    Verifying build with resolved hashes..."
-        local verify_output
-        if verify_output=$(cd "$flake_dir" && timeout 600 nix build --no-link ".#default" 2>&1); then
+        local verify_output verify_rc=0
+        verify_output=$(cd "$flake_dir" && timeout "$build_timeout" nix build --no-link ".#default" 2>&1) || verify_rc=$?
+        if [[ $verify_rc -eq 0 ]]; then
             echo "    ${GREEN}✓${NC} build verified"
+        elif [[ $verify_rc -eq 124 ]]; then
+            echo "    ${YELLOW}!${NC} build check timed out after ${build_timeout}s"
+            result=1
         else
             echo "    ${YELLOW}!${NC} build failed after hashes resolved:"
             echo "$verify_output" | grep -E '(error:|Error:)' | head -5 | sed 's/^/      /'
@@ -935,7 +941,7 @@ if [[ ${#UPDATE_TARGETS[@]} -gt 0 || $ALL_FLAKES == true ]]; then
                 if [[ "$hold_reason" == "unresolved hashes" ]]; then
                     printf 'Hold: update-flake left fake hashes for %s on %s — set them from the release asset digests before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
                 else
-                    printf 'Hold: update-flake build check failed for %s on %s — fix the package before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
+                    printf 'Hold: update-flake build check failed or timed out for %s on %s — fix the package or raise UPDATE_FLAKE_BUILD_TIMEOUT before bumping.\n' "$latest" "$(date +%F)" > "$DEVBOX_D/$hold_dir/HOLD"
                 fi
                 if [[ ${#LOCK_REFRESHED[@]} -gt 0 ]]; then
                     filtered=()

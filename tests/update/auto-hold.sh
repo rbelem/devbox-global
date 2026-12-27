@@ -132,4 +132,58 @@ if [ ! -f "$FLAKE2/HOLD" ] || ! grep -q 'build check failed' "$FLAKE2/HOLD"; the
     exit 1
 fi
 
+# -- verification timeout: revert and hold with a timeout reason -----------
+GLOBAL3="$WORK/global3"
+FLAKE3="$GLOBAL3/devbox.d/firecrawl"
+BIN3="$WORK/bin3"
+mkdir -p "$FLAKE3" "$BIN3" "$GLOBAL3/bin"
+printf '#!/bin/sh\nexit 0\n' > "$GLOBAL3/bin/post-install"
+chmod +x "$GLOBAL3/bin/post-install"
+cp -r "$REPO/devbox.d/firecrawl/." "$FLAKE3/"
+sed -i -E 's/version = "1\.[0-9]+\.[0-9]+"/version = "1.30.0"/' "$FLAKE3/flake.nix"
+rm -f "$FLAKE3/HOLD"
+printf '{"packages":{"path:devbox.d/firecrawl":{}}}\n' > "$GLOBAL3/devbox.json"
+printf 'firecrawl\n' > "$WORK/enabled3.txt"
+cat > "$BIN3/nix" <<'SH'
+#!/usr/bin/env bash
+set -uo pipefail
+flake="flake.nix"
+[[ -f "$flake" ]] || flake="devbox.d/firecrawl/flake.nix"
+fake="$(grep -oE 'sha256-AAAA[A-Za-z0-9+/=]*' "$flake" | head -1 || true)"
+if [[ -n "$fake" ]]; then
+    cat <<EOF
+error: hash mismatch in fixed-output derivation '/nix/store/xxx-source.drv':
+         specified: $fake
+            got:    sha256-TIMEOUTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+EOF
+    exit 1
+fi
+sleep 5
+exit 0
+SH
+chmod +x "$BIN3/nix"
+
+if UPDATE_FLAKE_FIXTURES="$REPO/tests/detection/fixtures" \
+   UPDATE_FLAKE_TEST_ROOT="$GLOBAL3" \
+   UPDATE_FLAKE_ENABLED="$WORK/enabled3.txt" \
+   UPDATE_FLAKE_BUILD_TIMEOUT=1 \
+   PATH="$BIN3:$REPO/tests/detection/fakebin:$PATH" \
+   bash "$REPO/bin/update-flake" -a >"$WORK/out3.txt" 2>&1; then
+    :
+else
+    echo "FAIL: update-flake exited non-zero after holding a timed-out build"
+    cat "$WORK/out3.txt" >&2
+    exit 1
+fi
+if ! grep -q "build check timed out after 1s" "$WORK/out3.txt" || ! grep -q "reverted and held: build check failed" "$WORK/out3.txt"; then
+    echo "FAIL: the timed-out build was not reverted and held"
+    cat "$WORK/out3.txt" >&2
+    exit 1
+fi
+if [ ! -f "$FLAKE3/HOLD" ] || ! grep -q 'timed out' "$FLAKE3/HOLD"; then
+    echo "FAIL: no timeout HOLD was written"
+    cat "$FLAKE3/HOLD" 2>/dev/null >&2
+    exit 1
+fi
+
 printf 'all auto-hold tests passed\n'
