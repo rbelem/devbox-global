@@ -4,38 +4,45 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/blood-browser-linux-arm64.gz",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/blood-browser-linux-arm64.gz",
      "name": "blood-browser-linux-arm64.gz"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/blood-browser-linux-x64.gz",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/blood-browser-linux-x64.gz",
      "name": "blood-browser-linux-x64.gz"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/blood-browser-macos-arm64.gz",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/blood-browser-macos-arm64.gz",
      "name": "blood-browser-macos-arm64.gz"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/blood-browser-windows-x64.exe",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/blood-browser-windows-x64.exe",
      "name": "blood-browser-windows-x64.exe"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/install.ps1",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/install.ps1",
      "name": "install.ps1"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/install.sh",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/install.sh",
      "name": "install.sh"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/NOTICES.txt",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/NOTICES.txt",
      "name": "NOTICES.txt"
     },
     {
-     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.6/SHA256SUMS",
+     "browser_download_url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.7/SHA256SUMS",
      "name": "SHA256SUMS"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-27T08:54:26Z",
+   "tag_name": "v0.1.7"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-27T06:46:33Z",
@@ -80,6 +87,7 @@
  "repo": "context-dot-dev/blood-browser",
  "tag_dates": {},
  "tags": [
+  "v0.1.7",
   "v0.1.6",
   "v0.1.5",
   "v0.1.4",
