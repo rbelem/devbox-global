@@ -240,8 +240,8 @@
       }
     },
     "chromium@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#chromium",
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#chromium",
       "source": "devbox-search",
       "version": "159.0.8154.112",
       "systems": {
@@ -249,29 +249,29 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/hiyy321pzjlkca971l6x0hln2xfb1jmp-chromium-159.0.8154.112",
+              "path": "/nix/store/xl9hp2c3acngp6nd9nmxlfcbp44h1fzv-chromium-159.0.8154.112",
               "default": true
             },
             {
               "name": "sandbox",
-              "path": "/nix/store/z2bwan8b7ngsz3ia6ysybcyc2013sw25-chromium-159.0.8154.112-sandbox"
+              "path": "/nix/store/diziwliqxia34x26rrnspr6gjwhhnp0f-chromium-159.0.8154.112-sandbox"
             }
           ],
-          "store_path": "/nix/store/hiyy321pzjlkca971l6x0hln2xfb1jmp-chromium-159.0.8154.112"
+          "store_path": "/nix/store/xl9hp2c3acngp6nd9nmxlfcbp44h1fzv-chromium-159.0.8154.112"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/qmw3ihgfc92w6hyp4vk5gcvckwsa3j35-chromium-159.0.8154.112",
+              "path": "/nix/store/5z3sj3f6lk0s15d6vq3r5z2lvyr0f2s9-chromium-159.0.8154.112",
               "default": true
             },
             {
               "name": "sandbox",
-              "path": "/nix/store/yanfxfj7vr49rrrd0aq3lnjv7nnkgy2m-chromium-159.0.8154.112-sandbox"
+              "path": "/nix/store/lx40ds4xdn5z2lb14dgax50h09svj3xn-chromium-159.0.8154.112-sandbox"
             }
           ],
-          "store_path": "/nix/store/qmw3ihgfc92w6hyp4vk5gcvckwsa3j35-chromium-159.0.8154.112"
+          "store_path": "/nix/store/5z3sj3f6lk0s15d6vq3r5z2lvyr0f2s9-chromium-159.0.8154.112"
         }
       }
     },
@@ -888,8 +888,8 @@
       }
     },
     "git-credential-manager@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#git-credential-manager",
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#git-credential-manager",
       "source": "devbox-search",
       "version": "3.1.0",
       "systems": {
@@ -897,31 +897,31 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/1kia2whkh0h6nv3l8r4jmp6bz3c27vjk-git-credential-manager-3.1.0",
+              "path": "/nix/store/3j2zijvbz0y3ip6ami9cg5p2v7vqmqnk-git-credential-manager-3.1.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/1kia2whkh0h6nv3l8r4jmp6bz3c27vjk-git-credential-manager-3.1.0"
+          "store_path": "/nix/store/3j2zijvbz0y3ip6ami9cg5p2v7vqmqnk-git-credential-manager-3.1.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/8d7gdrnxjnqhwaggcwaywqccr5n9frv1-git-credential-manager-3.1.0",
+              "path": "/nix/store/63d8xcr6q0n40608aqn3nn1mamn877ls-git-credential-manager-3.1.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/8d7gdrnxjnqhwaggcwaywqccr5n9frv1-git-credential-manager-3.1.0"
+          "store_path": "/nix/store/63d8xcr6q0n40608aqn3nn1mamn877ls-git-credential-manager-3.1.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/yixnakkmhv9az043y6j1fv36fl5w8p6b-git-credential-manager-3.1.0",
+              "path": "/nix/store/0ivj6ijdpdf2wllcv9ayvp2adikrgivz-git-credential-manager-3.1.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/yixnakkmhv9az043y6j1fv36fl5w8p6b-git-credential-manager-3.1.0"
+          "store_path": "/nix/store/0ivj6ijdpdf2wllcv9ayvp2adikrgivz-git-credential-manager-3.1.0"
         }
       }
     },
@@ -2055,8 +2055,8 @@
       }
     },
     "podman@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#podman",
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#podman",
       "source": "devbox-search",
       "version": "6.2.1",
       "systems": {
@@ -2079,31 +2079,31 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ywyscv30pvjr5lv83v9l0i80qz60saql-podman-6.2.1",
+              "path": "/nix/store/fd1ypppics2n3iyl0vlk22h4nnzw584z-podman-6.2.1",
               "default": true
             },
             {
               "name": "man",
-              "path": "/nix/store/j1xashl7zszyml95qgqg58xyiw7236a8-podman-6.2.1-man",
+              "path": "/nix/store/gx63jh78r9f39zh20sb0q50axhm73vxd-podman-6.2.1-man",
               "default": true
             }
           ],
-          "store_path": "/nix/store/ywyscv30pvjr5lv83v9l0i80qz60saql-podman-6.2.1"
+          "store_path": "/nix/store/fd1ypppics2n3iyl0vlk22h4nnzw584z-podman-6.2.1"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/xhb0phlfi95j8p08ly3mh7c3hi6pcpai-podman-6.2.1",
+              "path": "/nix/store/bczc13wdjn89yy1cyqhj9115l6994z2s-podman-6.2.1",
               "default": true
             },
             {
               "name": "man",
-              "path": "/nix/store/kniwzzm24w7xzabgarh0nzqkpf3611xv-podman-6.2.1-man",
+              "path": "/nix/store/shr1bpbb20kyaz81h5ga3x7fsgks7if0-podman-6.2.1-man",
               "default": true
             }
           ],
-          "store_path": "/nix/store/xhb0phlfi95j8p08ly3mh7c3hi6pcpai-podman-6.2.1"
+          "store_path": "/nix/store/bczc13wdjn89yy1cyqhj9115l6994z2s-podman-6.2.1"
         }
       }
     },
@@ -2904,8 +2904,8 @@
       }
     },
     "zenity@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#zenity",
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#zenity",
       "source": "devbox-search",
       "version": "4.2.2",
       "systems": {
@@ -2923,11 +2923,11 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bzrx7rskgww7jza4xzalb03a4jgz7g3b-zenity-4.2.2",
+              "path": "/nix/store/ssqpn8d3pxvca5ygcy2hz8sj8nmzin81-zenity-4.2.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/bzrx7rskgww7jza4xzalb03a4jgz7g3b-zenity-4.2.2"
+          "store_path": "/nix/store/ssqpn8d3pxvca5ygcy2hz8sj8nmzin81-zenity-4.2.2"
         },
         "x86_64-darwin": {
           "outputs": [
@@ -2943,11 +2943,11 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/gq0pn8570g01bjck4hi4c3hv4yazy99q-zenity-4.2.2",
+              "path": "/nix/store/79f6510fd8aaj7bwhzi5c3h653bwi5qz-zenity-4.2.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/gq0pn8570g01bjck4hi4c3hv4yazy99q-zenity-4.2.2"
+          "store_path": "/nix/store/79f6510fd8aaj7bwhzi5c3h653bwi5qz-zenity-4.2.2"
         }
       }
     },
