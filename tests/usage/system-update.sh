@@ -47,7 +47,7 @@ case "$*" in
             exit 1
         fi
         printf '{"packages":{"jq":"latest","newpkg":"latest"}}\n' > "$FAKE_GLOBAL/devbox.json"
-        if grep -q '# bumped' "$FAKE_GLOBAL/devbox.d/pkg/flake.nix" 2>/dev/null; then
+        if grep -q '# bumped' "$DEVBOX_GLOBAL_REPO/devbox.d/pkg/flake.nix" 2>/dev/null; then
             printf '{"locked":true,"bumped":true}\n' > "$FAKE_GLOBAL/devbox.lock"
         else
             printf '{"locked":true}\n' > "$FAKE_GLOBAL/devbox.lock"
@@ -323,10 +323,12 @@ else
 fi
 update_count="$(grep -c '^devbox global update --no-install$' "$WORK/fake.log")"
 refresh_line="$(grep -n '^devbox global update --no-install$' "$WORK/fake.log" | tail -1 | cut -d: -f1)"
-if [[ "$update_count" == 2 && -n "$refresh_line" && "$flake_line" -lt "$refresh_line" && "$refresh_line" -lt "$install_line" ]]; then
-    ok "the lockfile is refreshed after the flake bump and before install"
+first_reverse_line="$(grep -n 'config-sync -- --reverse --sync' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+last_reverse_line="$(grep -n 'config-sync -- --reverse --sync' "$WORK/fake.log" | tail -1 | cut -d: -f1)"
+if [[ "$update_count" == 2 && -n "$refresh_line" && -n "$first_reverse_line" && -n "$last_reverse_line" && "$first_reverse_line" -lt "$refresh_line" && "$refresh_line" -lt "$last_reverse_line" ]]; then
+    ok "the lockfile is refreshed after the reverse sync and reversed to the repo"
 else
-    bad "the lockfile is refreshed after the flake bump and before install"
+    bad "the lockfile is refreshed after the reverse sync and reversed to the repo"
     cat "$WORK/fake.log" >&2
 fi
 grep -q "gh-api-ok" "$WORK/fake.log" && ok "the gh preflight used the cached token" || bad "the gh preflight used the cached token"
