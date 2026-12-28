@@ -25,7 +25,7 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.1.8";
+      version = "0.1.12";
 
       systemToTarget = {
         "x86_64-linux" = "blood-browser-linux-x64.gz";
@@ -37,9 +37,9 @@
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
       # From GitHub release asset digests (v0.1.5).
       systemToHash = {
-        "x86_64-linux" = "sha256-M4fkNgqouMZbMtMIaO6LX9nMAGL+ZhooNzuuwjkQC60=";
-        "aarch64-linux" = "sha256-YAHWc3caYCMgUYwglt/oM9e9V9FnsVF/twQBznQ8Yvw=";
-        "aarch64-darwin" = "sha256-99X7/wDHv5QzPKiDwDk3ErTmJuzUUB1XJPEcRZ8jQUQ=";
+        "x86_64-linux" = "sha256-hnHCgFdfi1aIafAsLcUchDOLy+SozW/zWWQeqdOm/Sw=";
+        "aarch64-linux" = "sha256-goDZEcpLEj13C9rnMAZgKLlJN32jWM6eikDSFzl69Ek=";
+        "aarch64-darwin" = "sha256-6P3TGF+p65Xhmt0uY1PLpJoHi17rzwAvWPNS9jjRhb0=";
       };
     in
     {
