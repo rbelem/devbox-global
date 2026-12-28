@@ -4,6 +4,27 @@
   {
    "assets": [],
    "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-28T20:39:23Z",
+   "tag_name": "v0.2.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-28T16:30:00Z",
+   "tag_name": "v0.1.0-alpha.4"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-28T18:51:08Z",
+   "tag_name": "v0.1.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
    "prerelease": true,
    "published_at": "2026-12-28T10:20:14Z",
    "tag_name": "v0.1.0-alpha.3"
@@ -19,6 +40,9 @@
  "repo": "raihankhan-rk/bloodwright",
  "tag_dates": {},
  "tags": [
+  "v0.2.0",
+  "v0.1.0",
+  "v0.1.0-alpha.4",
   "v0.1.0-alpha.3",
   "v0.1.0-alpha.2",
   "v0.1.0-alpha.0"
