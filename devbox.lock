@@ -2992,6 +2992,10 @@
           "store_path": "/nix/store/zsmrxpkqclhghwwi7693n4z8nnc0jazr-zoxide-0.11.0"
         }
       }
+    },
+    "path:devbox.d/bloodpdf": {
+      "last_modified": "2026-12-28T23:21:16Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798500076&narHash=sha256-dxH0Vrilg7BDAngWwvs4aYk1ptRNX%2Fa32YyGRPO3oC8%3D"
     }
   }
 }
