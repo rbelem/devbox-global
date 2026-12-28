@@ -3,6 +3,7 @@ agentmemory
 aicommits
 beads
 bifrost
+bloodpdf
 browser-harness
 codeburn
 codecanary
