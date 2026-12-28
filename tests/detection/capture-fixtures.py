@@ -56,6 +56,7 @@ REPOS = [
     "google/highwayhash",
     "herdrdev/herdr-app",
     "herdrdev/herdr-core",
+    "hickford/git-credential-oauth",
     "llm-as-a-verifier/llm-as-a-verifier",
     "logseq/logseq",
     "microsoft/playwright-cli",

@@ -12,7 +12,7 @@
     "cargo":                              "latest",
     "wl-clipboard":                       "latest",
     "statix":                             "latest",
-    "git-credential-oauth":               "latest",
+    "path:devbox.d/git-credential-oauth": {},
     "git-credential-manager":             "latest",
     "gitFull":                            "latest",
     "delta":                              "latest",

@@ -925,44 +925,6 @@
         }
       }
     },
-    "git-credential-oauth@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#git-credential-oauth",
-      "source": "devbox-search",
-      "version": "0.18.0",
-      "systems": {
-        "aarch64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/a4qy51pvqh0yjqlk0isfsw9h2q28lp5p-git-credential-oauth-0.18.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/a4qy51pvqh0yjqlk0isfsw9h2q28lp5p-git-credential-oauth-0.18.0"
-        },
-        "aarch64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/nx52pyc58wpa4lr6b4znpkfp6wc1az9p-git-credential-oauth-0.18.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/nx52pyc58wpa4lr6b4znpkfp6wc1az9p-git-credential-oauth-0.18.0"
-        },
-        "x86_64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/vf3jzxyfflqscsy4mnqminw7zrh88f90-git-credential-oauth-0.18.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/vf3jzxyfflqscsy4mnqminw7zrh88f90-git-credential-oauth-0.18.0"
-        }
-      }
-    },
     "gitFull@latest": {
       "last_modified": "2026-12-24T13:03:40Z",
       "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#gitFull",
@@ -2996,6 +2958,10 @@
     "path:devbox.d/bloodpdf": {
       "last_modified": "2026-12-28T23:21:16Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798500076&narHash=sha256-dxH0Vrilg7BDAngWwvs4aYk1ptRNX%2Fa32YyGRPO3oC8%3D"
+    },
+    "path:devbox.d/git-credential-oauth": {
+      "last_modified": "2026-12-28T23:24:15Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/git-credential-oauth?lastModified=1798500255&narHash=sha256-4tmyW4DJz5dX0Mx9P8RqCCf2iKJN7OcW3B0EjhQ0Oqg%3D"
     }
   }
 }
