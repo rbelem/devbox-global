@@ -108,18 +108,21 @@ def read_contract(path: Path) -> tuple[list[str], list[list[str]]]:
     return lines, rows
 
 
-def status_for(detection: Path, installed: str, latest: str) -> str:
+def status_for(detection: Path, installed: str, latest: str, reason: str | None = "-") -> str:
     if installed in ("", "unknown", "-") or latest in ("", "unknown", "-"):
-        return "??"
-    try:
-        sys.path.insert(0, str(detection))
-        import oracle  # noqa: E402
-    except Exception:
-        return "??"
-    a, b = oracle.version_key(installed), oracle.version_key(latest)
-    if a == b:
-        return "✓"
-    return "↑" if a > b else "↓"
+        symbol = "??"
+    else:
+        try:
+            sys.path.insert(0, str(detection))
+            import oracle  # noqa: E402
+        except Exception:
+            symbol = "??"
+        else:
+            a, b = oracle.version_key(installed), oracle.version_key(latest)
+            symbol = "✓" if a == b else ("↑" if a > b else "↓")
+    if reason not in ("", "-", None):
+        return f"{symbol} ({reason})"
+    return symbol
 
 
 def compute_latest(detection: Path, row: dict[str, str], installed: str) -> str:
@@ -233,7 +236,7 @@ def main() -> int:
                 return 1
         if not args.dry_run:
             latest = compute_latest(detection, row, installed)
-        status = status_for(detection, installed, latest)
+        status = status_for(detection, installed, latest, row.get("reason", "-"))
         updates[name] = {"installed": installed, "latest": latest, "status": status}
         print(f"{name}: {installed} -> {latest} ({status})")
 

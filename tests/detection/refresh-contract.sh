@@ -143,6 +143,30 @@ else
     contract_line >&2
 fi
 
+# -- a detector reason is rendered as a status suffix ----------------------
+make_case
+cat > "$WORK/detector.tsv" <<'TSV'
+#flake	repo	origin	kind	prefix	major	installed_raw	installed	latest	relation	reason	upstream	fork_suffix	branch	input	version_source	manifest
+yogurt	FrigadeHQ/yogurt	FrigadeHQ/yogurt	asset	v	0	0.3.112	0.3.112	0.3.112	up-to-date	pre	-	-	-	-	attr	-
+TSV
+if run_tool yogurt >"$WORK/pre.txt" 2>"$WORK/pre.err"; then
+    ok "refresh with a detector reason exits 0"
+else
+    bad "refresh with a detector reason exits 0"
+    cat "$WORK/pre.err" >&2
+fi
+if contract_line | grep -q $'0.3.112\t0.3.112\t✓ (pre)'; then
+    ok "the contract row carries the detector reason suffix"
+else
+    bad "the contract row carries the detector reason suffix"
+    contract_line >&2
+fi
+if python3 "$CASE/tests/detection/oracle.py" >/dev/null 2>&1; then
+    ok "the oracle accepts a contract row with a reason suffix"
+else
+    bad "the oracle accepts a contract row with a reason suffix"
+fi
+
 if (( failures > 0 )); then
     printf '%d refresh-detection test(s) failed\n' "$failures" >&2
     exit 1
