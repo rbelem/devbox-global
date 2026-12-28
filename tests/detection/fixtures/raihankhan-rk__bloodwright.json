@@ -5,6 +5,13 @@
    "assets": [],
    "draft": false,
    "prerelease": true,
+   "published_at": "2026-12-28T10:20:14Z",
+   "tag_name": "v0.1.0-alpha.3"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
    "published_at": "2026-12-28T05:34:06Z",
    "tag_name": "v0.1.0-alpha.2"
   }
@@ -12,6 +19,7 @@
  "repo": "raihankhan-rk/bloodwright",
  "tag_dates": {},
  "tags": [
+  "v0.1.0-alpha.3",
   "v0.1.0-alpha.2",
   "v0.1.0-alpha.0"
  ]
