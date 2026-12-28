@@ -52,6 +52,11 @@ jev-ultrafast	rbelem/jev-ultrafast	source	v	0	0.1.0	unknown	??
 kitesurf	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 kitesurf#kitesurf-engine	cloudflare/kitesurf	source	v	2026	2026.11.12	unknown	??
 llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.4.0	0.4.0	✓
+# logseq's upstream tags carry no prefix ("2.0.4"), and the detection has
+# no way to express an empty release line prefix, so the tags are invisible
+# to it: the detector derives prefix "v" and major 2 from the installed
+# version, latest "unknown", status "??".
+logseq	logseq/logseq	asset	v	2	2.0.4	unknown	??
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
 open-code-review	alibaba/open-code-review	asset	v	1	1.15.4	1.15.4	✓
 opencode	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓

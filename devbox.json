@@ -73,6 +73,7 @@
     //"path:devbox.d/whichllm":             {},
     "path:devbox.d/llm-verifier":         {},
     "path:devbox.d/jev-review":           {},
+    "path:devbox.d/logseq":               {},
     "path:devbox.d/impeccable":           {},
     "path:devbox.d/skillspector":         {},
     "path:devbox.d/hunk":                 {},

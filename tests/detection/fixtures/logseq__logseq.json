@@ -1,0 +1,363 @@
+{
+ "default_branch": "master",
+ "releases": [
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-linux-arm64-2.0.4-alpha%2Bnightly.20261227.zip",
+     "name": "Logseq-linux-arm64-2.0.4-alpha+nightly.20261227.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-x64-2.0.4.zip.blockmap",
+     "name": "Logseq-darwin-x64-2.0.4.zip.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-linux-arm64-2.0.4-alpha%2Bnightly.20261227.AppImage",
+     "name": "Logseq-linux-arm64-2.0.4-alpha+nightly.20261227.AppImage"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-arm64-2.0.4.zip.blockmap",
+     "name": "Logseq-darwin-arm64-2.0.4.zip.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-win-arm64-2.0.4-alpha%2Bnightly.20261227-nsis.exe",
+     "name": "Logseq-win-arm64-2.0.4-alpha+nightly.20261227-nsis.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-win-x64-2.0.4-alpha%2Bnightly.20261227-nsis.exe",
+     "name": "Logseq-win-x64-2.0.4-alpha+nightly.20261227-nsis.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-arm64-2.0.4.dmg.blockmap",
+     "name": "Logseq-darwin-arm64-2.0.4.dmg.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-x64-2.0.4-alpha%2Bnightly.20261227.zip",
+     "name": "Logseq-darwin-x64-2.0.4-alpha+nightly.20261227.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-win-arm64-2.0.4-alpha%2Bnightly.20261227.zip",
+     "name": "Logseq-win-arm64-2.0.4-alpha+nightly.20261227.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-win-arm64-2.0.4-nsis.exe.blockmap",
+     "name": "Logseq-win-arm64-2.0.4-nsis.exe.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-arm64-2.0.4-alpha%2Bnightly.20261227.dmg",
+     "name": "Logseq-darwin-arm64-2.0.4-alpha+nightly.20261227.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-android-2.0.4-alpha%2Bnightly.20261227.apk",
+     "name": "Logseq-android-2.0.4-alpha+nightly.20261227.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-linux-x86_64-2.0.4.AppImage",
+     "name": "Logseq-linux-x86_64-2.0.4.AppImage"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-linux-x86_64-2.0.4-alpha%2Bnightly.20261227.zip",
+     "name": "Logseq-linux-x86_64-2.0.4-alpha+nightly.20261227.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-x64-2.0.4.dmg.blockmap",
+     "name": "Logseq-darwin-x64-2.0.4.dmg.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-x64-2.0.4-alpha%2Bnightly.20261227.dmg",
+     "name": "Logseq-darwin-x64-2.0.4-alpha+nightly.20261227.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-darwin-arm64-2.0.4-alpha%2Bnightly.20261227.zip",
+     "name": "Logseq-darwin-arm64-2.0.4-alpha+nightly.20261227.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-win-x64-2.0.4-nsis.exe.blockmap",
+     "name": "Logseq-win-x64-2.0.4-nsis.exe.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/latest-x64-mac.yml",
+     "name": "latest-x64-mac.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/latest-arm64.yml",
+     "name": "latest-arm64.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/SHA256SUMS.txt",
+     "name": "SHA256SUMS.txt"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/latest-linux-arm64.yml",
+     "name": "latest-linux-arm64.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/latest-arm64-mac.yml",
+     "name": "latest-arm64-mac.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/latest-linux.yml",
+     "name": "latest-linux.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/latest-x64.yml",
+     "name": "latest-x64.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/nightly/Logseq-win-x64-2.0.4-alpha%2Bnightly.20261227.zip",
+     "name": "Logseq-win-x64-2.0.4-alpha+nightly.20261227.zip"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-27T11:41:21Z",
+   "tag_name": "nightly"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-arm64-2.0.4.zip",
+     "name": "Logseq-linux-arm64-2.0.4.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-x64-2.0.4.zip",
+     "name": "Logseq-darwin-x64-2.0.4.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/latest-arm64-mac.yml",
+     "name": "latest-arm64-mac.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-arm64-2.0.4.zip",
+     "name": "Logseq-win-arm64-2.0.4.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/SHA256SUMS.txt",
+     "name": "SHA256SUMS.txt"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
+     "name": "Logseq-darwin-arm64-2.0.4.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-arm64-2.0.4-nsis.exe.blockmap",
+     "name": "Logseq-win-arm64-2.0.4-nsis.exe.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-arm64-2.0.4-nsis.exe",
+     "name": "Logseq-win-arm64-2.0.4-nsis.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x86_64-2.0.4.zip",
+     "name": "Logseq-linux-x86_64-2.0.4.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4.zip",
+     "name": "Logseq-win-x64-2.0.4.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4-nsis.exe",
+     "name": "Logseq-win-x64-2.0.4-nsis.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.zip",
+     "name": "Logseq-darwin-arm64-2.0.4.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/latest-x64-mac.yml",
+     "name": "latest-x64-mac.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-x64-2.0.4.zip.blockmap",
+     "name": "Logseq-darwin-x64-2.0.4.zip.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-android-2.0.4.apk",
+     "name": "Logseq-android-2.0.4.apk"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/latest-linux.yml",
+     "name": "latest-linux.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x86_64-2.0.4.AppImage",
+     "name": "Logseq-linux-x86_64-2.0.4.AppImage"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-x64-2.0.4.dmg",
+     "name": "Logseq-darwin-x64-2.0.4.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-x64-2.0.4.dmg.blockmap",
+     "name": "Logseq-darwin-x64-2.0.4.dmg.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/VERSION",
+     "name": "VERSION"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4-nsis.exe.blockmap",
+     "name": "Logseq-win-x64-2.0.4-nsis.exe.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg.blockmap",
+     "name": "Logseq-darwin-arm64-2.0.4.dmg.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/latest-arm64.yml",
+     "name": "latest-arm64.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/latest-x64.yml",
+     "name": "latest-x64.yml"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.zip.blockmap",
+     "name": "Logseq-darwin-arm64-2.0.4.zip.blockmap"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-arm64-2.0.4.AppImage",
+     "name": "Logseq-linux-arm64-2.0.4.AppImage"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/2.0.4/latest-linux-arm64.yml",
+     "name": "latest-linux-arm64.yml"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-04T15:04:03Z",
+   "tag_name": "2.0.4"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-03T12:39:10Z",
+   "tag_name": "2.0.3"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-arm64-0.10.15.zip",
+     "name": "Logseq-darwin-arm64-0.10.15.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-x64-0.10.15.zip",
+     "name": "Logseq-darwin-x64-0.10.15.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/SHA256SUMS.txt",
+     "name": "SHA256SUMS.txt"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-arm64-0.10.15.dmg",
+     "name": "Logseq-darwin-arm64-0.10.15.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-win-x64-0.10.15-full.nupkg",
+     "name": "Logseq-win-x64-0.10.15-full.nupkg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/RELEASES",
+     "name": "RELEASES"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-linux-x64-0.10.15.AppImage",
+     "name": "Logseq-linux-x64-0.10.15.AppImage"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-win-x64-0.10.15.zip",
+     "name": "Logseq-win-x64-0.10.15.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-x64-0.10.15.dmg",
+     "name": "Logseq-darwin-x64-0.10.15.dmg"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-linux-arm64-0.10.15.zip",
+     "name": "Logseq-linux-arm64-0.10.15.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-win-x64-0.10.15.exe",
+     "name": "Logseq-win-x64-0.10.15.exe"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/VERSION",
+     "name": "VERSION"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-linux-x64-0.10.15.zip",
+     "name": "Logseq-linux-x64-0.10.15.zip"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-win-x64-0.10.15.msi",
+     "name": "Logseq-win-x64-0.10.15.msi"
+    },
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-android-0.10.15.apk",
+     "name": "Logseq-android-0.10.15.apk"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2025-12-01T12:33:43Z",
+   "tag_name": "0.10.15"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2025-09-18T13:34:45Z",
+   "tag_name": "0.10.14"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/mobile-0.1/logseq-android-0.1.apk",
+     "name": "logseq-android-0.1.apk"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2021-12-08T03:29:26Z",
+   "tag_name": "mobile-0.1"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2021-12-08T05:28:45Z",
+   "tag_name": "mobile-0.1.1"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/logseq/logseq/releases/download/v0.0.1/logseq_publishing.tar.gz",
+     "name": "logseq_publishing.tar.gz"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2020-10-01T14:44:31Z",
+   "tag_name": "v0.0.1"
+  }
+ ],
+ "repo": "logseq/logseq",
+ "tag_dates": {},
+ "tags": [
+  "v0.0.1",
+  "v0.0.1-1",
+  "nightly",
+  "mobile-0.1.1",
+  "mobile-0.1",
+  "github-action-repro",
+  "design-improvements-legacy",
+  "daily",
+  "backup/icon-picker-pre-hsx-merge",
+  "2.0.4",
+  "2.0.3",
+  "0.10.15",
+  "0.10.14"
+ ]
+}

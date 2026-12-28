@@ -56,6 +56,7 @@ REPOS = [
     "herdrdev/herdr-app",
     "herdrdev/herdr-core",
     "llm-as-a-verifier/llm-as-a-verifier",
+    "logseq/logseq",
     "microsoft/playwright-cli",
     "modem-dev/hunk",
     "monozukuri-ai/ezdwg",
