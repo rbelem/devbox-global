@@ -1,10 +1,10 @@
-# bloodwright, packaged from the upstream git tag v0.1.0-alpha.0 (the JS
+# bloodwright, packaged from the upstream git tag v0.1.0-alpha.2 (the JS
 # package in packages/bloodwright, npm name bloodwright-core).
 #
-# Why this pin: upstream has no GitHub releases and only one git tag,
-# v0.1.0-alpha.0, so the tagged source is pinned (like playwright-cli /
-# codegraph). The npm bloodwright-core 0.1.0-alpha.1 build is untagged in
-# git, so it is not pinned here.
+# Why this pin: upstream has no GitHub releases, so the latest tagged
+# source is pinned (like playwright-cli / codegraph). At
+# v0.1.0-alpha.2 the package declares and ships bin bloodwright -> ./cli.js,
+# so buildNpmPackage installs the real CLI.
 #
 # Bump: update the literal version below, set srcHash and npmDepsHash to
 # dummy hashes, run `nix build path:devbox.d/bloodwright#default`, and
@@ -27,12 +27,12 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.1.0-alpha.0";
+      version = "0.1.0-alpha.2";
 
       # Literal SRI hashes, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
-      srcHash = "sha256-dvKC3tDdOlJCzVhpC5OU+bgGhgdaiISXCsSqaATtsH8=";
-      npmDepsHash = "sha256-d3S1T//LRVhrtCr3uIRhnH7SrPiEcqIarQtA8TphNZM=";
+      srcHash = "sha256-DXGUITT3NfKB0vFgtlbd4Eo6DSmRIx4TgzTV8UhTQ4I=";
+      npmDepsHash = "sha256-OMSLv1sXtIErN77uRsCKhAYw6AcUwpb3XIvyOH2SGVg=";
     in
     {
       packages = forAllSystems (pkgs: rec {
@@ -53,12 +53,11 @@
 
           dontNpmBuild = true;
 
-          # The v0.1.0-alpha.0 tag ships no bin/cli.js (the CLI arrives in
-          # the untagged 0.1.0-alpha.1), so buildNpmPackage installs no
-          # bloodwright executable. Until upstream tags a release with a
-          # bin, add a transparent shim that only answers --help/--version
-          # and refuses other commands. It is skipped automatically once
-          # the upstream package installs its own bin.
+          # Fallback shim, only if the upstream package installs no bin:
+          # a transparent shim that only answers --help/--version and
+          # refuses other commands. At v0.1.0-alpha.2 upstream ships
+          # bin -> ./cli.js, so buildNpmPackage installs the real CLI and
+          # this shim is skipped automatically.
           postInstall = ''
                 if [ ! -e "$out/bin/bloodwright" ]; then
                   mkdir -p "$out/bin"
@@ -66,14 +65,14 @@
               #!/usr/bin/env bash
               case "''${1:-}" in
                   --help|-h|"")
-                    echo "bloodwright-core ${version} -- library-only Playwright drop-in at this tag."
-                    echo "Upstream ships no CLI here; the bloodwright CLI arrives in 0.1.0-alpha.1."
+                    echo "bloodwright-core ${version} -- library build (no CLI binary shipped)."
+                    echo "This build provides the bloodwright-core library only."
                     ;;
                   --version|-v)
                     echo "${version}"
                     ;;
                   *)
-                    echo "bloodwright: no CLI commands exist in bloodwright-core ${version} (library only at this tag)" >&2
+                    echo "bloodwright: no CLI commands exist in bloodwright-core ${version} (library build)" >&2
                     exit 1
                     ;;
             esac
