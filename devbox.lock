@@ -1796,9 +1796,13 @@
       "last_modified": "2026-12-28T08:13:52Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blood-browser?lastModified=1798445632&narHash=sha256-6prTL%2B6LFQwtm3HV%2BjyX6VBMwh6soEcCrZbDDrmw8BA%3D"
     },
+    "path:devbox.d/bloodpdf": {
+      "last_modified": "2026-12-28T23:43:49Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798501429&narHash=sha256-dxH0Vrilg7BDAngWwvs4aYk1ptRNX%2Fa32YyGRPO3oC8%3D"
+    },
     "path:devbox.d/bloodwright": {
-      "last_modified": "2026-12-28T23:18:31Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798499911&narHash=sha256-Yf%2BHk%2B5I9Xdwg5et27R5TV%2B9ZcL1eTMBEuv04XN8c3U%3D"
+      "last_modified": "2026-12-28T23:42:50Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798501370&narHash=sha256-Yf%2BHk%2B5I9Xdwg5et27R5TV%2B9ZcL1eTMBEuv04XN8c3U%3D"
     },
     "path:devbox.d/bsk": {
       "last_modified": "2026-12-22T15:49:51Z",
@@ -1828,6 +1832,10 @@
       "last_modified": "2026-12-22T15:49:51Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/firecrawl?lastModified=1797954591&narHash=sha256-kTuQf5Xbccg5y1rWVqTQizkg4vzPGq26D9cn9AnQxBc%3D"
     },
+    "path:devbox.d/git-credential-oauth": {
+      "last_modified": "2026-12-28T23:44:59Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/git-credential-oauth?lastModified=1798501499&narHash=sha256-4tmyW4DJz5dX0Mx9P8RqCCf2iKJN7OcW3B0EjhQ0Oqg%3D"
+    },
     "path:devbox.d/herdr": {
       "last_modified": "2026-12-12T11:44:10Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/herdr?lastModified=1797075850&narHash=sha256-7%2BkBT5dHr8%2F%2BJ2WfH3O1W%2FpErnmpZRrM92EjQzDSJBM%3D"
@@ -1853,8 +1861,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/hex?lastModified=1797781381&narHash=sha256-A3OO9n3sY47Prwsjrfcf%2FLo85qErSEfeVHvdvvGHhBM%3D"
     },
     "path:devbox.d/hunk": {
-      "last_modified": "2026-12-22T15:49:51Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/hunk?lastModified=1797954591&narHash=sha256-3roQNnZbNkuS0bEM45mB2r4lAP9P%2F9Q18wSXT1EVPIQ%3D"
+      "last_modified": "2026-12-29T01:23:05Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/hunk?lastModified=1798507385&narHash=sha256-lnNA4sVMPDvSSNFV5Z1lBUjyEFvVna23q6KGSx8ixFA%3D"
     },
     "path:devbox.d/impeccable": {
       "last_modified": "2026-12-25T22:17:05Z",
@@ -1879,6 +1887,10 @@
     "path:devbox.d/llm-verifier": {
       "last_modified": "2026-12-27T03:33:22Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/llm-verifier?lastModified=1798342402&narHash=sha256-HZVjCAgH9M6H%2BbjdVqweO6YX08CG%2FOuZn1TAHkUoQls%3D"
+    },
+    "path:devbox.d/logseq": {
+      "last_modified": "2026-12-28T17:45:23Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/logseq?lastModified=1798479923&narHash=sha256-x5KIOCr5x7oq4wV2LxuI9rK9w9rKx2tfG3mfxl%2BAVQc%3D"
     },
     "path:devbox.d/neovim": {
       "last_modified": "2026-12-12T11:44:10Z",
@@ -2954,14 +2966,6 @@
           "store_path": "/nix/store/zsmrxpkqclhghwwi7693n4z8nnc0jazr-zoxide-0.11.0"
         }
       }
-    },
-    "path:devbox.d/bloodpdf": {
-      "last_modified": "2026-12-28T23:21:16Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798500076&narHash=sha256-dxH0Vrilg7BDAngWwvs4aYk1ptRNX%2Fa32YyGRPO3oC8%3D"
-    },
-    "path:devbox.d/git-credential-oauth": {
-      "last_modified": "2026-12-28T23:24:15Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/git-credential-oauth?lastModified=1798500255&narHash=sha256-4tmyW4DJz5dX0Mx9P8RqCCf2iKJN7OcW3B0EjhQ0Oqg%3D"
     }
   }
 }

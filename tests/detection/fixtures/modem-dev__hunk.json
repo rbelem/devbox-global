@@ -4,30 +4,44 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-arm64.tar.gz",
+     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-darwin-arm64.tar.gz",
      "name": "hunkdiff-darwin-arm64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-x64.tar.gz",
+     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-darwin-x64.tar.gz",
      "name": "hunkdiff-darwin-x64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-arm64.tar.gz",
+     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-arm64.tar.gz",
      "name": "hunkdiff-linux-arm64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz",
+     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz",
      "name": "hunkdiff-linux-x64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-windows-x64.tar.gz",
+     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-windows-x64.tar.gz",
      "name": "hunkdiff-windows-x64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/SHA256SUMS",
+     "browser_download_url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/SHA256SUMS",
      "name": "SHA256SUMS"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-29T00:40:17Z",
+   "tag_name": "v0.27.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-23T13:53:28Z",
+   "tag_name": "v0.27.0-beta.0"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-14T15:57:48Z",
@@ -590,6 +604,8 @@
  "repo": "modem-dev/hunk",
  "tag_dates": {},
  "tags": [
+  "v0.27.0",
+  "v0.27.0-beta.0",
   "v0.26.0",
   "v0.26.0-beta.1",
   "v0.26.0-beta.0",
