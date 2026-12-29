@@ -44,29 +44,18 @@ processes:
     availability:
       restart: "always"
 
-  kitesurf-engine:
-    # Local cloudflare/kitesurf CDP engine on :8787, from the kitesurf flake's
-    # `kitesurf-engine` package. First start copies the staged engine into
-    # ~/.cache/kitesurf-engine and installs its pnpm deps there (needs network
-    # once); later starts reuse that directory. /health is the engine's own
-    # readiness endpoint — Playwright/wigolo connect to
-    # ws://127.0.0.1:8787/devtools/browser.
-    command: kitesurf-engine
-    environment:
-      - "KITESURF_PORT=8787"
-      # workerd's TLS stack needs the Nix CA bundle to fetch target pages.
-      - "SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt"
-      - "NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-bundle.crt"
+  blood:
+    # Replaces the former CDP engine service; wigolo discovers per-start
+    # devtools uuid via http-origin /json/version; loopback only.
+    command: blood-browser serve --cdp --host=127.0.0.1 --port=9222
     readiness_probe:
       http_get:
         host: 127.0.0.1
-        port: 8787
-        path: /health
-      # First start compiles the engine with Bazel (~20 min on this host);
-      # give the probe enough headroom before declaring it unhealthy.
-      initial_delay_seconds: 15
-      period_seconds: 15
-      failure_threshold: 180
+        port: 9222
+        path: /json/version
+      initial_delay_seconds: 2
+      period_seconds: 5
+      failure_threshold: 12
     availability:
       restart: "always"
 
@@ -75,7 +64,13 @@ processes:
     # through this daemon, so a connection-level webfetch failure is a daemon
     # failure: check `curl 127.0.0.1:3333/health` before debugging fetch
     # arguments.
-    command: wigolo serve
+    # TEMPORARY hack: run this repo's landed wigolo build directly because
+    # the global-profile wigolo-git build pinned at rev 22f8595 predates
+    # Blood support. Follow-up: bump devbox.d/wigolo-git to 8951e5ca
+    # (rev + version 0.3.5-git.8951e5c + srcHash), update the wigolo-git
+    # row in tests/detection/expected.tsv, `devbox global install`, then
+    # restore plain `wigolo serve`.
+    command: bun /home/rodrigo/Workspace/github.com/KnockOutEZ/wigolo/dist/index.js serve
     environment:
       - "WIGOLO_LLM_PROVIDER=openai"
       # NOTE 2026-10-16: servability-probed 8 Zen candidates via direct
@@ -135,11 +130,11 @@ processes:
       # tells wigolo not to download its own sidecar.
       - "WIGOLO_SEARCH=searxng"
       - "WIGOLO_SEARXNG_URL=http://127.0.0.1:29483"
-      # Kitesurf as a first-class browser type (see the local wigolo patch;
-      # stock releases ignore an unknown type and fall back to chromium).
-      # The engine service above owns ws://127.0.0.1:8787/devtools/browser.
-      - "WIGOLO_BROWSER_TYPES=kitesurf"
-      - "WIGOLO_KITESURF_CDP_URL=ws://127.0.0.1:8787/devtools/browser"
+      # Blood as a first-class browser type via the blood service above.
+      # Wigolo discovers the per-start devtools uuid via http-origin
+      # /json/version against http://127.0.0.1:9222.
+      - "WIGOLO_BROWSER_TYPES=blood"
+      - "WIGOLO_BLOOD_CDP_URL=http://127.0.0.1:9222"
     depends_on:
       rustxng:
         condition: process_healthy

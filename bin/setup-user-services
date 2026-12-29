@@ -2,7 +2,7 @@
 # setup-user-services — install the user systemd unit for the machine daemons.
 #
 #   process-compose.service  the devbox global services in process-compose.yml
-#                            (rustxng, kitesurf-engine, wigolo, opencode, hc,
+#                            (rustxng, blood, wigolo, opencode, hc,
 #                            podman, cua). It runs 'devbox global services up',
 #                            the launcher behind 'devbox services up', with the
 #                            API port pinned so 'pc' and 'devbox global

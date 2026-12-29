@@ -85,7 +85,7 @@ def detector_rows(root: Path, output: str | None) -> list[dict[str, str]]:
     if output:
         return parse_detector(Path(output).read_text(encoding="utf-8"))
     # Scan every enabled flake, not just the named directories: a directory
-    # can carry a variant (kitesurf and kitesurf#kitesurf-engine share one).
+    # can carry a variant (a flake and its #variant share one directory).
     cmd = [sys.executable, str(root / "bin" / "flake-detect.py"), "--global-dir", str(root)]
     proc = run(cmd)
     if proc.returncode != 0:
