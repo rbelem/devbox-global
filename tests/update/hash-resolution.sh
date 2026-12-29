@@ -180,8 +180,8 @@ cat > "$FLAKE2/flake.nix" <<'NIX'
       forAllSystems = f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
       version = "1.0.0";
       systemToTarget = {
-        "x86_64-linux" = "linux-x64";
-        "aarch64-linux" = "linux-arm64";
+        "x86_64-linux" = "multiarch-${version}-linux-x64.tar.gz";
+        "aarch64-linux" = "multiarch-${version}-linux-arm64.tar.gz";
       };
       perArchSha256 = {
         x86_64-linux = "sha256-wipPzJzxsHc3P/ZDjEWe7yXcVBZ9zrTc3yKlDwbAlRk=";
@@ -193,7 +193,7 @@ cat > "$FLAKE2/flake.nix" <<'NIX'
           pname = "multiarch";
           inherit version;
           src = pkgs.fetchurl {
-            url = "https://github.com/fakeowner/multiarch/releases/download/v${version}/multiarch-${systemToTarget.${pkgs.stdenv.hostPlatform.system}}.tar.gz";
+            url = "https://github.com/fakeowner/multiarch/releases/download/v${version}/${systemToTarget.${pkgs.stdenv.hostPlatform.system}}";
             hash = perArchSha256.${pkgs.stdenv.hostPlatform.system};
           };
           dontUnpack = true;
@@ -219,8 +219,8 @@ cat > "$FIX2/fakeowner__multiarch.json" <<'JSON'
       "draft": false,
       "published_at": "2026-02-01T00:00:00Z",
       "assets": [
-        {"name": "multiarch-linux-x64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-linux-x64.tar.gz"},
-        {"name": "multiarch-linux-arm64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-linux-arm64.tar.gz"}
+        {"name": "multiarch-1.1.0-linux-x64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz"},
+        {"name": "multiarch-1.1.0-linux-arm64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz"}
       ]
     },
     {
@@ -239,7 +239,7 @@ ARM_HEX="fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
 EXPECTED_X64="$(python3 -c 'import base64,sys; print("sha256-"+base64.b64encode(bytes.fromhex(sys.argv[1])).decode())' "$X64_HEX")"
 EXPECTED_ARM="$(python3 -c 'import base64,sys; print("sha256-"+base64.b64encode(bytes.fromhex(sys.argv[1])).decode())' "$ARM_HEX")"
 cat > "$WORK/tag.json" <<JSON
-{"tag_name":"v1.1.0","assets":[{"name":"multiarch-linux-x64.tar.gz","digest":"sha256:$X64_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-linux-x64.tar.gz"},{"name":"multiarch-linux-arm64.tar.gz","digest":"sha256:$ARM_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-linux-arm64.tar.gz"}]}
+{"tag_name":"v1.1.0","assets":[{"name":"multiarch-1.1.0-linux-x64.tar.gz","digest":"sha256:$X64_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz"},{"name":"multiarch-1.1.0-linux-arm64.tar.gz","digest":"sha256:$ARM_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz"}]}
 JSON
 
 cat > "$BIN2/gh" <<'SH'

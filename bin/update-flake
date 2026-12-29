@@ -493,15 +493,34 @@ if not isinstance(assets, list) or not assets:
     sys.exit(1)
 
 text = open(flake_nix).read()
-marker = re.search(r"systemToTarget\s*=\s*{([^}]*)}", text)
-if not marker:
+
+
+def attr_block(name):
+    """The body of an attribute set, tolerating nested ${...} braces."""
+    match = re.search(r"\b" + name + r"\s*=\s*{", text)
+    if not match:
+        return None
+    depth = 0
+    for index in range(match.end(), len(text)):
+        char = text[index]
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            if depth == 0:
+                return text[match.end():index]
+            depth -= 1
+    return None
+
+
+targets_text = attr_block("systemToTarget")
+if targets_text is None:
     sys.exit(1)
 # Keys may be quoted ("x86_64-linux") or bare (x86_64-linux, as in
 # open-code-review's perArchSha256);
 # both spellings appear in the flakes this covers.
 pair = r'(?:"([^"]+)"|([A-Za-z0-9_][A-Za-z0-9_.\-]*))\s*=\s*"([^"]+)"'
 system_to_target = {}
-for quoted, bare, target in re.findall(pair, marker.group(1)):
+for quoted, bare, target in re.findall(pair, targets_text):
     system_to_target[quoted or bare] = target
 if not system_to_target:
     sys.exit(1)
@@ -509,10 +528,10 @@ if not system_to_target:
 # Every entry of a per-system hash map must be covered by systemToTarget,
 # or filling only the covered systems would leave a stale hash behind.
 for attr in ("systemToHash", "perArchSha256"):
-    block = re.search(r"\b" + attr + r"\s*=\s*{([^}]*)}", text)
-    if block:
+    block_text = attr_block(attr)
+    if block_text is not None:
         keys = {quoted or bare for quoted, bare, _value in
-                re.findall(pair, block.group(1))}
+                re.findall(pair, block_text)}
         if keys != set(system_to_target):
             sys.exit(1)
 
@@ -523,13 +542,15 @@ def to_sri(hexhash):
 
 resolved = {}
 for system, target in system_to_target.items():
+    # Asset names often carry the version inline (bloodpdf-v${version}-...).
+    wanted = target.replace("${version}", new_ver)
     matches = []
     for asset in assets:
         if not isinstance(asset, dict):
             continue
         digest = asset.get("digest") or ""
         found = re.fullmatch(r"sha256:([0-9a-fA-F]{64})", digest.strip())
-        if found and target in (asset.get("name") or ""):
+        if found and wanted in (asset.get("name") or ""):
             matches.append(found.group(1))
     if len(matches) != 1:
         sys.exit(1)
