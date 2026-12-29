@@ -14,12 +14,12 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          version = "1.13.0";
+          version = "1.13.1";
           src = pkgs.fetchFromGitHub {
             owner = "vercel-labs";
             repo = "skills";
             rev = "v${version}";
-            hash = "sha256-1pHEAe+wuPQGQTiz462OKYZJdZtdocUkX4UrkbK3ekw=";
+            hash = "sha256-kI2RJonjY8l+b1KbksO0GBfDgBgx4jV6l9lz46WIMCU=";
           };
 
         in

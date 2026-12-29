@@ -5,6 +5,13 @@
    "assets": [],
    "draft": false,
    "prerelease": false,
+   "published_at": "2026-12-29T10:14:26Z",
+   "tag_name": "v1.13.1"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
    "published_at": "2026-12-29T05:03:41Z",
    "tag_name": "v1.13.0"
   },
@@ -446,6 +453,7 @@
  "repo": "vercel-labs/skills",
  "tag_dates": {},
  "tags": [
+  "v1.13.1",
   "v1.13.0",
   "v1.12.2",
   "v1.12.1",
