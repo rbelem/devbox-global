@@ -44,7 +44,7 @@ processes:
     availability:
       restart: "always"
 
-  blood:
+  blood-browser:
     # Replaces the former CDP engine service; wigolo discovers per-start
     # devtools uuid via http-origin /json/version; loopback only.
     command: blood-browser serve --cdp --host=127.0.0.1 --port=9222
