@@ -123,6 +123,20 @@ kill "$updater_pid" 2>/dev/null || true
 wait "$updater_pid" 2>/dev/null || true
 json_check "an actual updater process still blocks the gate" "$WORK/safe-updater.json" "d['safe'] is False and 'update-running' in d['reasons'] and any('nixos-rebuild' in x for x in d['busy'])"
 
+# Ancestors deeper than four levels (commit hooks, nested shell wrappers)
+# are still our own callers, even when their argv quotes an updater name.
+python3 - "$UP" "$STATE" "$(epoch 2026-12-02T03:00:00)" "$WORK/safe-deep.json" <<'PY'
+import subprocess, sys
+up, state, now, out = sys.argv[1:5]
+cmd = [up, "--state-dir", state, "--now", now, "safe", "--events", "0",
+       "--no-probe", "--ignore-inhibitors", "--quiet-idle-min", "10", "--json"]
+for _ in range(5):
+    cmd = ["bash", "-c", 'exec "$@"', "nixos-rebuild-wrapper", *cmd]
+proc = subprocess.run(cmd, capture_output=True, text=True)
+open(out, "w").write(proc.stdout)
+PY
+json_check "deep ancestor command lines do not block the gate" "$WORK/safe-deep.json" "d['safe'] is True and d['busy'] == []"
+
 # -- report is readable ---------------------------------------------------
 "$UP" --state-dir "$STATE" --now "$(epoch 2026-12-02T12:00:00)" report >"$WORK/report.txt"
 if grep -q "quiet 17:00-09:00" "$WORK/report.txt"; then
