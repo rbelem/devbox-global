@@ -1,0 +1,1 @@
+Hold: update-flake build check failed or timed out for 4.13.22 on 2026-12-29 — fix the package or raise UPDATE_FLAKE_BUILD_TIMEOUT before bumping.
