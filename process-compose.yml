@@ -130,11 +130,11 @@ processes:
       # tells wigolo not to download its own sidecar.
       - "WIGOLO_SEARCH=searxng"
       - "WIGOLO_SEARXNG_URL=http://127.0.0.1:29483"
-      # Blood as a first-class browser type via the blood service above.
+      # Blood Browser as a first-class browser type via the blood-browser service above.
       # Wigolo discovers the per-start devtools uuid via http-origin
       # /json/version against http://127.0.0.1:9222.
-      - "WIGOLO_BROWSER_TYPES=blood"
-      - "WIGOLO_BLOOD_CDP_URL=http://127.0.0.1:9222"
+      - "WIGOLO_BROWSER_TYPES=blood-browser"
+      - "WIGOLO_BLOOD_BROWSER_CDP_URL=http://127.0.0.1:9222"
     depends_on:
       rustxng:
         condition: process_healthy
