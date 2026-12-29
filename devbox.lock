@@ -1801,8 +1801,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798501429&narHash=sha256-dxH0Vrilg7BDAngWwvs4aYk1ptRNX%2Fa32YyGRPO3oC8%3D"
     },
     "path:devbox.d/bloodwright": {
-      "last_modified": "2026-12-28T23:42:50Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798501370&narHash=sha256-Yf%2BHk%2B5I9Xdwg5et27R5TV%2B9ZcL1eTMBEuv04XN8c3U%3D"
+      "last_modified": "2026-12-29T09:14:24Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798535664&narHash=sha256-rlaxS2MAfVmWNyqhD9qI1%2FEhECBcJH6TTcYKDSSlcoM%3D"
     },
     "path:devbox.d/bsk": {
       "last_modified": "2026-12-22T15:49:51Z",
@@ -1901,12 +1901,12 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/open-code-review?lastModified=1798518063&narHash=sha256-HA2Y2k1%2BeWFKOReVWhrQ5yrxmlE%2BhBJ7xlvlrEGg53I%3D"
     },
     "path:devbox.d/opencode": {
-      "last_modified": "2026-12-22T23:03:53Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode?lastModified=1797980633&narHash=sha256-pBrdihbZ2vMTbyeFBCUOL7m5oIlXLUPFDBTm9h1cZ2g%3D"
+      "last_modified": "2026-12-29T09:13:53Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode?lastModified=1798535633&narHash=sha256-3jpOgbB7DNtyGgBQ4AzRuIovifJH%2FH0DbbGnzm5BOuE%3D"
     },
     "path:devbox.d/opencode#opencode-desktop": {
-      "last_modified": "2026-12-22T23:03:53Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode?lastModified=1797980633&narHash=sha256-pBrdihbZ2vMTbyeFBCUOL7m5oIlXLUPFDBTm9h1cZ2g%3D#opencode-desktop"
+      "last_modified": "2026-12-29T09:13:53Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode?lastModified=1798535633&narHash=sha256-3jpOgbB7DNtyGgBQ4AzRuIovifJH%2FH0DbbGnzm5BOuE%3D#opencode-desktop"
     },
     "path:devbox.d/opencode-browser": {
       "last_modified": "2026-12-12T11:44:10Z",

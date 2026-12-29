@@ -23,7 +23,7 @@ anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 blood-browser	context-dot-dev/blood-browser	asset	v	0	0.1.12	0.1.12	✓
 bloodpdf	ilyasakin/bloodpdf	asset	v	1	1.2.3	1.2.3	✓
-bloodwright	raihankhan-rk/bloodwright	source	v	0	0.2.0	0.2.0	✓
+bloodwright	raihankhan-rk/bloodwright	source	v	0	0.2.1	0.2.1	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
 bun	oven-sh/bun	asset	bun-v	1	1.5.0	1.5.0	✓
 codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
@@ -61,8 +61,8 @@ llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.4.0	0.4.0	✓
 logseq	logseq/logseq	asset	v	2	2.0.4	unknown	??
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
 open-code-review	alibaba/open-code-review	asset	v	1	1.15.5	1.15.5	✓
-opencode	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓
-opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.6.7	2.6.7	✓
+opencode	anomalyco/opencode	asset	v	2	2.7.0	2.7.0	✓
+opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.7.0	2.7.0	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 # opencode-native's download URL carries the literal tag
 # cli-rs-v0.1.0-preview.6 before ${version} in the filename, so the
