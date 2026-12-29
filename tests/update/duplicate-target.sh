@@ -25,6 +25,42 @@ sed -i -E 's/version = "[0-9]+\.[0-9]+\.[0-9]+"/version = "2.6.6"/' "$FLAKE/flak
 printf '{"packages":{"path:devbox.d/opencode":{},"path:devbox.d/opencode#opencode-desktop":{}}}\n' > "$GLOBAL/devbox.json"
 printf 'opencode\nopencode#opencode-desktop\n' > "$WORK/enabled.txt"
 
+# Pin the upstream fixture locally: this test asserts the fixed 2.6.6 → 2.6.7
+# bump and must not break whenever the tracked repo fixture moves on.
+mkdir -p "$WORK/fixtures"
+cat > "$WORK/fixtures/anomalyco__opencode.json" <<'JSON'
+{
+ "default_branch": "dev",
+ "releases": [
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-amd64.deb",
+     "name": "opencode-desktop-linux-amd64.deb"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-22T10:06:34Z",
+   "tag_name": "v2.6.7"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-20T07:28:46Z",
+   "tag_name": "v2.6.6"
+  }
+ ],
+ "repo": "anomalyco/opencode",
+ "tag_dates": {},
+ "tags": [
+  "v2.6.7",
+  "v2.6.6"
+ ]
+}
+JSON
+
 # Resolve the reset srcHash through one deliberate hash-mismatch build.
 cat > "$WORK/bin/nix" <<'NIX'
 #!/usr/bin/env bash
@@ -41,7 +77,7 @@ exit 1
 NIX
 chmod +x "$WORK/bin/nix"
 
-if UPDATE_FLAKE_FIXTURES="$REPO/tests/detection/fixtures" \
+if UPDATE_FLAKE_FIXTURES="$WORK/fixtures" \
    UPDATE_FLAKE_TEST_ROOT="$GLOBAL" \
    UPDATE_FLAKE_ENABLED="$WORK/enabled.txt" \
    PATH="$WORK/bin:$REPO/tests/detection/fakebin:$PATH" \
