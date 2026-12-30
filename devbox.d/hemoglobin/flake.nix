@@ -24,7 +24,7 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.7.3";
+      version = "0.7.4";
 
       systemToTarget = {
         "x86_64-linux" = "hemoglobin-linux-x86_64.tar.gz";
@@ -33,10 +33,10 @@
 
       # Literal SRI hashes, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
-      # From GitHub release asset digests (v0.7.3).
+      # From GitHub release asset digests (v0.7.4).
       systemToHash = {
-        "x86_64-linux" = "sha256-CDKowb3a8lDZPh/1P82wMqCf37U/prdnMuIEk/Lfr/U=";
-        "aarch64-linux" = "sha256-SrjD2kd0b35N7BGjiDYhGSRt3pWfWuJjSEBixrm9Iw0=";
+        "x86_64-linux" = "sha256-xAtadLVm36/FhA4+P4dOvmDL0e+D3EWYIZX4P25iHYs=";
+        "aarch64-linux" = "sha256-Fa0dXAj5jnkkocg6Wph3xGugos57le0RPiF98XIB8Vs=";
       };
     in
     {
