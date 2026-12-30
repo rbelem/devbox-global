@@ -984,8 +984,8 @@
       }
     },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-12-28T06:16:38Z",
-      "resolved": "github:NixOS/nixpkgs/f4b8fa8a823ecf1d03837dc35ddc407cd65b441e?lastModified=1798438598&narHash=sha256-qbAXRZVJl54Pgk4ol2w2Ka0a%2BjkJB8TfFTIQmeBt7Vc%3D"
+      "last_modified": "2026-12-29T06:00:10Z",
+      "resolved": "github:NixOS/nixpkgs/060cb18a61fdd3569a330ce3caff61c8dc76af71?lastModified=1798524010&narHash=sha256-poahunr%2FUVpC0bFID6YRF5oUmevhbeq%2FS8O4nLCfnkg%3D"
     },
     "glibcLocales@latest": {
       "last_modified": "2026-12-24T13:03:40Z",
