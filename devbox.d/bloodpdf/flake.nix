@@ -22,7 +22,7 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "1.4.0";
+      version = "1.5.0";
 
       systemToTarget = {
         "x86_64-linux" = "bloodpdf-v${version}-linux-x86_64.tar.gz";
@@ -34,9 +34,9 @@
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
       # From GitHub release asset digests (v1.4.0).
       systemToHash = {
-        "x86_64-linux" = "sha256-7aPvK/ajF/Zy2gWhymOATT/IKORp/BJUclPmYKLGvYE=";
-        "aarch64-linux" = "sha256-zIK3qF4EwCafsP6AKcs5dozdht2Eyg49PqozJONnF7Q=";
-        "aarch64-darwin" = "sha256-iyMdDeXWb2ec9Oa4ajmleAwCZ1bWu4FO35UqNsTvWO0=";
+        "x86_64-linux" = "sha256-1F+CW6ubrDdJ6RNZws0TVYQgxqAnsGI/JIjvPSwhlsU=";
+        "aarch64-linux" = "sha256-zERczQCbXZZfHyNGOdQeeB2jzxN8DGZ1yV96d9l4TAs=";
+        "aarch64-darwin" = "sha256-q34LbjoCDN27+MrrgPC4lfFF9ZqaQSR5cD7N89N8S8w=";
       };
     in
     {

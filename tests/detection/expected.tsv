@@ -22,7 +22,7 @@ ai-memory	akitaonrails/ai-memory	source	v	3	3.8.4	3.8.4	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 blood-browser	context-dot-dev/blood-browser	asset	v	0	0.1.12	0.1.12	✓
-bloodpdf	ilyasakin/bloodpdf	asset	v	1	1.4.0	1.4.0	✓
+bloodpdf	ilyasakin/bloodpdf	asset	v	1	1.5.0	1.5.0	✓
 bloodwright	raihankhan-rk/bloodwright	source	v	0	0.5.0	0.5.0	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
 bun	oven-sh/bun	asset	bun-v	1	1.5.0	1.5.0	✓
@@ -60,7 +60,7 @@ llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.4.0	0.4.0	✓
 # version, latest "unknown", status "??".
 logseq	logseq/logseq	asset	v	2	2.0.4	unknown	??
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
-open-code-review	alibaba/open-code-review	asset	v	1	1.15.5	1.15.5	✓
+open-code-review	alibaba/open-code-review	asset	v	1	1.15.6	1.15.6	✓
 opencode	anomalyco/opencode	asset	v	2	2.7.0	2.7.0	✓
 opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.7.0	2.7.0	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??

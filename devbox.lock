@@ -1797,8 +1797,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blood-browser?lastModified=1798445632&narHash=sha256-6prTL%2B6LFQwtm3HV%2BjyX6VBMwh6soEcCrZbDDrmw8BA%3D"
     },
     "path:devbox.d/bloodpdf": {
-      "last_modified": "2026-12-30T02:12:57Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798596777&narHash=sha256-SMn4ICqetsOtk9MGmvanPoaeJzBWucBY5dxHomD5VOk%3D"
+      "last_modified": "2026-12-30T05:29:03Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798608543&narHash=sha256-ZRVgB61lvsJznxHLtnH3raYaPL8AmYsXF5dJf%2BGegQM%3D"
     },
     "path:devbox.d/bloodwright": {
       "last_modified": "2026-12-30T01:58:58Z",
@@ -1897,8 +1897,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/neovim?lastModified=1797075850&narHash=sha256-WS13YwT5frwTuPNC3eS43NyMDLr8wfyEZ1qoypC0jEE%3D"
     },
     "path:devbox.d/open-code-review": {
-      "last_modified": "2026-12-29T04:21:03Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/open-code-review?lastModified=1798518063&narHash=sha256-HA2Y2k1%2BeWFKOReVWhrQ5yrxmlE%2BhBJ7xlvlrEGg53I%3D"
+      "last_modified": "2026-12-30T05:28:51Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/open-code-review?lastModified=1798608531&narHash=sha256-GavVo1jTaRlrONLQ3bzTB%2BmePbYUjIWwREQBohICryw%3D"
     },
     "path:devbox.d/opencode": {
       "last_modified": "2026-12-29T09:36:27Z",
