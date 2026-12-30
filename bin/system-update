@@ -67,7 +67,7 @@ RETRY_DELAY="$(printenv SYSTEM_UPDATE_RETRY_DELAY || true)"
 REBUILD_IDLE_MIN="$(printenv SYSTEM_UPDATE_REBUILD_IDLE_MIN || true)"
 [[ -n "$REBUILD_IDLE_MIN" ]] || REBUILD_IDLE_MIN=10
 BUILD_MIN_FREE="$(printenv SYSTEM_BUILD_MIN_FREE || true)"
-[[ -n "$BUILD_MIN_FREE" ]] || BUILD_MIN_FREE=$((10 * 1024 * 1024 * 1024))
+[[ -n "$BUILD_MIN_FREE" ]] || BUILD_MIN_FREE=$((8 * 1024 * 1024 * 1024))
 # devbox global exports NIX_CONFIG with sandbox=false for packages that
 # fetch during build. System builds must stay sandboxed: the omarchy package
 # self-checks nixarchy-version with a temporary XDG config, and without the
@@ -113,7 +113,7 @@ Environment:
   SYSTEM_UPDATE_COOLDOWN          seconds between successful runs (28800)
   SYSTEM_UPDATE_IDLE_MIN          idle minutes outside a learned window (20)
   SYSTEM_UPDATE_REBUILD_IDLE_MIN  idle minutes required before the rebuild (10)
-  SYSTEM_BUILD_MIN_FREE           free bytes required before pre-build GC (10 GiB)
+  SYSTEM_BUILD_MIN_FREE           free bytes required before pre-build GC (8 GiB)
 EOF
 }
 
@@ -269,9 +269,9 @@ run_in() {
 # A full system pre-build can need several GiB of store output; build temp is
 # already on /home (build-dir), and the daemon's min-free auto-GC protects the
 # store below that. Collect dead paths proactively when root free falls under
-# 10 GiB so the floor stays below the ~11-12 GiB steady state (the previous
-# generation is retained while live units use it). A higher floor ran GC every
-# run and deleted the flake input sources the pre-build immediately re-fetched.
+# 8 GiB so the floor stays below the ~9-10 GiB steady state after the pre-build
+# re-fetches its flake sources. A higher floor ran GC every run and deleted
+# those sources only for the next pre-build to fetch them again.
 store_free_bytes() {
     df -PB1 /nix/store 2>/dev/null | awk 'NR==2 {print $4}' | tr -d ' '
 }
