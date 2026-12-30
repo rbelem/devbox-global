@@ -984,8 +984,8 @@
       }
     },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-12-26T05:38:13Z",
-      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
+      "last_modified": "2026-12-28T06:16:38Z",
+      "resolved": "github:NixOS/nixpkgs/f4b8fa8a823ecf1d03837dc35ddc407cd65b441e?lastModified=1798438598&narHash=sha256-qbAXRZVJl54Pgk4ol2w2Ka0a%2BjkJB8TfFTIQmeBt7Vc%3D"
     },
     "glibcLocales@latest": {
       "last_modified": "2026-12-24T13:03:40Z",
@@ -1797,12 +1797,12 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blood-browser?lastModified=1798445632&narHash=sha256-6prTL%2B6LFQwtm3HV%2BjyX6VBMwh6soEcCrZbDDrmw8BA%3D"
     },
     "path:devbox.d/bloodpdf": {
-      "last_modified": "2026-12-29T14:08:55Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798553335&narHash=sha256-pX7L%2FnrVsveHpC%2BWqyDWS2ivQWroHmzDgrcwDj8FLWY%3D"
+      "last_modified": "2026-12-30T01:59:13Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798595953&narHash=sha256-dOQTmnt1j4aMXbawK3MtYM%2BgFJkqyjpdn8UxHL5b1%2Bc%3D"
     },
     "path:devbox.d/bloodwright": {
-      "last_modified": "2026-12-29T13:41:16Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798551676&narHash=sha256-9So%2BgbHntB3Asp10M1hMZASaFBwqsbIEDAwGNne9FE0%3D"
+      "last_modified": "2026-12-30T01:58:58Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798595938&narHash=sha256-IaB4xy9W0LiKlVQ0zo9yPKpBjawry5qWNbBqKw9TTQ8%3D"
     },
     "path:devbox.d/bsk": {
       "last_modified": "2026-12-22T15:49:51Z",
@@ -1961,8 +1961,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/wigolo-git?lastModified=1797075850&narHash=sha256-8599oyu0ZWBOzqYXaeFeGFnJkw%2FcSWGkgR5EiSa42zs%3D"
     },
     "path:devbox.d/yogurt": {
-      "last_modified": "2026-12-28T08:14:11Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/yogurt?lastModified=1798445651&narHash=sha256-O3yASrQa4htdoitRgpo1A1yGRkYYaoPfguz0n7%2BKquQ%3D"
+      "last_modified": "2026-12-30T01:59:36Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/yogurt?lastModified=1798595976&narHash=sha256-zCseNcK%2F6CW466ppmpOmUtNPySTT71CdQNSHYhVDH60%3D"
     },
     "path:devbox.d/zg": {
       "last_modified": "2026-12-12T11:44:10Z",
