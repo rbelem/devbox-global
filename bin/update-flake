@@ -540,18 +540,35 @@ def to_sri(hexhash):
                          capture_output=True, text=True, check=False)
     return out.stdout.strip() if out.returncode == 0 else None
 
+sidecar_suffixes = (".sha256", ".sha256sum", ".sha512", ".sig", ".asc", ".minisig", ".md5")
+
+
+def is_sidecar(name):
+    return name.lower().endswith(sidecar_suffixes)
+
+
 resolved = {}
 for system, target in system_to_target.items():
     # Asset names often carry the version inline (bloodpdf-v${version}-...).
     wanted = target.replace("${version}", new_ver)
+    exact = []
     matches = []
     for asset in assets:
         if not isinstance(asset, dict):
             continue
         digest = asset.get("digest") or ""
         found = re.fullmatch(r"sha256:([0-9a-fA-F]{64})", digest.strip())
-        if found and wanted in (asset.get("name") or ""):
+        name = asset.get("name") or ""
+        if not (found and wanted in name):
+            continue
+        if name == wanted:
+            exact.append(found.group(1))
+        elif not is_sidecar(name):
             matches.append(found.group(1))
+    if len(exact) == 1:
+        matches = exact
+    elif len(exact) > 1:
+        sys.exit(1)
     if len(matches) != 1:
         sys.exit(1)
     sri = to_sri(matches[0])

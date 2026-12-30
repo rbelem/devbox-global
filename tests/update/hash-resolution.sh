@@ -220,7 +220,9 @@ cat > "$FIX2/fakeowner__multiarch.json" <<'JSON'
       "published_at": "2026-02-01T00:00:00Z",
       "assets": [
         {"name": "multiarch-1.1.0-linux-x64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz"},
-        {"name": "multiarch-1.1.0-linux-arm64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz"}
+        {"name": "multiarch-1.1.0-linux-x64.tar.gz.sha256", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz.sha256"},
+        {"name": "multiarch-1.1.0-linux-arm64.tar.gz", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz"},
+        {"name": "multiarch-1.1.0-linux-arm64.tar.gz.sha256", "browser_download_url": "https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz.sha256"}
       ]
     },
     {
@@ -239,7 +241,7 @@ ARM_HEX="fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
 EXPECTED_X64="$(python3 -c 'import base64,sys; print("sha256-"+base64.b64encode(bytes.fromhex(sys.argv[1])).decode())' "$X64_HEX")"
 EXPECTED_ARM="$(python3 -c 'import base64,sys; print("sha256-"+base64.b64encode(bytes.fromhex(sys.argv[1])).decode())' "$ARM_HEX")"
 cat > "$WORK/tag.json" <<JSON
-{"tag_name":"v1.1.0","assets":[{"name":"multiarch-1.1.0-linux-x64.tar.gz","digest":"sha256:$X64_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz"},{"name":"multiarch-1.1.0-linux-arm64.tar.gz","digest":"sha256:$ARM_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz"}]}
+{"tag_name":"v1.1.0","assets":[{"name":"multiarch-1.1.0-linux-x64.tar.gz","digest":"sha256:$X64_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz"},{"name":"multiarch-1.1.0-linux-x64.tar.gz.sha256","digest":"sha256:$ARM_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-x64.tar.gz.sha256"},{"name":"multiarch-1.1.0-linux-arm64.tar.gz","digest":"sha256:$ARM_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz"},{"name":"multiarch-1.1.0-linux-arm64.tar.gz.sha256","digest":"sha256:$X64_HEX","browser_download_url":"https://github.com/fakeowner/multiarch/releases/download/v1.1.0/multiarch-1.1.0-linux-arm64.tar.gz.sha256"}]}
 JSON
 
 cat > "$BIN2/gh" <<'SH'
