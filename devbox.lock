@@ -1797,12 +1797,12 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blood-browser?lastModified=1798445632&narHash=sha256-6prTL%2B6LFQwtm3HV%2BjyX6VBMwh6soEcCrZbDDrmw8BA%3D"
     },
     "path:devbox.d/bloodpdf": {
-      "last_modified": "2026-12-30T10:19:44Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798625984&narHash=sha256-FNMKTcaQfo9%2FBs4JAg6mnppokMcb7Yn%2BAO48dd6TYK4%3D"
+      "last_modified": "2026-12-30T11:28:52Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798630132&narHash=sha256-lBp3R7Kbgxs2GcE2a8Q26SDjCh3OTDmIxY0U%2Be%2Bfl6s%3D"
     },
     "path:devbox.d/bloodwright": {
-      "last_modified": "2026-12-30T01:58:58Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798595938&narHash=sha256-IaB4xy9W0LiKlVQ0zo9yPKpBjawry5qWNbBqKw9TTQ8%3D"
+      "last_modified": "2026-12-30T11:28:44Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798630124&narHash=sha256-KQVB744jCGwDQvrM%2FWZKGnWOxMYn1q8gCAnqCN8l4L0%3D"
     },
     "path:devbox.d/bsk": {
       "last_modified": "2026-12-22T15:49:51Z",
