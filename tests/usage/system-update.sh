@@ -69,6 +69,7 @@ case "$*" in
             exit 1
         fi
         ;;
+    "global run setup-desktop-entries") ;;
     "global run config-sync -- --sync --delete")
         cp "$DEVBOX_GLOBAL_REPO/devbox.json" "$FAKE_GLOBAL/devbox.json"
         cp "$DEVBOX_GLOBAL_REPO/devbox.lock" "$FAKE_GLOBAL/devbox.lock"
@@ -320,6 +321,13 @@ if [[ -n "$flake_line" && -n "$install_line" && "$flake_line" -lt "$install_line
     ok "the install runs after the flake bump"
 else
     bad "the install runs after the flake bump"
+fi
+desktop_line="$(grep -n 'devbox global run setup-desktop-entries' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+first_reverse_line="$(grep -n 'config-sync -- --reverse --sync' "$WORK/fake.log" | head -1 | cut -d: -f1)"
+if [[ -n "$install_line" && -n "$desktop_line" && -n "$first_reverse_line" && "$install_line" -lt "$desktop_line" && "$desktop_line" -lt "$first_reverse_line" ]]; then
+    ok "desktop entries are relinked after install and before the reverse sync"
+else
+    bad "desktop entries are relinked after install and before the reverse sync"
 fi
 update_count="$(grep -c '^devbox global update --no-install$' "$WORK/fake.log")"
 refresh_line="$(grep -n '^devbox global update --no-install$' "$WORK/fake.log" | tail -1 | cut -d: -f1)"

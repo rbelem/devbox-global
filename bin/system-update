@@ -8,6 +8,7 @@
 #   devbox-global   devbox global update
 #                   devbox global run update-flake
 #                   devbox global install (build + install the updated pins)
+#                   devbox global run setup-desktop-entries (relink GUI entries for the launcher)
 #                   reverse-sync global -> repo, run the checks, commit, push
 #   nix-config      nix flake update (flake.lock is committed, then pushed)
 #                   sudo nix-env -p /nix/var/nix/profiles/system \
@@ -93,7 +94,7 @@ usage() {
 Usage: system-update [OPTIONS]
 
 Run the idle-gated update pipeline:
-  devbox-global: devbox global update, update-flake, install, reverse sync, checks, commit, push
+  devbox-global: devbox global update, update-flake, install, setup-desktop-entries, reverse sync, checks, commit, push
   nix-config:    nix flake update, commit, push, generation cleanup, nixos-rebuild
 
 Options:
@@ -715,6 +716,15 @@ update_devbox_global() {
         sleep "$RETRY_DELAY"
         attempt=$((attempt + 1))
     done
+    # uwsm/quickshell start outside a shell, so the profile's share/ is
+    # invisible to the Omarchy launcher until linked into XDG_DATA_HOME;
+    # without this step a newly landed GUI package such as hemoglobin or
+    # logseq never appears there.
+    say "devbox-global: relink desktop entries for the launcher"
+    if ! run devbox global run setup-desktop-entries; then
+        fail "setup-desktop-entries failed"
+        return 1
+    fi
     say "devbox-global: reverse-sync the global copy into the repo"
     if [[ "$(git -C "$repo" rev-parse HEAD)" != "$start_head" ]] ||
        dirty_repo "$repo" devbox.json devbox.lock devbox.d bin process-compose.yml AGENTS.md tests/detection; then
