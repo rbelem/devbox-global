@@ -98,6 +98,7 @@
     "path:devbox.d/blood-browser":        {},
     "path:devbox.d/bloodwright":          {},
     "path:devbox.d/bloodpdf":             {},
+    "path:devbox.d/hemoglobin":           {},
     "path:devbox.d/skillranker":          {},
     //"path:devbox.d/cua":                  {},
     //"path:devbox.d/cua-driver":           {},

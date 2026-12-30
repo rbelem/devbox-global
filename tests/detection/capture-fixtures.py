@@ -52,6 +52,7 @@ REPOS = [
     "firecrawl/cli",
     "firecrawl/pdf-inspector",
     "FrigadeHQ/yogurt",
+    "G-man3207/Hemoglobin",
     "getagentseal/codeburn",
     "google/highwayhash",
     "herdrdev/herdr-app",
