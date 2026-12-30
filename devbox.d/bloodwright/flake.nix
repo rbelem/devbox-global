@@ -27,12 +27,12 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.5.1";
+      version = "0.6.1";
 
       # Literal SRI hashes, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
-      srcHash = "sha256-nKQ398rkAaTqxZJ3t8bCW4Fi7UNt3ySL8lliWut3nuc=";
-      npmDepsHash = "sha256-wOxjVLCZuLBQIzyx6bXGKOmXhdiQN02k6AExaMQXbio=";
+      srcHash = "sha256-ZQEnXZPYYxleJNAdYNfM6iD/+rdVxVp8uA3N8/SK6jQ=";
+      npmDepsHash = "sha256-nyPmTZDVxLxQXjlFN2uOp95jz5uYNyfbHOOZQ10hzwU=";
     in
     {
       packages = forAllSystems (pkgs: rec {
