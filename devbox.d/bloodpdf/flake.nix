@@ -22,7 +22,7 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "1.2.3";
+      version = "1.3.0";
 
       systemToTarget = {
         "x86_64-linux" = "bloodpdf-v${version}-linux-x86_64.tar.gz";
@@ -32,11 +32,11 @@
 
       # Literal SRI hashes, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
-      # From GitHub release asset digests (v1.2.3).
+      # From GitHub release asset digests (v1.3.0).
       systemToHash = {
-        "x86_64-linux" = "sha256-yOzLzSm2gtqebZCyXqqekPFGmPgIRY11QP78/h3yewY=";
-        "aarch64-linux" = "sha256-/qb/JrO63yRiN5Kby+HVeMT7zrSlBnn8flDFyi8qzes=";
-        "aarch64-darwin" = "sha256-rhiGx2LZezgtTA7s8IstAnjSvnhx6bNF0b+LaONZE1g=";
+        "x86_64-linux" = "sha256-lM7if11Rhyo9s1+eqh5uV0dKaufGF43OrZcWIjYUWVw=";
+        "aarch64-linux" = "sha256-S9QI27HXGKBOPvhPPSZ1IUbEbGFZmP94C0T2882ES5c=";
+        "aarch64-darwin" = "sha256-RqC1llNdkLENWUdNKR472fXzIiCLv51Y36wwsHNKrC4=";
       };
     in
     {
