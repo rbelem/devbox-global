@@ -365,40 +365,40 @@
       }
     },
     "delta@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#delta",
+      "last_modified": "2026-12-30T06:52:16Z",
+      "resolved": "github:NixOS/nixpkgs/c844c734907996d0ba3628f9b4815934b41e6248#delta",
       "source": "devbox-search",
-      "version": "0.25.0",
+      "version": "0.26.2",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/spgnikl5m0i38s5b52icgd38n5bdrbwf-delta-0.25.0",
+              "path": "/nix/store/w4vgr85nmd3529c1hw7kwzan6mh9ygr0-delta-0.26.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/spgnikl5m0i38s5b52icgd38n5bdrbwf-delta-0.25.0"
+          "store_path": "/nix/store/w4vgr85nmd3529c1hw7kwzan6mh9ygr0-delta-0.26.2"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/hm2a28hidd83l209khzz1ndympzs1wj0-delta-0.25.0",
+              "path": "/nix/store/nrvz67wspxpnmfrj7h2sjfr66qb67drs-delta-0.26.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/hm2a28hidd83l209khzz1ndympzs1wj0-delta-0.25.0"
+          "store_path": "/nix/store/nrvz67wspxpnmfrj7h2sjfr66qb67drs-delta-0.26.2"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/g6bky9r1ch42ijcla4wwn822rv2w1557-delta-0.25.0",
+              "path": "/nix/store/9p9ghx1r84bqkmr81669hvsg7xv5xgh6-delta-0.26.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/g6bky9r1ch42ijcla4wwn822rv2w1557-delta-0.25.0"
+          "store_path": "/nix/store/9p9ghx1r84bqkmr81669hvsg7xv5xgh6-delta-0.26.2"
         }
       }
     },
