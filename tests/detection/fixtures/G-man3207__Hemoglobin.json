@@ -4,42 +4,49 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/Hemoglobin-aarch64.AppImage",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/Hemoglobin-aarch64.AppImage",
      "name": "Hemoglobin-aarch64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/hemoglobin-linux-aarch64.tar.gz",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/hemoglobin-linux-aarch64.tar.gz",
      "name": "hemoglobin-linux-aarch64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/hemoglobin-linux-x86_64.tar.gz",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/hemoglobin-linux-x86_64.tar.gz",
      "name": "hemoglobin-linux-x86_64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/Hemoglobin-macos-arm64.zip",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/Hemoglobin-macos-arm64.zip",
      "name": "Hemoglobin-macos-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/hemoglobin-windows-aarch64.zip",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/hemoglobin-windows-aarch64.zip",
      "name": "hemoglobin-windows-aarch64.zip"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/hemoglobin-windows-x86_64.zip",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/hemoglobin-windows-x86_64.zip",
      "name": "hemoglobin-windows-x86_64.zip"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/Hemoglobin-x86_64.AppImage",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/Hemoglobin-x86_64.AppImage",
      "name": "Hemoglobin-x86_64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/SHA256SUMS",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/SHA256SUMS",
      "name": "SHA256SUMS"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.4/SHA256SUMS.sig",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.7.5/SHA256SUMS.sig",
      "name": "SHA256SUMS.sig"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-31T07:01:38Z",
+   "tag_name": "v0.7.5"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2026-12-30T19:47:16Z",
@@ -275,6 +282,34 @@
    "prerelease": false,
    "published_at": "2026-12-26T16:37:29Z",
    "tag_name": "v0.1.0"
+  },
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/profile-18/hemo-darwin-arm64.profdata.xz",
+     "name": "hemo-darwin-arm64.profdata.xz"
+    },
+    {
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/profile-18/hemo-linux-aarch64.order.xz",
+     "name": "hemo-linux-aarch64.order.xz"
+    },
+    {
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/profile-18/hemo-linux-aarch64.profdata.xz",
+     "name": "hemo-linux-aarch64.profdata.xz"
+    },
+    {
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/profile-18/hemo-linux-x86_64.order.xz",
+     "name": "hemo-linux-x86_64.order.xz"
+    },
+    {
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/profile-18/hemo-linux-x86_64.profdata.xz",
+     "name": "hemo-linux-x86_64.profdata.xz"
+    }
+   ],
+   "draft": false,
+   "prerelease": true,
+   "published_at": "2026-12-31T04:12:46Z",
+   "tag_name": "profile-18"
   },
   {
    "assets": [
@@ -600,6 +635,7 @@
  "repo": "G-man3207/Hemoglobin",
  "tag_dates": {},
  "tags": [
+  "v0.7.5",
   "v0.7.4",
   "v0.7.3",
   "v0.7.2",
@@ -636,6 +672,7 @@
   "v0.1.2",
   "v0.1.1",
   "v0.1.0",
+  "profile-18",
   "profile-17",
   "profile-16",
   "profile-15",
