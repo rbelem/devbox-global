@@ -16,6 +16,12 @@ S="$REPO/bin/setup-user-services"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/user-services.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
+# The unit rewrites paths under $HOME to %h. On runners whose TMPDIR lives
+# under the real HOME that rewrite would hit $WORK and break the path checks
+# below, so give the script a HOME that does not contain it.
+HOME="$WORK/home"
+export HOME
+
 failures=0
 ok() { printf 'ok   %s\n' "$1"; }
 bad() { printf 'FAIL %s\n' "$1" >&2; failures="$((failures + 1))"; }
