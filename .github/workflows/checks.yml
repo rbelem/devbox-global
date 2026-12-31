@@ -19,7 +19,7 @@ jobs:
       - name: Install nix
         uses: cachix/install-nix-action@v31
         with:
-          extra_nix_settings: |
+          extra_nix_config: |
             accept-flake-config = true
 
       - name: Install statix
