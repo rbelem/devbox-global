@@ -24,7 +24,7 @@ blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 blood-browser	context-dot-dev/blood-browser	asset	v	0	0.1.14	0.1.14	✓
 blood-tla	BeLazy167/blood-tla	asset	v	0	0.2.0	0.2.0	✓
 bloodpdf	ilyasakin/bloodpdf	asset	v	1	1.7.0	1.7.0	✓
-bloodwright	raihankhan-rk/bloodwright	source	v	0	0.6.2	0.6.2	✓
+bloodwright	raihankhan-rk/bloodwright	source	v	0	0.7.0	0.7.0	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
 bun	oven-sh/bun	asset	bun-v	1	1.5.0	1.5.0	✓
 codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
@@ -38,7 +38,7 @@ dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.18.1	0.18.1	✓
 deepsec	vercel-labs/deepsec	source	v	2	2.3.9	unknown	??
 firecrawl	firecrawl/cli	asset	v	1	1.32.0	1.32.0	✓
 git-credential-oauth	hickford/git-credential-oauth	asset	v	0	0.19.0	0.19.0	✓
-hemoglobin	G-man3207/Hemoglobin	asset	v	0	0.7.5	0.7.5	✓
+hemoglobin	G-man3207/Hemoglobin	asset	v	0	0.8.1	0.8.1	✓
 herdr	ogulcancelik/herdr	asset	v	0	0.9.5	0.9.5	✓
 herdr-app	herdrdev/herdr-app	manifest	v	0	0.1.21	0.1.21	✓
 herdr-core	herdrdev/herdr-core	manifest	v	0	0.1.23	0.1.23	✓
@@ -62,7 +62,7 @@ llm-verifier	llm-as-a-verifier/llm-as-a-verifier	registry	v	0	0.4.0	0.4.0	✓
 # version, latest "unknown", status "??".
 logseq	logseq/logseq	asset	v	2	2.0.4	unknown	??
 neovim	nix-community/neovim-nightly-overlay	none	v	0	unknown	unknown	??
-open-code-review	alibaba/open-code-review	asset	v	1	1.15.6	1.15.6	✓
+open-code-review	alibaba/open-code-review	asset	v	1	1.15.7	1.15.7	✓
 opencode	anomalyco/opencode	asset	v	2	2.7.0	2.7.0	✓
 opencode#opencode-desktop	anomalyco/opencode	asset	v	2	2.7.0	2.7.0	✓
 opencode-browser	unknown	none	v	0	0.1.5	unknown	??
