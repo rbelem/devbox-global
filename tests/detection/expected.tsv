@@ -22,6 +22,7 @@ ai-memory	akitaonrails/ai-memory	source	v	3	3.8.5	3.8.5	✓
 anydoc	firecrawl/anydoc	registry	v	0	0.2.5	0.2.5	✓
 blesh	akinomyoga/ble.sh	asset	v	0	0.4.0-devel3	0.4.0-devel3	✓
 blood-browser	context-dot-dev/blood-browser	asset	v	0	0.1.14	0.1.14	✓
+blood-tla	BeLazy167/blood-tla	asset	v	0	0.2.0	0.2.0	✓
 bloodpdf	ilyasakin/bloodpdf	asset	v	1	1.7.0	1.7.0	✓
 bloodwright	raihankhan-rk/bloodwright	source	v	0	0.6.2	0.6.2	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓

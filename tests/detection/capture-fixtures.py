@@ -35,6 +35,7 @@ REPOS = [
     "browser-use/browser-harness",
     "colbymchenry/codegraph",
     "context-dot-dev/blood-browser",
+    "BeLazy167/blood-tla",
     "ilyasakin/bloodpdf",
     "raihankhan-rk/bloodwright",
     "cloudflare/kitesurf",

@@ -1,0 +1,30 @@
+{
+ "default_branch": "main",
+ "releases": [
+  {
+   "assets": [
+    {
+     "browser_download_url": "https://github.com/BeLazy167/blood-tla/releases/download/v0.2.0/blood-tla-linux-x64.tar.gz",
+     "name": "blood-tla-linux-x64.tar.gz"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-24T12:20:03Z",
+   "tag_name": "v0.2.0"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-22T23:40:49Z",
+   "tag_name": "v0.1.0"
+  }
+ ],
+ "repo": "BeLazy167/blood-tla",
+ "tag_dates": {},
+ "tags": [
+  "v0.2.0",
+  "v0.1.0"
+ ]
+}
