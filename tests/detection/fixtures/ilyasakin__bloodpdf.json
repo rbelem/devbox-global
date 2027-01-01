@@ -4,66 +4,73 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-1.8.0-py3-none-any.whl",
-     "name": "bloodpdf-1.8.0-py3-none-any.whl"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-1.8.1-py3-none-any.whl",
+     "name": "bloodpdf-1.8.1-py3-none-any.whl"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-1.8.0.tgz",
-     "name": "bloodpdf-1.8.0.tgz"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-1.8.1.tgz",
+     "name": "bloodpdf-1.8.1.tgz"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-darwin-arm64.tar.gz",
-     "name": "bloodpdf-v1.8.0-darwin-arm64.tar.gz"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-darwin-arm64.tar.gz",
+     "name": "bloodpdf-v1.8.1-darwin-arm64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-darwin-arm64.tar.gz.sha256",
-     "name": "bloodpdf-v1.8.0-darwin-arm64.tar.gz.sha256"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-darwin-arm64.tar.gz.sha256",
+     "name": "bloodpdf-v1.8.1-darwin-arm64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-linux-arm64.tar.gz",
-     "name": "bloodpdf-v1.8.0-linux-arm64.tar.gz"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-linux-arm64.tar.gz",
+     "name": "bloodpdf-v1.8.1-linux-arm64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-linux-arm64.tar.gz.sha256",
-     "name": "bloodpdf-v1.8.0-linux-arm64.tar.gz.sha256"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-linux-arm64.tar.gz.sha256",
+     "name": "bloodpdf-v1.8.1-linux-arm64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-linux-x86_64.tar.gz",
-     "name": "bloodpdf-v1.8.0-linux-x86_64.tar.gz"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-linux-x86_64.tar.gz",
+     "name": "bloodpdf-v1.8.1-linux-x86_64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-linux-x86_64.tar.gz.sha256",
-     "name": "bloodpdf-v1.8.0-linux-x86_64.tar.gz.sha256"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-linux-x86_64.tar.gz.sha256",
+     "name": "bloodpdf-v1.8.1-linux-x86_64.tar.gz.sha256"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-windows-x86_64.zip",
-     "name": "bloodpdf-v1.8.0-windows-x86_64.zip"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-windows-x86_64.zip",
+     "name": "bloodpdf-v1.8.1-windows-x86_64.zip"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf-v1.8.0-windows-x86_64.zip.sha256",
-     "name": "bloodpdf-v1.8.0-windows-x86_64.zip.sha256"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf-v1.8.1-windows-x86_64.zip.sha256",
+     "name": "bloodpdf-v1.8.1-windows-x86_64.zip.sha256"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/BloodPdf.1.8.0.nupkg",
-     "name": "BloodPdf.1.8.0.nupkg"
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/BloodPdf.1.8.1.nupkg",
+     "name": "BloodPdf.1.8.1.nupkg"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf.wasm",
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf.wasm",
      "name": "bloodpdf.wasm"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf.wasm.br",
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf.wasm.br",
      "name": "bloodpdf.wasm.br"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/bloodpdf.wasm.gz",
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/bloodpdf.wasm.gz",
      "name": "bloodpdf.wasm.gz"
     },
     {
-     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.0/SHA256SUMS.txt",
+     "browser_download_url": "https://github.com/ilyasakin/bloodpdf/releases/download/v1.8.1/SHA256SUMS.txt",
      "name": "SHA256SUMS.txt"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2027-01-01T11:21:21Z",
+   "tag_name": "v1.8.1"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2027-01-01T02:40:52Z",
@@ -185,6 +192,7 @@
  "repo": "ilyasakin/bloodpdf",
  "tag_dates": {},
  "tags": [
+  "v1.8.1",
   "v1.8.0",
   "v1.7.0",
   "v1.6.0",
