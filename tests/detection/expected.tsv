@@ -38,7 +38,7 @@ dcg	Dicklesworthstone/destructive_command_guard	asset	v	0	0.18.1	0.18.1	✓
 deepsec	vercel-labs/deepsec	source	v	2	2.3.9	unknown	??
 firecrawl	firecrawl/cli	asset	v	1	1.32.0	1.32.0	✓
 git-credential-oauth	hickford/git-credential-oauth	asset	v	0	0.19.0	0.19.0	✓
-hemoglobin	G-man3207/Hemoglobin	asset	v	0	0.8.1	0.8.1	✓
+hemoglobin	G-man3207/Hemoglobin	asset	v	0	0.9.0	0.9.0	✓
 herdr	ogulcancelik/herdr	asset	v	0	0.9.5	0.9.5	✓
 herdr-app	herdrdev/herdr-app	manifest	v	0	0.1.21	0.1.21	✓
 herdr-core	herdrdev/herdr-core	manifest	v	0	0.1.23	0.1.23	✓
