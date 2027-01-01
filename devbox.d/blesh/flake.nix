@@ -20,33 +20,60 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
 
-          src = pkgs.fetchzip {
-            url = "https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz";
-            # Bumped nightly tarball hash. The ble.sh nightly tarball is
-            # rebuilt continuously, so the pinned hash needs refreshing
-            # periodically — see bin/update-flake's "got_hash" handling.
-            hash = "sha256-YufcfgCiIdvmqJsXnn2WHv2W9QwycnSqg4AdfCvVcZo=";
+          src = pkgs.fetchFromGitHub {
+            owner = "rbelem";
+            repo = "ble.sh";
+            rev = "e0bbc92727710f77eb0812cd5a8dc1e166a30dcf";
+            hash = "sha256-BPZp2ZeyMBL6kYWa23rI9/LJSCyYlYX1ZV2/vtbNcjg=";
           };
 
-          version = "0.4.0-devel3";
+          # The contrib submodule pin (gitlink) in the ble.sh tree. GitHub
+          # archives do not include submodule contents, and the GNUmakefile
+          # unconditionally includes contrib/contrib.mk, so the pinned
+          # contrib tree is copied into the source before building.
+          contribSrc = pkgs.fetchFromGitHub {
+            owner = "akinomyoga";
+            repo = "blesh-contrib";
+            rev = "d2109203480a7dfe1dead5f5f8f9f15a9146c90d";
+            hash = "sha256-4uwiT6y+P17f8OvTXCVSCGYFPuNB1uRBN3MvKg60lBU=";
+          };
+
+          version = "0.4.0-devel4";
         in
         {
-          default = pkgs.stdenvNoCC.mkDerivation {
+          default = pkgs.stdenv.mkDerivation {
             pname = "blesh";
             inherit version src;
 
-            dontBuild = true;
-
-            buildInputs = [
-              pkgs.bashInteractive
+            nativeBuildInputs = [
+              pkgs.gawk
+              pkgs.gnumake
             ];
 
+            # No .git directory exists in the fetched archive, and the
+            # GNUmakefile refuses to build without a commit id, so both
+            # git variables are passed on the make command line.
+            buildPhase = ''
+              runHook preBuild
+
+              rm -rf contrib
+              cp -r ${contribSrc} contrib
+              chmod -R u+w contrib
+
+              make -f GNUmakefile all BLE_GIT_COMMIT_ID=e0bbc9272771 BLE_GIT_BRANCH=master
+
+              runHook postBuild
+            '';
+
             installPhase = ''
-                  runHook preInstall
+              runHook preInstall
 
-                  mkdir -p "$out/share/blesh/lib"
+              mkdir -p "$out/share/blesh"
+              cp -r out/* "$out/share/blesh/"
+              cp -r blood "$out/share/blesh/blood"
 
-                  cat <<EOF >"$out/share/blesh/lib/_package.bash"
+              mkdir -p "$out/share/blesh/lib"
+              cat <<EOF >"$out/share/blesh/lib/_package.bash"
               _ble_base_package_type=nix
 
               function ble/base/package:nix/update {
@@ -55,22 +82,20 @@
               }
               EOF
 
-                  cp -rv $src/* "$out/share/blesh"
-
-                  runHook postInstall
+              runHook postInstall
             '';
 
             postInstall = ''
-                  mkdir -p "$out/bin"
-                  cat <<EOF > "$out/bin/blesh-share"
+              mkdir -p "$out/bin"
+              cat <<EOF > "$out/bin/blesh-share"
               #!${pkgs.runtimeShell}
               echo "$out/share/blesh"
               EOF
-                  chmod +x "$out/bin/blesh-share"
+              chmod +x "$out/bin/blesh-share"
             '';
 
             meta = {
-              homepage = "https://github.com/akinomyoga/ble.sh";
+              homepage = "https://github.com/rbelem/ble.sh";
               description = "Bash Line Editor — nightly build";
               mainProgram = "blesh-share";
               license = pkgs.lib.licenses.bsd3;

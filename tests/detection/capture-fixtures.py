@@ -30,7 +30,7 @@ REPOS = [
     "anomalyco/hex",
     "anomalyco/opencode",
     "oven-sh/bun",
-    "akinomyoga/ble.sh",
+    "rbelem/ble.sh",
     "Andyyyy64/whichllm",
     "browser-use/browser-harness",
     "colbymchenry/codegraph",
