@@ -302,4 +302,134 @@ if [[ $failures -gt 0 ]]; then
     exit 1
 fi
 
+# Third scenario: a short architecture target that appears in several assets.
+# The flake URL selects Ambig-linux-<arch>.tar.gz, while the release also has a
+# raw binary and a macOS zip carrying the same arch token. The digest matcher
+# must use the flake URL template to pick the tarball, not fail on ambiguity.
+GLOBAL3="$WORK/global3"
+FLAKE3="$GLOBAL3/devbox.d/ambigarch"
+FIX3="$WORK/fixtures3"
+BIN3="$WORK/bin3"
+mkdir -p "$FLAKE3" "$FIX3" "$BIN3" "$GLOBAL3/bin"
+printf '#!/bin/sh\nexit 0\n' > "$GLOBAL3/bin/post-install"
+chmod +x "$GLOBAL3/bin/post-install"
+cat > "$GLOBAL3/devbox.json" <<'JSON'
+{"packages":{"path:devbox.d/ambigarch":{}}}
+JSON
+echo "ambigarch" > "$WORK/enabled3.txt"
+
+cat > "$FLAKE3/flake.nix" <<'NIX'
+{
+  description = "ambigarch - short architecture target";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { self, nixpkgs }:
+    let
+      supportedSystems = [ "x86_64-linux" "aarch64-linux" ];
+      forAllSystems = f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
+      version = "0.4.83";
+      systemToTarget = {
+        "x86_64-linux" = "x86_64";
+        "aarch64-linux" = "aarch64";
+      };
+      systemToHash = {
+        "x86_64-linux" = "sha256-oldX86AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        "aarch64-linux" = "sha256-oldARAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      };
+    in {
+      packages = forAllSystems (pkgs: {
+        ambigarch = pkgs.stdenv.mkDerivation {
+          pname = "ambigarch";
+          inherit version;
+          src = pkgs.fetchurl {
+            url = "https://github.com/fakeowner/ambigarch/releases/download/v${version}/Ambig-linux-${
+              systemToTarget.${pkgs.stdenv.hostPlatform.system}
+            }.tar.gz";
+            hash = systemToHash.${pkgs.stdenv.hostPlatform.system};
+          };
+          dontUnpack = true;
+          installPhase = ''
+            mkdir -p $out/bin
+          '';
+        };
+        default = ambigarch;
+      });
+    };
+}
+NIX
+
+cat > "$FIX3/fakeowner__ambigarch.json" <<'JSON'
+{
+  "repo": "fakeowner/ambigarch",
+  "default_branch": "main",
+  "tags": ["v0.4.84", "v0.4.83"],
+  "releases": [
+    {"tag_name": "v0.4.84", "prerelease": false, "draft": false, "published_at": "2026-02-01T00:00:00Z", "assets": [
+      {"name": "Ambig-linux-x86_64.tar.gz", "browser_download_url": "https://github.com/fakeowner/ambigarch/releases/download/v0.4.84/Ambig-linux-x86_64.tar.gz"},
+      {"name": "Ambig-linux-aarch64.tar.gz", "browser_download_url": "https://github.com/fakeowner/ambigarch/releases/download/v0.4.84/Ambig-linux-aarch64.tar.gz"}
+    ]},
+    {"tag_name": "v0.4.83", "prerelease": false, "draft": false, "published_at": "2026-01-01T00:00:00Z", "assets": []}
+  ]
+}
+JSON
+
+cat > "$WORK/tag3.json" <<JSON
+{"tag_name":"v0.4.84","assets":[
+  {"name":"ambig-linux-x86_64","digest":"sha256:$ARM_HEX"},
+  {"name":"Ambig-linux-x86_64.tar.gz","digest":"sha256:$X64_HEX"},
+  {"name":"Ambig-linux-x86_64.tar.gz.sha256","digest":"sha256:$ARM_HEX"},
+  {"name":"Ambig-macOS-x86_64.zip","digest":"sha256:$ARM_HEX"},
+  {"name":"ambig-linux-aarch64","digest":"sha256:$X64_HEX"},
+  {"name":"Ambig-linux-aarch64.tar.gz","digest":"sha256:$ARM_HEX"},
+  {"name":"Ambig-macOS-arm64.zip","digest":"sha256:$X64_HEX"}
+]}
+JSON
+
+cat > "$BIN3/gh" <<'SH'
+#!/usr/bin/env bash
+if [[ "$*" == "api repos/fakeowner/ambigarch/releases/tags/v0.4.84" ]]; then
+  cat "$TAG3_JSON"
+  exit 0
+fi
+exec "$DETECTION_FAKE_GH" "$@"
+SH
+chmod +x "$BIN3/gh"
+cp "$BIN2/nix" "$BIN3/nix"
+
+export TAG3_JSON="$WORK/tag3.json"
+UPDATE_FLAKE_FIXTURES="$FIX3" UPDATE_FLAKE_TEST_ROOT="$GLOBAL3" UPDATE_FLAKE_ENABLED="$WORK/enabled3.txt" PATH="$BIN3:$REPO/tests/detection/fakebin:$PATH" bash "$REPO/bin/update-flake" ambigarch > "$WORK/output3.txt" 2>&1 || true
+
+if grep -qF "\"x86_64-linux\" = \"$EXPECTED_X64\"" "$FLAKE3/flake.nix"; then
+    echo "ok   the short x86_64 target picked the URL's tarball digest"
+else
+    echo "FAIL the short x86_64 target picked the URL's tarball digest"
+    failures=$((failures + 1))
+fi
+if grep -qF "\"aarch64-linux\" = \"$EXPECTED_ARM\"" "$FLAKE3/flake.nix"; then
+    echo "ok   the short aarch64 target picked the URL's tarball digest"
+else
+    echo "FAIL the short aarch64 target picked the URL's tarball digest"
+    failures=$((failures + 1))
+fi
+if grep -qF 'version = "0.4.84"' "$FLAKE3/flake.nix" && ! grep -qF 'sha256-AAAA' "$FLAKE3/flake.nix"; then
+    echo "ok   the ambiguous asset flake was bumped without fake hashes"
+else
+    echo "FAIL the ambiguous asset flake was bumped without fake hashes"
+    failures=$((failures + 1))
+fi
+if [[ ! -f "$FLAKE3/HOLD" ]]; then
+    echo "ok   no HOLD was written for the ambiguous asset flake"
+else
+    echo "FAIL a HOLD was written for the ambiguous asset flake"
+    failures=$((failures + 1))
+fi
+if [[ $failures -gt 0 ]]; then
+    echo
+    echo "$failures asset-digest check(s) failed"
+    echo "--- updater output (ambiguous asset scenario) ---"
+    sed 's/^/  /' "$WORK/output3.txt"
+    echo "--- flake (ambiguous asset scenario) ---"
+    sed 's/^/  /' "$FLAKE3/flake.nix"
+    exit 1
+fi
+
 echo "OK: every hash goes back into the attribute it belongs to"

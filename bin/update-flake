@@ -568,10 +568,100 @@ def is_sidecar(name):
     return name.lower().endswith(sidecar_suffixes)
 
 
+def release_name_parts(body):
+    # The asset filename template of the release URL the flake fetches.
+    candidates = re.findall(
+        r'url\s*=\s*"(https://github\.com/[^"]*/releases/download/[^"]*)"',
+        body,
+        re.S,
+    )
+    url = next((u for u in candidates if "${version}" in u), None)
+    if url is None:
+        return None
+    marker = "/releases/download/"
+    index = url.find(marker)
+    if index < 0:
+        return None
+    index += len(marker)
+    separator = None
+    depth = 0
+    while index < len(url):
+        if url.startswith("${", index):
+            depth += 1
+            index += 2
+            continue
+        char = url[index]
+        if depth:
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+            index += 1
+            continue
+        if char == "/":
+            separator = index
+        index += 1
+    if separator is None:
+        return None
+    template = url[separator + 1:]
+    parts = []
+    literal = []
+    index = 0
+    while index < len(template):
+        if template.startswith("${", index):
+            if literal:
+                parts.append(("lit", "".join(literal)))
+                literal = []
+            cursor = index + 2
+            depth = 1
+            start = cursor
+            while cursor < len(template) and depth:
+                if template.startswith("${", cursor):
+                    depth += 1
+                    cursor += 2
+                    continue
+                if template[cursor] == "{":
+                    depth += 1
+                elif template[cursor] == "}":
+                    depth -= 1
+                cursor += 1
+            if depth:
+                return None
+            parts.append(("expr", template[start:cursor - 1].strip()))
+            index = cursor
+        else:
+            literal.append(template[index])
+            index += 1
+    if literal:
+        parts.append(("lit", "".join(literal)))
+    return parts
+
+
+def expected_asset_name(parts, target):
+    if not parts:
+        return None
+    if not any(kind == "expr" and (value == "target" or "systemToTarget" in value)
+               for kind, value in parts):
+        return None
+    out = []
+    for kind, value in parts:
+        if kind == "lit":
+            out.append(value)
+        elif value == "version":
+            out.append(new_ver)
+        elif value == "target" or "systemToTarget" in value:
+            out.append(target.replace("${version}", new_ver))
+        else:
+            return None
+    return "".join(out)
+
+
+name_parts = release_name_parts(text)
 resolved = {}
 for system, target in system_to_target.items():
     # Asset names often carry the version inline (bloodpdf-v${version}-...).
     wanted = target.replace("${version}", new_ver)
+    expected = expected_asset_name(name_parts, target)
     exact = []
     matches = []
     for asset in assets:
@@ -580,18 +670,28 @@ for system, target in system_to_target.items():
         digest = asset.get("digest") or ""
         found = re.fullmatch(r"sha256:([0-9a-fA-F]{64})", digest.strip())
         name = asset.get("name") or ""
-        if not (found and wanted in name):
+        if not found:
+            continue
+        if expected is not None:
+            if name == expected and not is_sidecar(name):
+                matches.append(found.group(1))
+            continue
+        if wanted not in name:
             continue
         if name == wanted:
             exact.append(found.group(1))
         elif not is_sidecar(name):
             matches.append(found.group(1))
-    if len(exact) == 1:
-        matches = exact
-    elif len(exact) > 1:
-        sys.exit(1)
-    if len(matches) != 1:
-        sys.exit(1)
+    if expected is not None:
+        if len(matches) != 1:
+            sys.exit(1)
+    else:
+        if len(exact) == 1:
+            matches = exact
+        elif len(exact) > 1:
+            sys.exit(1)
+        if len(matches) != 1:
+            sys.exit(1)
     sri = to_sri(matches[0])
     if not sri or not sri.startswith("sha256-"):
         sys.exit(1)
