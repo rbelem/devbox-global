@@ -4,42 +4,49 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/Hemoglobin-aarch64.AppImage",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/Hemoglobin-aarch64.AppImage",
      "name": "Hemoglobin-aarch64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/hemoglobin-linux-aarch64.tar.gz",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/hemoglobin-linux-aarch64.tar.gz",
      "name": "hemoglobin-linux-aarch64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/hemoglobin-linux-x86_64.tar.gz",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/hemoglobin-linux-x86_64.tar.gz",
      "name": "hemoglobin-linux-x86_64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/Hemoglobin-macos-arm64.zip",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/Hemoglobin-macos-arm64.zip",
      "name": "Hemoglobin-macos-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/hemoglobin-windows-aarch64.zip",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/hemoglobin-windows-aarch64.zip",
      "name": "hemoglobin-windows-aarch64.zip"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/hemoglobin-windows-x86_64.zip",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/hemoglobin-windows-x86_64.zip",
      "name": "hemoglobin-windows-x86_64.zip"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/Hemoglobin-x86_64.AppImage",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/Hemoglobin-x86_64.AppImage",
      "name": "Hemoglobin-x86_64.AppImage"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/SHA256SUMS",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/SHA256SUMS",
      "name": "SHA256SUMS"
     },
     {
-     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.0/SHA256SUMS.sig",
+     "browser_download_url": "https://github.com/G-man3207/Hemoglobin/releases/download/v0.10.2/SHA256SUMS.sig",
      "name": "SHA256SUMS.sig"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2027-01-01T23:24:01Z",
+   "tag_name": "v0.10.2"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2027-01-01T18:38:45Z",
