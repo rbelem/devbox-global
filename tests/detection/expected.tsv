@@ -24,7 +24,7 @@ blesh	rbelem/ble.sh	source	v	0	0.4.0-devel4	unknown	??
 blood-browser	context-dot-dev/blood-browser	asset	v	0	0.1.14	0.1.14	✓
 blood-tla	BeLazy167/blood-tla	asset	v	0	0.2.0	0.2.0	✓
 bloodpdf	ilyasakin/bloodpdf	asset	v	1	1.8.2	1.8.2	✓
-bloodwright	raihankhan-rk/bloodwright	source	v	0	0.7.1	0.7.1	✓
+bloodwright	raihankhan-rk/bloodwright	source	v	0	0.7.2	0.7.2	✓
 bsk	Tencent/BrowserSkill	asset	cli-v	0	0.7.1	0.7.1	✓
 bun	oven-sh/bun	asset	bun-v	1	1.5.0	1.5.0	✓
 codegraph	colbymchenry/codegraph	source	v	1	1.6.7	1.6.7	✓
