@@ -365,40 +365,40 @@
       }
     },
     "delta@latest": {
-      "last_modified": "2026-12-30T06:52:16Z",
-      "resolved": "github:NixOS/nixpkgs/c844c734907996d0ba3628f9b4815934b41e6248#delta",
+      "last_modified": "2026-12-31T06:48:56Z",
+      "resolved": "github:NixOS/nixpkgs/2996381a2e5e795cb45c4fa0d24255d4684a71f1#delta",
       "source": "devbox-search",
-      "version": "0.26.2",
+      "version": "0.26.3",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/w4vgr85nmd3529c1hw7kwzan6mh9ygr0-delta-0.26.2",
+              "path": "/nix/store/22bkg3bm4ai02c96hbsw80qcg4vgirn5-delta-0.26.3",
               "default": true
             }
           ],
-          "store_path": "/nix/store/w4vgr85nmd3529c1hw7kwzan6mh9ygr0-delta-0.26.2"
+          "store_path": "/nix/store/22bkg3bm4ai02c96hbsw80qcg4vgirn5-delta-0.26.3"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/nrvz67wspxpnmfrj7h2sjfr66qb67drs-delta-0.26.2",
+              "path": "/nix/store/hwvbx5m40ynqjhic7r4m9n2gdg1b62mv-delta-0.26.3",
               "default": true
             }
           ],
-          "store_path": "/nix/store/nrvz67wspxpnmfrj7h2sjfr66qb67drs-delta-0.26.2"
+          "store_path": "/nix/store/hwvbx5m40ynqjhic7r4m9n2gdg1b62mv-delta-0.26.3"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/9p9ghx1r84bqkmr81669hvsg7xv5xgh6-delta-0.26.2",
+              "path": "/nix/store/2cz8b71qiivvza4zgxnd5g19hf35s7jq-delta-0.26.3",
               "default": true
             }
           ],
-          "store_path": "/nix/store/9p9ghx1r84bqkmr81669hvsg7xv5xgh6-delta-0.26.2"
+          "store_path": "/nix/store/2cz8b71qiivvza4zgxnd5g19hf35s7jq-delta-0.26.3"
         }
       }
     },
@@ -888,8 +888,8 @@
       }
     },
     "git-credential-manager@latest": {
-      "last_modified": "2026-12-29T14:48:51Z",
-      "resolved": "github:NixOS/nixpkgs/6c59ec34264d197018d9025e28ee7dbfca99c74b#git-credential-manager",
+      "last_modified": "2026-12-31T06:48:56Z",
+      "resolved": "github:NixOS/nixpkgs/2996381a2e5e795cb45c4fa0d24255d4684a71f1#git-credential-manager",
       "source": "devbox-search",
       "version": "3.1.0",
       "systems": {
@@ -897,11 +897,11 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/3j2zijvbz0y3ip6ami9cg5p2v7vqmqnk-git-credential-manager-3.1.0",
+              "path": "/nix/store/aj63mm0jx8g42aziw9gs1mk9qgrzd1b9-git-credential-manager-3.1.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/3j2zijvbz0y3ip6ami9cg5p2v7vqmqnk-git-credential-manager-3.1.0"
+          "store_path": "/nix/store/aj63mm0jx8g42aziw9gs1mk9qgrzd1b9-git-credential-manager-3.1.0"
         },
         "aarch64-linux": {
           "outputs": [
@@ -1789,8 +1789,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/anydoc?lastModified=1797075850&narHash=sha256-c1BAeJEZ%2BtGzNw3KJlZdLHul3i89xwyc8BWVPWu09fg%3D"
     },
     "path:devbox.d/blesh": {
-      "last_modified": "2026-12-12T11:44:10Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blesh?lastModified=1797075850&narHash=sha256-4Z7FAp%2BCs%2FR2so36tZEHiHjfHKoPPHZ0scqvB3BEjc8%3D"
+      "last_modified": "2027-01-01T22:30:51Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blesh?lastModified=1798842651&narHash=sha256-4Z7FAp%2BCs%2FR2so36tZEHiHjfHKoPPHZ0scqvB3BEjc8%3D"
     },
     "path:devbox.d/blood-browser": {
       "last_modified": "2026-12-31T04:08:28Z",
@@ -1801,12 +1801,12 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/blood-tla?lastModified=1798724245&narHash=sha256-ttnGAAxnga6vxMeZ0tloE0vIX85URRSax1oGV2R5nCQ%3D"
     },
     "path:devbox.d/bloodpdf": {
-      "last_modified": "2027-01-01T12:13:51Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798805631&narHash=sha256-2Sx04yui9iCATZhVTR4MSne3M2r%2BxcJevCG0ccXA8pM%3D"
+      "last_modified": "2027-01-01T21:40:47Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodpdf?lastModified=1798839647&narHash=sha256-5X5scHiGjfi26F%2BXqGsseBgNpwD27%2BL9G1R350k7u4Y%3D"
     },
     "path:devbox.d/bloodwright": {
-      "last_modified": "2026-12-31T23:13:51Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798758831&narHash=sha256-ra%2BOG3Cg9BJaZK5%2FkuaIVKJkB4EtstgoxO3H%2BCZSzSI%3D"
+      "last_modified": "2027-01-01T21:40:27Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/bloodwright?lastModified=1798839627&narHash=sha256-8Av8ERHwH2%2BD%2Fi4yMYaJvnDyYZX%2FRpAHGU7Ez3z648I%3D"
     },
     "path:devbox.d/bsk": {
       "last_modified": "2026-12-22T15:49:51Z",
@@ -1841,8 +1841,8 @@
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/git-credential-oauth?lastModified=1798501499&narHash=sha256-4tmyW4DJz5dX0Mx9P8RqCCf2iKJN7OcW3B0EjhQ0Oqg%3D"
     },
     "path:devbox.d/hemoglobin": {
-      "last_modified": "2027-01-01T08:18:42Z",
-      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/hemoglobin?lastModified=1798791522&narHash=sha256-J1LwjIB9WVZ4RwADHDoM5hIDjUOCVjJRBxPAez7K%2BCM%3D"
+      "last_modified": "2027-01-01T21:42:57Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/hemoglobin?lastModified=1798839777&narHash=sha256-Av4ny5A1hbU9GT0j8LC16zMiX9kndgUMvNIlY912ZmQ%3D"
     },
     "path:devbox.d/herdr": {
       "last_modified": "2026-12-12T11:44:10Z",
@@ -1923,6 +1923,10 @@
     "path:devbox.d/opencode-native": {
       "last_modified": "2026-12-15T16:54:40Z",
       "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/opencode-native?lastModified=1797353680&narHash=sha256-xREgY9SxZ0sVh7DBgXuKgqNVRiMVMzy97zknWYWvK6M%3D"
+    },
+    "path:devbox.d/orchard": {
+      "last_modified": "2027-01-01T22:50:09Z",
+      "resolved": "path:/home/rodrigo/Workspace/github.com/rbelem/devbox-global/devbox.d/orchard?lastModified=1798843809&narHash=sha256-5vu7hAFSfm0NOAfab8q4WyUPPH5SoA0PArt6hlST47E%3D"
     },
     "path:devbox.d/pdf-inspector": {
       "last_modified": "2026-12-12T11:44:10Z",
@@ -2527,55 +2531,55 @@
       }
     },
     "tmux@latest": {
-      "last_modified": "2026-12-24T13:03:40Z",
-      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#tmux",
+      "last_modified": "2026-12-31T06:48:56Z",
+      "resolved": "github:NixOS/nixpkgs/2996381a2e5e795cb45c4fa0d24255d4684a71f1#tmux",
       "source": "devbox-search",
-      "version": "3.8",
+      "version": "3.8b",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/c9zz7hpq9l6y9frx1wam4m911am74a7y-tmux-3.8",
+              "path": "/nix/store/813a4qfwi1p4pha7n8jp7337fvs7i54q-tmux-3.8b",
               "default": true
             },
             {
               "name": "man",
-              "path": "/nix/store/lmrijp74bpjk843rcfpjkx12ivnpma71-tmux-3.8-man",
+              "path": "/nix/store/8i7lrps0f7m9nkizdm5ansvq4ashhaj2-tmux-3.8b-man",
               "default": true
             }
           ],
-          "store_path": "/nix/store/c9zz7hpq9l6y9frx1wam4m911am74a7y-tmux-3.8"
+          "store_path": "/nix/store/813a4qfwi1p4pha7n8jp7337fvs7i54q-tmux-3.8b"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/j28dmz01zd8h820md9fnsbdwzk60zdxk-tmux-3.8",
+              "path": "/nix/store/57frzbkvda5y8a3q378rc15dmf4ycmfy-tmux-3.8b",
               "default": true
             },
             {
               "name": "man",
-              "path": "/nix/store/w10d8zmzs91hgzy2wan4jqa888ig3bh5-tmux-3.8-man",
+              "path": "/nix/store/agd4hcjjinqmkvxbfg02whg4nzdspl8b-tmux-3.8b-man",
               "default": true
             }
           ],
-          "store_path": "/nix/store/j28dmz01zd8h820md9fnsbdwzk60zdxk-tmux-3.8"
+          "store_path": "/nix/store/57frzbkvda5y8a3q378rc15dmf4ycmfy-tmux-3.8b"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/pvjdiwf2y6fj3dqrb3q4xnsdc84gqmld-tmux-3.8",
+              "path": "/nix/store/psl592s4wrwn0l4d1725ib56xcgzjyd6-tmux-3.8b",
               "default": true
             },
             {
               "name": "man",
-              "path": "/nix/store/h977lyrv39s8ymwv381m6jywg6691w12-tmux-3.8-man",
+              "path": "/nix/store/sjxb40hq0nk7g1vy549z6ccm3d17ixrw-tmux-3.8b-man",
               "default": true
             }
           ],
-          "store_path": "/nix/store/pvjdiwf2y6fj3dqrb3q4xnsdc84gqmld-tmux-3.8"
+          "store_path": "/nix/store/psl592s4wrwn0l4d1725ib56xcgzjyd6-tmux-3.8b"
         }
       }
     },
