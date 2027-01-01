@@ -24,7 +24,7 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.9.1";
+      version = "0.10.0";
 
       systemToTarget = {
         "x86_64-linux" = "hemoglobin-linux-x86_64.tar.gz";
@@ -35,8 +35,8 @@
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
       # From GitHub release asset digests (v0.7.4).
       systemToHash = {
-        "x86_64-linux" = "sha256-xr8MB4UulVgirzO5jcgGk2QooocK8GIbseNzrn48abU=";
-        "aarch64-linux" = "sha256-Np2JKMs4s3yADLmbZAZtKsQcNHt7PNAfyfLRAGGii5A=";
+        "x86_64-linux" = "sha256-VspgcgGLPzcVrKMQhetdn4c43ZOXGFi+LDgXiOxppMI=";
+        "aarch64-linux" = "sha256-NColncdsTuxR0a+C2JgCjqf3RXZWMDJ3jXFb/3G1DJM=";
       };
     in
     {
