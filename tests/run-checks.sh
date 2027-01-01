@@ -92,6 +92,7 @@ run "detection heuristics" bash tests/detection/heuristics.sh
 run "detection oracle" python3 tests/detection/oracle.py
 run "detection refresh" bash tests/detection/refresh-contract.sh
 run "version spelling" bash tests/update/version-spelling.sh
+run "preflight" bash tests/update/preflight.sh
 run "hash resolution" bash tests/update/hash-resolution.sh
 run "duplicate variants" bash tests/update/duplicate-target.sh
 run "hold" bash tests/update/hold.sh

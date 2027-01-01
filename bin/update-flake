@@ -75,9 +75,30 @@ if ! command -v gh >/dev/null 2>&1; then
     echo "Install: ${BOLD}nix-env -iA nixpkgs.gh${NC} or your distro's package manager." >&2
     exit 1
 fi
-if ! gh api user >/dev/null 2>&1; then
-    echo "${RED}ERROR${NC}: gh is not authenticated." >&2
-    echo "Run: ${BOLD}gh auth login${NC}" >&2
+# A transient GitHub API failure is not an auth failure: retry before
+# giving up, and keep gh from blocking on an interactive login prompt.
+RETRY_DELAY="${UPDATE_FLAKE_RETRY_DELAY:-20}"
+gh_ok=false
+gh_attempt=1
+while (( gh_attempt <= 3 )); do
+    if timeout 30 env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
+        gh api user >/dev/null 2>&1; then
+        gh_ok=true
+        break
+    fi
+    if (( gh_attempt < 3 )); then
+        sleep "$RETRY_DELAY"
+    fi
+    gh_attempt=$((gh_attempt + 1))
+done
+if ! $gh_ok; then
+    if [[ -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]]; then
+        echo "${RED}ERROR${NC}: gh is not authenticated." >&2
+        echo "Run: ${BOLD}gh auth login${NC}" >&2
+    else
+        echo "${RED}ERROR${NC}: gh is not authenticated (or cannot reach the GitHub API)." >&2
+        echo "Check the token and network, then retry." >&2
+    fi
     exit 1
 fi
 # The detection runs in python3 (it ships with the devbox global profile).
