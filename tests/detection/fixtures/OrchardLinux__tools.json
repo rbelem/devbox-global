@@ -4,62 +4,76 @@
   {
    "assets": [
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/BUILD",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/BUILD",
      "name": "BUILD"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/distribution-install.sh",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/distribution-install.sh",
      "name": "distribution-install.sh"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/install.sh",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/install.sh",
      "name": "install.sh"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/orchard-linux-aarch64",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/orchard-linux-aarch64",
      "name": "orchard-linux-aarch64"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/Orchard-linux-aarch64.tar.gz",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/Orchard-linux-aarch64.tar.gz",
      "name": "Orchard-linux-aarch64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/orchard-linux-x86_64",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/orchard-linux-x86_64",
      "name": "orchard-linux-x86_64"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/Orchard-linux-x86_64.tar.gz",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/Orchard-linux-x86_64.tar.gz",
      "name": "Orchard-linux-x86_64.tar.gz"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/orchard-macos",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/orchard-macos",
      "name": "orchard-macos"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/Orchard-macOS-arm64.zip",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/Orchard-macOS-arm64.zip",
      "name": "Orchard-macOS-arm64.zip"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/Orchard-macOS-x86_64.zip",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/Orchard-macOS-x86_64.zip",
      "name": "Orchard-macOS-x86_64.zip"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/Orchard-macOS.zip",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/Orchard-macOS.zip",
      "name": "Orchard-macOS.zip"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/orchard-tools.sigstore.jsonl",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/orchard-tools.sigstore.jsonl",
      "name": "orchard-tools.sigstore.jsonl"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/SHA256SUMS",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/SHA256SUMS",
      "name": "SHA256SUMS"
     },
     {
-     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.81/VERSION",
+     "browser_download_url": "https://github.com/OrchardLinux/tools/releases/download/v0.4.83/VERSION",
      "name": "VERSION"
     }
    ],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2027-01-01T22:44:00Z",
+   "tag_name": "v0.4.83"
+  },
+  {
+   "assets": [],
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2027-01-01T21:08:24Z",
+   "tag_name": "v0.4.82"
+  },
+  {
+   "assets": [],
    "draft": false,
    "prerelease": false,
    "published_at": "2027-01-01T19:10:47Z",
@@ -1052,6 +1066,8 @@
  "repo": "OrchardLinux/tools",
  "tag_dates": {},
  "tags": [
+  "v0.4.83",
+  "v0.4.82",
   "v0.4.81",
   "v0.4.80",
   "v0.4.79",

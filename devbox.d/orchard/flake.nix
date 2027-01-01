@@ -21,7 +21,7 @@
         f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
       # Keep this literal so repo detectors can parse it.
-      version = "0.4.81";
+      version = "0.4.83";
 
       systemToTarget = {
         "x86_64-linux" = "x86_64";
@@ -30,10 +30,10 @@
 
       # Literal SRI hashes, declared OUTSIDE the pkgs scope so
       # pkgs.lib.fakeHash does not evaluate here and a bump can reset them.
-      # From GitHub release asset digests (v0.4.81).
+      # From GitHub release asset digests (v0.4.83).
       systemToHash = {
-        "x86_64-linux" = "sha256-6aQRRoeg6iQRDahYYPeLV1RpxdnOH2JkjbFjq7ZPQpc=";
-        "aarch64-linux" = "sha256-OG61Y+8Rrd/n+jWttuSdAUeboKJ2ycc4DM3FkRw2Uok=";
+        "x86_64-linux" = "sha256-ATlStDrjGo0IUnm4BeXWGp8YTMeKli1KLwcnHan50bU=";
+        "aarch64-linux" = "sha256-CxZ5QROmfZ2tmvKmpd44ObzXEoh4oG++qN/vAeNKzZM=";
       };
     in
     {
