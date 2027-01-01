@@ -108,6 +108,11 @@ if [[ "${FAKE_GH_FAIL:-}" == "1" ]]; then
     echo "gh: not authenticated" >&2
     exit 1
 fi
+if [[ "${FAKE_GH_FAIL_ONCE:-}" == "1" && ! -f "$FAKE_LOG.gh-failed-once" ]]; then
+    touch "$FAKE_LOG.gh-failed-once"
+    echo "gh: temporary API failure" >&2
+    exit 1
+fi
 if [[ -z "${GH_TOKEN:-}" ]]; then
     echo "gh: no secrets cache" >&2
     exit 1
@@ -245,7 +250,7 @@ SH
     cp "$WORK/devbox-global/devbox.lock" "$WORK/global/devbox.lock"
     cp "$WORK/devbox-global/devbox.d/pkg/flake.nix" "$WORK/global/devbox.d/pkg/flake.nix"
     : > "$WORK/fake.log"
-    rm -f "$WORK/fake.log.build-done" "$WORK/fake.log.install-failed" "$WORK/fake.log.repair-needed" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
+    rm -f "$WORK/fake.log.build-done" "$WORK/fake.log.install-failed" "$WORK/fake.log.repair-needed" "$WORK/fake.log.gh-failed-once" "$WORK/checks-ran" "$WORK/state/updates.jsonl" "$WORK/state/update-state.json"
 }
 
 run_update() {
@@ -441,6 +446,12 @@ make_repos
 FAKE_GH_FAIL=1 run_update --force --json >"$WORK/out-gh.json" 2>/dev/null || true
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="failed" and "gh is not authenticated" in d["detail"], d' "$WORK/out-gh.json" && ok "an unauthenticated gh fails with a clear detail" || bad "an unauthenticated gh fails with a clear detail"
 grep -q "devbox global update" "$WORK/fake.log" && bad "the global copy is not touched before the gh preflight" || ok "the global copy is not touched before the gh preflight"
+
+# -- a transient gh API failure is retried before giving up --------------
+make_repos
+FAKE_GH_FAIL_ONCE=1 run_update --force --json >"$WORK/out-ghretry.json" 2>/dev/null || true
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["phase"]=="updated", d' "$WORK/out-ghretry.json" && ok "a transient gh API failure is retried" || bad "a transient gh API failure is retried"
+grep -q "gh-api-ok" "$WORK/fake.log" && ok "the gh preflight succeeded after the retry" || bad "the gh preflight succeeded after the retry"
 
 # -- a missing cached token fails fast naming the missing secret ----------
 make_repos

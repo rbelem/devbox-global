@@ -652,8 +652,18 @@ update_devbox_global() {
     local start_head
     start_head="$(git -C "$repo" rev-parse HEAD)"
     refresh_secrets
-    if ! timeout 30 env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
-        gh api user >/dev/null 2>&1; then
+    local gh_ok=false gh_attempt
+    for gh_attempt in 1 2 3; do
+        if timeout 30 env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false \
+            gh api user >/dev/null 2>&1; then
+            gh_ok=true
+            break
+        fi
+        if (( gh_attempt < 3 )); then
+            sleep "$RETRY_DELAY"
+        fi
+    done
+    if ! $gh_ok; then
         if [[ -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]]; then
             fail "gh is not authenticated: no GitHub token in the secrets cache, gh keyring, or git credential helper (restore the GITHUB_TOKEN secret in Bitwarden SM); cannot check flake releases"
         else
