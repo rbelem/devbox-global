@@ -70,6 +70,7 @@ REPOS = [
     "NousResearch/hermes-agent",
     "NVIDIA/SkillSpector",
     "ogulcancelik/herdr",
+    "OrchardLinux/tools",
     "oxalica/rust-overlay",
     "pbakaus/impeccable",
     "pyproject-nix/pyproject.nix",

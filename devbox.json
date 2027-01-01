@@ -120,6 +120,7 @@
     "path:devbox.d/darkline":             {},
     "path:devbox.d/kitesurf":             {},
     "path:devbox.d/kitesurf#kitesurf-engine": {},
+    "path:devbox.d/orchard":              {},
     "ast-grep":                           "latest"
   },
   "env": {

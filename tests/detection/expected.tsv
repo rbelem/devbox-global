@@ -71,6 +71,7 @@ opencode-browser	unknown	none	v	0	0.1.5	unknown	??
 # detector derives that whole tag as the prefix and no candidate version
 # follows it: latest "unknown", status "??".
 opencode-native	anomalyco/opencode	asset	cli-rs-v0.1.0-preview.6	0	0.1.0-preview.6	unknown	??
+orchard	OrchardLinux/tools	asset	v	0	0.4.81	0.4.81	✓
 pdf-inspector	firecrawl/pdf-inspector	source	v	1	1.27.0	1.27.0	✓
 playwright-cli	microsoft/playwright-cli	source	v	0	0.1.27	0.1.27	✓
 rea	morluto/rea	source	rea-agents-	6	6.10.1	6.10.1	✓
