@@ -23,8 +23,8 @@
           src = pkgs.fetchFromGitHub {
             owner = "rbelem";
             repo = "ble.sh";
-            rev = "e0bbc92727710f77eb0812cd5a8dc1e166a30dcf";
-            hash = "sha256-BPZp2ZeyMBL6kYWa23rI9/LJSCyYlYX1ZV2/vtbNcjg=";
+            rev = "9551f34683f5060e90a108954ae67ca066f22ca4";
+            hash = "sha256-Y+abQRrqoR/15xgFI6GnKHfYQuaaGJo+Tz4WQhJ+wPw=";
           };
 
           # The contrib submodule pin (gitlink) in the ble.sh tree. GitHub
@@ -60,7 +60,7 @@
               cp -r ${contribSrc} contrib
               chmod -R u+w contrib
 
-              make -f GNUmakefile all BLE_GIT_COMMIT_ID=e0bbc9272771 BLE_GIT_BRANCH=master
+              make -f GNUmakefile all BLE_GIT_COMMIT_ID=9551f34683f5 BLE_GIT_BRANCH=master
 
               runHook postBuild
             '';
